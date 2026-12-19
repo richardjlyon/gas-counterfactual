@@ -27,7 +27,7 @@ ENV, SCOPE = "GASCF_M8_HH_PRICE", "GASCF_M8_SCOPE"
 
 
 def test_default_is_mid_shape_both_and_monthly_fossil_is_explicit(monkeypatch):
-    """v4-s39 (0167, M8 "Approve."; card [internal ticket]): MID shape in both Britains by default; monthly / fossil
+    """v4-s39 (0167, M8 "Approve."; card t_a6fd25b7): MID shape in both Britains by default; monthly / fossil
     (v4-s38) stays an explicit setting."""
     from gascf import hh_pricing as H
     monkeypatch.delenv(ENV, raising=False)

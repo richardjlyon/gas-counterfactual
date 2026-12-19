@@ -22,7 +22,7 @@ def block(built: dict) -> dict:
     """`central` = the build as run (v4-s39: M9 B May 2021-Dec 2023, Shao Jan-Apr 2021, decision 0164 addendum);
     `shao` = Shao's uplift in every month (the v4-s38 central; the build itself when the central rule is Shao);
     `ucl_stmoe` = the UCL methods-page row; `difference` = UCL less central (0164 addendum: re-based on the new
-    central). Card [internal ticket]."""
+    central). Card t_a6fd25b7."""
     rule = B.CENTRAL.moe_crisis
     ucl = B.build(B.replace(B.CENTRAL, moe_crisis="ucl_stmoe"))
     shao_b = built if rule == "shao" else B.build(B.replace(B.CENTRAL, moe_crisis="shao"))

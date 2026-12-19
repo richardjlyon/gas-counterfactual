@@ -278,7 +278,8 @@ def tnuos_gen_share_fy() -> dict[int, dict]:
     """{FY: {share, source_id}} the generators' share of GB TNUoS revenue (the G/D split), as
     read from each year's tariff document (s27b; spec §15.5 item 3). Generators' TNUoS is paid
     by generators and reaches households only through the wholesale price, which NZ1 already
-    carries, so it is taken off NZ7 (and off GO5, the same share, so the two stay symmetric).
+    carries, so it is taken off NZ7. GO5 takes off the onshore network's share from v4-s47
+    (`tnuos_gen_share_normal_cy`); to v4-s46 it took off this same share.
 
     FY2001/02–2013/14: 27%, "fixed in the charging methodology" (doc 50671, 2013/14; doc 50676,
     2012/13; NGC's pre-BETTA E&W split was the same 27:73). From 2014/15 the EU €2.5/MWh cap
@@ -330,11 +331,26 @@ def tnuos_gen_share_fy() -> dict[int, dict]:
 
 
 def tnuos_gen_share_cy(years=YEARS) -> dict[int, float]:
-    """The generators' TNUoS share by calendar year (§2 weighting)."""
+    """The generators' TNUoS share by calendar year (§2 weighting): the share of NESO's whole charge. NZ7 takes the
+    share off charging year by charging year (`nz7`, `src_nz7`: each FY's total times its own share, then the calendar
+    rule), so NZ7's share of a calendar year's charge is weighted by the two charges and differs from this by up to
+    0.28 points (2021); GO5 on the earlier value of `Settings.go5_stations_share` takes this share itself."""
     return fy_to_cy({k: v["share"] for k, v in tnuos_gen_share_fy().items()}, years)
 
 
+def tnuos_gen_share_normal_cy(years=YEARS) -> dict[int, float]:
+    """v4-s47 (aios-harness#311; report-series ADR 0296): the generators' share taken off the normal system's grid
+    GO5, by calendar year (§2 weighting): power stations' share of the onshore network's charge alone
+    (`gascf.onshore_share`), since the normal system has no offshore wind farms and the whole charge carries their
+    cables to shore. The same as `tnuos_gen_share_cy` to CY2009 (nothing offshore before FY2010/11)."""
+    from gascf import onshore_share
+    return onshore_share.share_cy(years)
+
+
 GEN_SHARE_OPTIONS = ("removed", "included")   # 'removed' = central (s27b); 'included' = pre-s27 behaviour
+# v4-s47 (aios-harness#311): which share 'removed' takes off the normal grid GO5. 'onshore_only' = central;
+# 'whole' = to v4-s46 (the share of the whole charge, as NZ7), kept so the earlier bases still rebuild.
+STATIONS_SHARE_OPTIONS = ("onshore_only", "whole")
 
 
 def nz7(years=YEARS, gen_share: str = "removed") -> dict[int, dict]:
@@ -628,21 +644,27 @@ def rpi_x_multiplier_fy() -> dict[int, float]:
     return m
 
 
-def go5(base_year: int, years=YEARS, index: str = "rpi", gen_share: str = "removed") -> dict[int, dict]:
-    """GO5 = (G0 × index(y) + R(y)) × (1 − generators' TNUoS share(y)), £m nominal, with the R range.
+def go5(base_year: int, years=YEARS, index: str = "rpi", gen_share: str = "removed",
+        stations_share: str = "onshore_only") -> dict[int, dict]:
+    """GO5 = (G0 × index(y) + R(y)) × (1 − generators' TNUoS share on the onshore network(y)), £m nominal, with the
+    R range.
 
     index: 'rpi' (central, s27b): G0 carried as the price controls carried it, RPI to FY2020/21
       then CPIH (`control_index_fy`), calendar-weighted (§2); 'cpih': G0 × cpih(y)/cpih(base),
       the pre-s27 line; 'rpi_x' (0091, sensitivity): as 'rpi' with the controls' own X values on
       top (`rpi_x_multiplier_fy`), so G0 in index units (base window) is unchanged.
     gen_share: 'removed' (central for the engine's own bills: `Settings.tnuos_gen`, run file
-      `meta.central_settings.tnuos_gen`; decision 0024): the same per-year generators' share
-      (`tnuos_gen_share_fy`) is taken off NZ7 and GO5, so the two grids are compared on the same
-      demand-side basis. 'included': no removal. Used only by the Subsidy Clock export
+      `meta.central_settings.tnuos_gen`; decision 0024): the generators' share is taken off, so the two grids
+      are compared on the same demand-side basis; from v4-s47 (aios-harness#311, report-series ADR 0296) the
+      share taken off GO5 is power stations' share of the onshore network's charge alone
+      (`tnuos_gen_share_normal_cy`), NZ7 keeping the share of the whole charge (`tnuos_gen_share_fy`): the same
+      share to CY2009, the onshore-only share on the normal grid from FY2010/11. 'included': no removal. Used only by the Subsidy Clock export
       (`clock_export.GEN_SHARE`), because the Clock has no power-price line and so counts the
-      generators' part as a cost Britain paid."""
-    if index not in GO5_INDEX_OPTIONS or gen_share not in GEN_SHARE_OPTIONS:
-        raise ValueError((index, gen_share))
+      generators' part as a cost Britain paid.
+    stations_share: the share 'removed' takes off (`Settings.go5_stations_share`): 'onshore_only' (central, from
+      v4-s47) or 'whole' (to v4-s46: `tnuos_gen_share_cy`, the share of the whole charge, as NZ7)."""
+    if index not in GO5_INDEX_OPTIONS or gen_share not in GEN_SHARE_OPTIONS or stations_share not in STATIONS_SHARE_OPTIONS:
+        raise ValueError((index, gen_share, stations_share))
     r = renewal_allowance(years)
     if index == "cpih":
         g, c = g0(base_year), dfl.cpih()
@@ -660,7 +682,10 @@ def go5(base_year: int, years=YEARS, index: str = "rpi", gen_share: str = "remov
         src = f"{SRC_G0}|{SRC_R}|{SRC_INDEX}|ons-rpi-chaw"
         if index == "rpi_x":
             src += "|ofgem-253-05-nget-2006-07|ofgem-tpcr4-fp-206-06"
-    gs = tnuos_gen_share_cy(years) if gen_share == "removed" else {y: 0.0 for y in years}
+    if gen_share == "included":
+        gs = {y: 0.0 for y in years}
+    else:
+        gs = tnuos_gen_share_normal_cy(years) if stations_share == "onshore_only" else tnuos_gen_share_cy(years)
     if gen_share == "removed":
         src += "|tnuos-gen-share"
     out = {}

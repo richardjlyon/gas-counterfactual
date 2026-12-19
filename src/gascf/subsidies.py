@@ -232,8 +232,8 @@ def ro(years=YEARS) -> dict[int, dict]:
     return out
 
 
-# RO mutualisation (decision 0169; cards [internal ticket], [internal ticket]; bills.Settings.ro_mutualisation, OFF by default
-# until the release card sets central). Source files: the five reports saved by card [internal ticket] (sha256 pinned in
+# RO mutualisation (decision 0169; cards t_c1510b8d, t_b1fe22de; bills.Settings.ro_mutualisation, OFF by default
+# until the release card sets central). Source files: the five reports saved by card t_2eed4f2e (sha256 pinned in
 # tests/test_ro_mutualisation.py).
 # Ofgem's "worth" of a ROC above (Figure A4.1) is the buy-out price plus the recycle of the buy-out and late
 # payment funds only; each year's report says suppliers "will receive a further mutualisation recycle value",
@@ -344,7 +344,7 @@ FIT_BASIS_OPTIONS = ("levelisation", "scheme_value")   # 'levelisation' = centra
 
 # C-008: FIT years 1-5 (2010-11 … 2014-15), Ofgem's annual reports, each year's own "Levelisation fund" row.
 # (file, PDF page, pattern). Pages and tables: SY1 p.5; SY2 Table 7 (cont.) p.24; SY3 Table 9 p.21; SY4 p.17;
-# SY5 p.15. Saved by the input audit ([internal ticket], 21 Oct 2026; URLs in SOURCES.md).
+# SY5 p.15. Saved by the input audit (t_5206001f, 21 Oct 2026; URLs in SOURCES.md).
 FIT_AR_SY1_5 = {
     2010: (RAW / "ofgem_ro_fit/FIT_annual_report_2010-11.pdf", 5, r"Levelisation fund £([\d,]+\.\d{2})"),
     2011: (RAW / "ofgem_ro_fit/FIT_annual_report_2011-12.pdf", 24, r"Levelisation fund £([\d,]+\.\d{2})"),
@@ -672,3 +672,95 @@ def ccl_electricity(years=YEARS) -> dict[int, dict]:
     t = reg.series("CCL_ELEC")
     return {y: _row(t[y], "estimated" if reg.row("CCL_ELEC", y)["basis"] == "provisional" else "measured",
                     reg.row("CCL_ELEC", y)["source_id"]) for y in years}
+
+
+# ------------------------------------------------------------------ v4-s48: HMRC EGL receipts & Ofgem GB RO share
+
+HMRC_NS = RAW / "hmrc/s18c-HMRC_NS_Table_Sep2026.ods"
+SRC_HMRC_EGL = "hmrc-ns-table-sep2026-egl"
+RO_OBLIG_REPORTS = (
+    (2015, "RO_annual_report_2015-16.pdf"), (2016, "RO_annual_report_2016-17.pdf"),
+    (2017, "RO_annual_report_2017-18.pdf"), (2018, "RO_annual_report_2018-19.pdf"),
+    (2019, "RO_annual_report_2019-20.pdf"), (2020, "RO_annual_report_2020-21.pdf"),
+    (2021, "RO_annual_report_SY20.pdf"), (2022, "RO_annual_report_SY21.pdf"),
+    (2023, "RO_annual_report_SY22.pdf"), (2024, "RO_annual_report_SY23.pdf"),
+)
+SRC_RO_GB_SHARE = "ofgem-ro-annual-reports-gb-niro-obligation-share"
+
+
+@lru_cache(maxsize=None)
+def egl_receipts_cy(path: Path = HMRC_NS) -> dict[int, float]:
+    """HMRC Electricity Generator Levy receipts by calendar year, £m nominal, from Receipts_Monthly."""
+    rows = read_ods(path)["Receipts_Monthly"]
+    hdr = next(r for r in rows if r and any(isinstance(c, str) and "Electricity Generator" in c for c in r))
+    j = next(i for i, c in enumerate(hdr) if isinstance(c, str) and "Electricity Generator" in c)
+    out: dict[int, float] = {}
+    for r in rows[rows.index(hdr) + 1:]:
+        if not r or not isinstance(r[0], str):
+            continue
+        parts = r[0].split()
+        if len(parts) == 2 and parts[1].isdigit():
+            y = int(parts[1])
+            v = r[j] if j < len(r) and isinstance(r[j], (int, float)) else 0.0
+            out[y] = out.get(y, 0.0) + float(v)
+    return out
+
+
+@lru_cache(maxsize=None)
+def ro_gb_share_fy() -> dict[int, tuple[float, str]]:
+    """GB share of UK Renewables Obligation by obligation year (start year -> (share, basis)), read directly
+    from Ofgem annual reports (SY1-SY8 ROCs presented by country; SY14-SY23 Obligation ROCs by Order: RO + ROS
+    over UK Total). SY9-SY13 (2010-14) linearly interpolated between SY8 and SY14; SY24 (2025-26) carried from SY23."""
+    measured: dict[int, float] = {}
+    t06 = _pdf_text(RO_0506)
+    i = t06.index("Table 1: How suppliers complied with their obligations in England & Wales")
+    j = t06.index("Table 2: How suppliers complied with their obligations in Scotland")
+    k = t06.index("Table 3: How suppliers complied with their obligations in Northern Ireland")
+    ew, _ = _grab_row(t06, "Total number of ROCs presented", 4, i)
+    sc, _ = _grab_row(t06, "Total number of ROCs presented", 4, j)
+    ni, _ = _grab_row(t06, "Total number of ROCs presented", 1, k)
+    for n in range(4):
+        gb = ew[n] + sc[n]
+        ni_v = ni[0] if n == 3 else 0.0
+        measured[2002 + n] = gb / (gb + ni_v)
+
+    t09 = _pdf_text(RO_0910)
+    pos = t09.index("2006-07 2007-08 2008-09 2009-10 Total obligation (ROCs)")
+    r_ew, pos = _grab_row(t09, "Total ROCs presented", 4, pos)
+    r_sc, pos = _grab_row(t09, "Total ROCs presented", 4, pos)
+    r_ni, pos = _grab_row(t09, "Total ROCs presented", 4, pos)
+    for n in range(4):
+        gb = r_ew[n] + r_sc[n]
+        measured[2006 + n] = gb / (gb + r_ni[n])
+
+    for fy, fn in RO_OBLIG_REPORTS:
+        t = _pdf_text(RAW / "ofgem_ro_fit" / fn)
+        m = re.search(r"Obligation \(ROCs\)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)", t)
+        if not m:
+            raise ValueError(f"{fn}: Obligation (ROCs) row not found")
+        ro_ew, ro_sc, niro, uk = [_num(g) for g in m.groups()]
+        if abs(ro_ew + ro_sc + niro - uk) > 10:
+            raise ValueError(f"{fn}: RO + ROS + NIRO != UK Total")
+        measured[fy] = (ro_ew + ro_sc) / uk
+
+    out: dict[int, tuple[float, str]] = {y: (v, "measured") for y, v in measured.items()}
+    s09, s15 = measured[2009], measured[2015]
+    for fy in range(2010, 2015):
+        out[fy] = (s09 + (s15 - s09) * (fy - 2009) / 6.0, "estimated")
+    out[2025] = (measured[2024], "estimated")
+    return dict(sorted(out.items()))
+
+
+@lru_cache(maxsize=None)
+def ro_gb_share_cy(years=YEARS) -> dict[int, tuple[float, str]]:
+    """GB share of UK RO on calendar years (0.25 x FY(y-1) + 0.75 x FY(y); CY2002 = FY2002/03 = 1.0)."""
+    fy = ro_gb_share_fy()
+    out: dict[int, tuple[float, str]] = {}
+    for y in years:
+        if y == 2002:
+            out[y] = fy[2002]
+        else:
+            a, ba = fy[y - 1]
+            b, bb = fy[y]
+            out[y] = (0.25 * a + 0.75 * b, "estimated" if "estimated" in (ba, bb) else "measured")
+    return out

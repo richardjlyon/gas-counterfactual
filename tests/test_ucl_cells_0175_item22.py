@@ -1,6 +1,6 @@
-"""0175 item 22 (b) (card [internal ticket], sweep-flags row 5; 0100): every pinned UCL cell prints by a sourced key.
+"""0175 item 22 (b) (card t_68fa7aba, sweep-flags row 5; 0100): every pinned UCL cell prints by a sourced key.
 
-The UCL preprint 290 v1 tables that do not add (analyst's ucl-cells.md, [internal ticket]): 8 cells over the strict rounding
+The UCL preprint 290 v1 tables that do not add (analyst's ucl-cells.md, t_f6558a60): 8 cells over the strict rounding
 rule, 6 over the looser one. Every one carries in data/figures/sourced.yaml its printed result, the sum of its printed
 terms, the difference and the rounding allowance under both rules, plus the counts under each counting option, so the
 paper can print whichever Richard picks (0175 item 22: "NOT RULED: how many to print").

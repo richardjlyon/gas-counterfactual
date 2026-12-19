@@ -1,0 +1,22 @@
+{
+ "_comment": "UK FIRES, Absolute Zero (29 Nov 2019), Figure 1.14, 'UK requirement to electrify today's services' (pdf p. 15, printed p. 13), the number printed on each flow, TWh. Read from the chart rendered at 200 dpi (pdftoppm -r 200 -f 15 -l 15), aios-harness#289 brief 1, items-1-16.md item 13: the text layer ties the four large flows to their labels on one line each ('232 TWh   Electric motor' and so on) but not the four small ones, which were tied by the image. gascf.forward.demand checks every number against the text copy's figure block and their sum against the text's '960 TWh' when it reads this file. Used for case b's split of its things' electricity (design 2.6, ruling C7).",
+ "source_file": "data/raw/forward/ukfires/ukfires-2019-11-absolute-zero.txt",
+ "source_pdf_sha256": "276edd724b2299365234e1d6abda049eb7e4fd78bb7b9cfd3a2e4736b3189ec6",
+ "flows_twh": {
+  "Electric motor": 232,
+  "Heat pump": 227,
+  "Electric heater": 240,
+  "Appliances": 111,
+  "Cooling": 20,
+  "Computing": 11,
+  "Other": 42,
+  "Distribution losses": 77
+ },
+ "tied_in_text": ["Electric motor", "Heat pump", "Electric heater", "Appliances"],
+ "parts": {
+  "heat": ["Heat pump", "Electric heater"],
+  "road": ["Electric motor"],
+  "rest": ["Appliances", "Cooling", "Computing", "Other"],
+  "not_a_use": ["Distribution losses"]
+ }
+}

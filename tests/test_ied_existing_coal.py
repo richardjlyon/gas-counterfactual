@@ -1,4 +1,4 @@
-"""Card [internal ticket] (measure only; Richard has not ruled): the IED law on EXISTING coal from 1 July 2020.
+"""Card t_0b506f56 (measure only; Richard has not ruled): the IED law on EXISTING coal from 1 July 2020.
 
 West Burton A and Drax units 5-6 are existing plant (in DUKES 5.7.A, so in the engine's coal block) from 1 July
 2020 until each closes in reality (31 Mar 2023, 30 Apr 2023), after which the road keeps them. Their EA permits

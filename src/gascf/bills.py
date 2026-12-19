@@ -60,7 +60,7 @@ EXTRA_RUNNING_RULES = ("market", "cost")
 KEPT_FILTER_VOM_RULES = ("added", "in_price")      # RB v1.1 M4
 KEPT_COAL_PAY_RULES = ("full", "fixed_less_margin", "cm_from_2014")   # RB v1.1 M3 (0163 R4)
 # v4-s40 item 2 (step-3 item 2 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC, verified on card
-# [internal ticket]): kept coal's M3 margin on the revenue the road assigns its output (uplift, gas-price feedback, M8 timing,
+# t_3fa29312): kept coal's M3 margin on the revenue the road assigns its output (uplift, gas-price feedback, M8 timing,
 # the generators' net-zero charge), "road", central when unset; "observed" = v4-s39 (annual means of the observed price
 # less carbon), explicit only. Set before the process starts (fleet_lfl is cached).
 M3_MARGIN_ENV = "GASCF_M3_MARGIN"
@@ -175,7 +175,15 @@ class Settings:
     coal_lf: kept coal capped at the DUKES 5.10.B load factor, `fossil_like_for_like.coal_lf_cap`
       (spec §15.5 item 3): 'dukes_max' central; 'none' = s23b rule.
     tnuos_gen: 'removed' (central, s27b) takes generators' TNUoS share out of NZ7 and GO5 per
-      charging year; 'included' = pre-s27.
+      charging year (from v4-s47 the whole charge's share out of NZ7, the onshore network's out of GO5:
+      `grid.go5`); 'included' = pre-s27.
+    go5_stations_share: the share of power stations taken off the normal grid GO5 when tnuos_gen is
+      'removed': 'onshore_only' (central, from v4-s47; aios-harness#311, report-series ADR 0296: their share of
+      the onshore network's charge alone, `grid.tnuos_gen_share_normal_cy`, since the normal system has no
+      offshore wind farms) or 'whole' (to v4-s46: the share of the whole charge, as the real grid NZ7), the
+      earlier value, set by the guards that rebuild an earlier release. A corrected mistake, not a choice: no
+      sensitivity, method, held or check row sets it. The sum taken off the normal power price (0167) follows,
+      as it is made from the same GO5.
     bsuos_gen: 'removed' (central) takes generators' BSUoS share (before 1 April 2023) out of NZ6
       and GO4; 'included' = pre-s27.
     go5_index: 'rpi' (central) carries G0 by RPI over the price-control years; 'cpih' = pre-s27;
@@ -230,7 +238,7 @@ class Settings:
     fleet: str = "like_for_like"
     moe: str = "shao"                # spec §15.5 item 1; 'model' engine's own stack estimate; 'none' methods page
     # 0069/0086: 'ucl_stmoe' scales the 2021-23 uplift to UCL target B (methods page). v4-s39 central (card
-    # [internal ticket]): 'm9_direct_mayon' = M9 B, direct coefficients May 2021-Dec 2023; Jan-Apr 2021, 2002-20 and
+    # t_a6fd25b7): 'm9_direct_mayon' = M9 B, direct coefficients May 2021-Dec 2023; Jan-Apr 2021, 2002-20 and
     # 2024-25p keep Shao (decision 0164 addendum, Richard Lyon 21 Oct 2026: "b"). 'shao' reproduces v4-s38.
     moe_crisis: str = "m9_direct_mayon"
     closures: str = "legitimate"
@@ -239,33 +247,33 @@ class Settings:
     # 0144 item 1A (Richard Lyon, 20 Oct 2026): extra running of the plant real Britain had at the market price
     # ('market', central); 'cost' = the v4-s36 mix (at fuel, running and transport cost), sensitivity row C
     extra_running: str = "market"
-    # RB v1.1 M2 (card [internal ticket]; decision 0163 R1-R3 (a), Richard Lyon 21 Oct 2026, relayed): 'road_lf' settles the 9
+    # RB v1.1 M2 (card t_fa6c8885; decision 0163 R1-R3 (a), Richard Lyon 21 Oct 2026, relayed): 'road_lf' settles the 9
     # 'mixed' closures by the margin test at the road's own coal load factor, repeated until the list stops changing
     # (`gascf.closure_test`); 'register' = the register's dates as written (v4-s38). Ruled central; set in the
-    # v4-s39 central by card [internal ticket] (V11_COAL_CENTRAL now equals CENTRAL).
+    # v4-s39 central by card t_a6fd25b7 (V11_COAL_CENTRAL now equals CENTRAL).
     closure_test: str = "road_lf"
-    # RB v1.1 M4 (card [internal ticket]; decision 0163 R5 (a)): kept coal's filter running cost on its extra output. 'added' =
+    # RB v1.1 M4 (card t_fa6c8885; decision 0163 R5 (a)): kept coal's filter running cost on its extra output. 'added' =
     # v4-s38 (added on top of the market price, so counted twice under extra_running='market'); 'in_price' = the fix
     # (not added when the extra running is paid the market price; still charged once at cost). Ruled central.
-    kept_filter_vom: str = "in_price"   # v4-s39 central ([internal ticket])
-    # RB v1.1 M3 (card [internal ticket]; decision 0163 R4): what kept coal is paid for its fixed cost. 'full' = v4-s38 (the
+    kept_filter_vom: str = "in_price"   # v4-s39 central (t_a6fd25b7)
+    # RB v1.1 M3 (card t_fa6c8885; decision 0163 R4): what kept coal is paid for its fixed cost. 'full' = v4-s38 (the
     # whole keep-open cost and annualised filters); 'fixed_less_margin' = R4 (a), central: that less its market margin,
     # floored at zero, all years; 'cm_from_2014' = R4 (b), the sensitivity row: the road's CM rate on kept coal's
     # de-rated MW from 2014, (a) before. (a) and (b) apply under extra running at the market price only.
-    kept_coal_pay: str = "fixed_less_margin"   # v4-s39 central ([internal ticket])
-    # RB v1.1 M5 (card [internal ticket]; decision 0163 R6 (a)): a life-extension cost on kept coal, a SENSITIVITY ROW only (no
+    kept_coal_pay: str = "fixed_less_margin"   # v4-s39 central (t_a6fd25b7)
+    # RB v1.1 M5 (card t_fa6c8885; decision 0163 R6 (a)): a life-extension cost on kept coal, a SENSITIVITY ROW only (no
     # published coal figure): 'borrowed_gas' = CEPA/GHD 2025 CCGT £81/kW per 5 years (`gascf.life_extension`); 'none' central.
     kept_life_ext: str = "none"
-    # RB v1.1 O1 (card [internal ticket]; decision 0163 R17 (a)): closures by class, methods-page rows only. A class named here
+    # RB v1.1 O1 (card t_fa6c8885; decision 0163 R17 (a)): closures by class, methods-page rows only. A class named here
     # closes on its real dates (register `closure_class`; the net_zero_policy rows' classes are R34 (a), ruled in 0164).
     closures_real_date_class: str = "none"
-    # spec §15.5 item 3; 'none' = s23b rule; 'dukes_max' = v4-s38. v4-s39 central (card [internal ticket]; decision 0166,
-    # Richard Lyon 22 Oct 2026, "Approved."): reading (i), every coal station, kept and existing, on its real permit
-    # hours, 2011-14 LCPD opt-outs included (kept LCPD stations held too: $GASCF_IED_LCPD_KEPT, on by default);
-    # H2 2020 pro rata from 1 July 2020. SCR-instead ('+ex_scr') not used; reading (ii) is a check row (V11_COAL_ROWS).
-    coal_lf: str = "dukes_max+ied_permits_1500+existing"
+    # spec §15.5 item 3; 'none' = s23b rule; 'dukes_max' = v4-s38. v4-s39-s47 used 'dukes_max+ied_permits_1500+existing'.
+    # v4-s48 (Ruling D4, M1-06): symmetric EU IED 1,500-hr NOx caps applied to Drax 1-4 and Lynemouth as well as
+    # West Burton A and Drax 5-6 ('dukes_max+ied_route_1500+existing').
+    coal_lf: str = "dukes_max+ied_route_1500+existing"
     # s27b (spec §15.5 item 3); each switch's old value reproduces the pre-s27 line
     tnuos_gen: str = "removed"       # 'included' = pre-s27
+    go5_stations_share: str = "onshore_only"   # v4-s47; 'whole' = to v4-s46 (the earlier bases)
     bsuos_gen: str = "removed"       # 'included' = pre-s27
     go5_index: str = "rpi"           # 'cpih' = pre-s27
     fit_basis: str = "levelisation"  # 'scheme_value' = pre-s27
@@ -274,20 +282,27 @@ class Settings:
     # RB v1.1 O2 (decision 0160): the plant-cost case (fossil_fleet.COST_CASES). 'medium' central (v4-s37); the two high
     # cases are held rows for ruling R13 (HELD_SWITCHES), never in the range or the methods page.
     cost_case: str = "medium"
-    # Decision 0167 (generators' share, "a"; card [internal ticket]): the net-zero part of the generators' share of BSUoS and
-    # TNUoS counted as a cost of real Britain, WAY 2 (`gascf.gen_nz_charge`): both bills unchanged, the charge taken out
-    # of fossil Britain's market price. 'none' = v4-s38; 'fossil_price' = way 2, the v4-s39 central (card [internal ticket]).
-    gen_nz_charge: str = "fossil_price"
-    # Decision 0169 (RO mutualisation, "a"; cards [internal ticket], [internal ticket]): count it as part of the RO. 'off' = v4-s38;
-    # 'received' is the v4-s39 central (card [internal ticket]): NZ2 is ROCs presented x Ofgem's worth, which leaves the
-    # mutualisation recycle out. 'received' adds the GB mutualisation payments received
-    # (subsidies.read_ro_mutualisation) to NZ2 in full, on calendar years by NZ2's scheme-year rule.
+    # Decision 0167 (generators' share, way 2) refined in v4-s48 (M1-05): 'bsuos_only' (central) deducts only
+    # volumetric pre-April-2023 generator BSUoS from Reliable Britain's market price, excluding locational generator
+    # TNUoS paid primarily by Scottish/offshore wind and already inside RO/CfD; 'fossil_price' reproduces v4-s39-s47;
+    # 'none' reproduces v4-s38 and sits in SWITCHES.
+    gen_nz_charge: str = "bsuos_only"
+    # Decision 0169 (RO mutualisation, "a"; cards t_c1510b8d, t_b1fe22de): count it as part of the RO.
     ro_mutualisation: str = "received"
+    # v4-s48 Pre-Crisis Remediation settings (Rulings D1-D4, M1-01..M1-13): each named so prior releases stay reproducible.
+    hh_shape_kept: bool = True               # M1-04: signed HH MID shaping for GO1k and station_load (False = flat pre-v4-s48)
+    go1k_import_carbon: str = "keep_eu"      # D3 (M1-01): keep EU carbon in net EU interconnector imports ('strip' = pre-v4-s48)
+    carbon_policy: str = "all_climate"       # D3 (M1-01): 'all_climate' central; 'uk_unilateral' retains EU ETS 2005-2020 in both worlds
+    moe_biomass: bool = True                 # D1 (M1-03): include removed baseload biomass GW in MOE (False = wind+solar only)
+    moe_shao_cpih_index: bool = True         # D1 (M1-03): CPIH-index Shao nominal 2009-20 slopes outside 2009-2020 (False = nominal)
+    ccgt_seasonal_maint: str = "seasonal"    # D4 (M1-07): 80% Apr-Sep / 88% Oct-Mar CCGT availability ('flat' = 90.48% all year)
+    ccgt_tranches: str = "three"             # D1 (M1-03/M1-07): 3 vintage CCGT heat-rate tranches H/F/E ('single' = flat block)
+    ro_gb_share: str = "ofgem_rocs"          # D4: Ofgem GB/UK ROC obligation share (~98.84%); 'consumption' = DESNZ Table 7.1 (~97.2%)
 
 
 CENTRAL = Settings()
-# RB v1.1 kept-coal group (card [internal ticket], decision 0163): the settings Richard ruled central. Set in CENTRAL itself
-# by the v4-s39 release card ([internal ticket]), so this now equals CENTRAL; kept as a name for the group's scripts.
+# RB v1.1 kept-coal group (card t_fa6c8885, decision 0163): the settings Richard ruled central. Set in CENTRAL itself
+# by the v4-s39 release card (t_a6fd25b7), so this now equals CENTRAL; kept as a name for the group's scripts.
 V11_COAL_CENTRAL = replace(CENTRAL, closure_test="road_lf", kept_coal_pay="fixed_less_margin", kept_filter_vom="in_price")
 # M5 (R6 (a)) is a sensitivity row only: replace(V11_COAL_CENTRAL, kept_life_ext="borrowed_gas")
 # The group's rows, measured against V11_COAL_CENTRAL and never in the range. Not yet in SWITCHES or METHOD_SWITCHES:
@@ -308,7 +323,7 @@ V11_COAL_ROWS: dict[str, tuple[Settings, ...]] = {
         (replace(V11_COAL_CENTRAL, coal_lf="dukes_max+ied_route_1500+existing"),),
 }
 # v4-s40 item 9 (step-3 sheet item 9 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC, verified on
-# card [internal ticket]): the ruled rows above are exported as method checks outside the range, in their own
+# card t_3fa29312): the ruled rows above are exported as method checks outside the range, in their own
 # `one_at_a_time.method_checks` group, each with a printed key (tools/figures_keys/method_checks.py). No range key reads
 # the group. The same object, so a row added above is a method check by construction.
 METHOD_CHECKS = V11_COAL_ROWS
@@ -344,6 +359,17 @@ def kept_monthly_neso() -> dict[tuple[int, int], float]:
 
 
 @lru_cache(maxsize=None)
+def net_imports_monthly_neso() -> dict[tuple[int, int], float]:
+    """Net EU interconnector imports (imports - exports), TWh by month, NESO method (v4-s48 D3)."""
+    out: dict[tuple[int, int], float] = {}
+    for y in YEARS:
+        for r in rn.residual_neso_year(y):
+            k = (y, r.day.month)
+            out[k] = out.get(k, 0.0) + (r.imports - r.exports) / 2e6
+    return out
+
+
+@lru_cache(maxsize=None)
 def station_load_monthly() -> dict[tuple[int, int], float]:
     out: dict[tuple[int, int], float] = {}
     for y in YEARS:
@@ -360,10 +386,12 @@ def eta_ccgt() -> dict[int, float]:
 
 
 @lru_cache(maxsize=None)
-def c_marg() -> dict[tuple[int, int], dict]:
-    # RB v1.1 M7 (0163 R8 (a)): marginal-plant carbon from Jan 2009 behind a switch, OFF ('gas') by default
+def c_marg(carbon_policy: str = "all_climate") -> dict[tuple[int, int], dict]:
+    # RB v1.1 M7 (0163 R8 (a)): marginal-plant carbon from Jan 2009; v4-s48 D3: uk_unilateral retains EU ETS 2005-2020
+    if carbon_policy not in ("all_climate", "uk_unilateral"):
+        raise ValueError(f"unknown carbon_policy {carbon_policy!r}")
     from gascf import marginal_carbon as M7
-    return M7.c_marg_monthly(eta_ccgt(), YEARS)
+    return M7.c_marg_monthly(eta_ccgt(), YEARS, exclude_eu_ets=(carbon_policy == "uk_unilateral"))
 
 
 def nz1_by_year(route: str) -> dict[int, dict]:
@@ -384,10 +412,10 @@ def nz1_by_year(route: str) -> dict[int, dict]:
     return out
 
 
-def nz1c_by_year() -> dict[int, dict]:
+def nz1c_by_year(carbon_policy: str = "all_climate") -> dict[int, dict]:
     """NZ1c, the carbon inside Reliable Britain's price, at the same monthly carbon the road's price is taken
-    less of (`c_marg`, so the M7 switch moves both together)."""
-    return carbon.nz1c(dict(v_monthly()), eta_ccgt(), c_marg())
+    less of (`c_marg`, so the M7 switch and D3 carbon_policy move both together)."""
+    return carbon.nz1c(dict(v_monthly()), eta_ccgt(), c_marg(carbon_policy))
 
 
 @lru_cache(maxsize=None)
@@ -489,7 +517,9 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
               ic_basis: str = "metered", moe_crisis: str = "shao", extra_running: str = "market",
               closure_test: str = "register", kept_filter_vom: str = "added", kept_coal_pay: str = "full",
               kept_life_ext: str = "none", closures_real_date_class: str = "none",
-              cost_case: str = "medium") -> dict:
+              cost_case: str = "medium", ccgt_seasonal_maint: str = "flat", ccgt_tranches: str = "single",
+              moe_biomass: bool = False, moe_shao_cpih_index: bool = False,
+              carbon_policy: str = "all_climate") -> dict:
     """GO1 for one year, like for like (s22): the actual fossil output at the actual price less
     carbon, new CCGT/OCGT where existing plant runs out (priced new), extra firm capacity, and the
     merit-order uplift on the market-priced volume. Same keys as `fleet` plus the like-for-like parts.
@@ -504,8 +534,10 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
         raise ValueError(f"unknown extra_running rule {extra_running!r}; one of {EXTRA_RUNNING_RULES}")
     cf = str(LFL.closures_path()) if closures == "legitimate" else None
     r = LFL.lfl_year(year, residual, margin, transport, closures, newbuild, cf, coal_lf, ic_basis,
-                     closure_test=closure_test, real_date_class=closures_real_date_class, cost_case=cost_case)
-    P, C = p_elec(route), c_marg()
+                     closure_test=closure_test, real_date_class=closures_real_date_class, cost_case=cost_case,
+                     ccgt_seasonal_maint=ccgt_seasonal_maint, ccgt_tranches=ccgt_tranches,
+                     moe_biomass=moe_biomass, moe_shao_cpih_index=moe_shao_cpih_index)
+    P, C = p_elec(route), c_marg(carbon_policy)
     months = [(year, m) for m in range(1, 13)]
     at_market = extra_running == "market"
     vol_m = {m: r.market_twh_m[m] + (r.extra_twh_m.get(m, 0.0) if at_market else 0.0) for m in range(1, 13)}
@@ -526,8 +558,9 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
     mult, flat = LFL.moe_factor(r, moe)
     if moe_crisis in MC.SCALED_RULES:     # 0069/0086: 2021-23 time-mean uplift = the rule's UCL target; k = 1 otherwise
         mult *= MC.k(year, max(0.0, r.moe_shao_mean), r.solar_gw_mean, rule=moe_crisis)   # M10: 'ucl_ltmoe' (held)
-    # [internal ticket]: M9 re-estimate, monthly scale (1 outside the M9 rules)
-    km = MC.k_months(moe_crisis, year, max(0.0, r.moe_shao_mean), r.wind_gw_mean, r.solar_gw_mean)
+    # t_99299395: M9 re-estimate, monthly scale (1 outside the M9 rules); v4-s48 D1 passes biomass_gw when moe_biomass
+    km = MC.k_months(moe_crisis, year, max(0.0, r.moe_shao_mean), r.wind_gw_mean, r.solar_gw_mean,
+                     biomass_gw=r.biomass_gw_mean if moe_biomass else 0.0)
     if moe_crisis in MC.M9_RULES and year in MC.CRISIS_YEARS and flat != 0.0:
         raise ValueError(f"{moe_crisis}: flat uplift in {year}; the monthly M9 scale is not defined for it")
 
@@ -558,7 +591,7 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
     x_fuel, x_vom, x_tr = ((0.0, 0.0, 0.0) if at_market
                            else (r.extra_fuel_gbp_m, r.extra_vom_gbp_m, r.extra_transport_gbp_m))
     fixed = (nw["fixed_gbp_m"] - t_fixed + r.firm_spare_fixed_gbp_m - t_spare + r.kept_fixed_gbp_m
-             + r.existing_scr_fixed_gbp_m)          # card [internal ticket] "+ex_scr" (0 unless that switch is on)
+             + r.existing_scr_fixed_gbp_m)          # card t_0b506f56 "+ex_scr" (0 unless that switch is on)
     # RB v1.1 M3 (decision 0163 R4): kept coal's fixed charge by the kept_coal_pay rule (the whole cost in v4-s38)
     # v4-s40 item 2 (0175): the margin on the revenue the road assigns the coal block's own output (unless "observed")
     road = (coal_block_road_revenue(r, P, C, Pf_of=lambda k: H8.effective(
@@ -573,7 +606,7 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
     if kept_filter_vom not in KEPT_FILTER_VOM_RULES:
         raise ValueError(f"unknown kept_filter_vom rule {kept_filter_vom!r}; one of {KEPT_FILTER_VOM_RULES}")
     k_ab_vom = 0.0 if (at_market and kept_filter_vom == "in_price") else r.kept_abatement_vom_gbp_m
-    # card [internal ticket] "+ex_scr": existing coal's SCR running cost, added as that card built it (0 unless on)
+    # card t_0b506f56 "+ex_scr": existing coal's SCR running cost, added as that card built it (0 unless on)
     vom = nw["vom_gbp_m"] + x_vom + k_ab_vom + r.existing_scr_vom_gbp_m
     transport_m = t_fixed + t_comm + t_spare + x_tr
     total = market + moe_f + gfb_f + fixed + fuel + vom + transport_m
@@ -654,7 +687,8 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
                 "shao_note": r.shao_note, "applied_mean_gbp_mwh": _applied_moe_mean(r, mult, flat, km),
                 "crisis_rule": moe_crisis if year in MC.CRISIS_YEARS else "shao",
                 "applied_on_fossil_output_gbp_mwh": moe_f / r.actual_fossil_twh if r.actual_fossil_twh else 0.0,
-                "wind_gw_mean": r.wind_gw_mean, "solar_gw_mean": r.solar_gw_mean},
+                "wind_gw_mean": r.wind_gw_mean, "solar_gw_mean": r.solar_gw_mean,
+                "biomass_gw_mean": r.biomass_gw_mean, "shao_cpih_scale": r.shao_cpih_scale},
         "cost_edition": nw["source_id"] or ";".join(sorted(set(ed.source_id.values()))),
         "basis": basis, "method": "like_for_like",
         "source_id": (f"{nz1_source(route, year)};{LFL.SRC_MIX};{LFL.SRC_57};{LFL.SRC_511};{LFL.SRC_SHAO};"
@@ -868,7 +902,7 @@ def kept_coal_pay_after_charge(k: dict, gen_nz_per_mwh: float, year: int) -> dic
 
 def kept_coal_pay_year(year: int, r, route: str, rule: str, at_market: bool, life_ext: str = "none",
                        road: dict | None = None) -> dict:
-    """RB v1.1 M3 (card [internal ticket]; decision 0163 R4): kept coal's fixed charge in GO1, £m year-y money.
+    """RB v1.1 M3 (card t_fa6c8885; decision 0163 R4): kept coal's fixed charge in GO1, £m year-y money.
 
     coal_fixed = the keep-open cost of kept coal (edition's fixed O&M, insurance, connection) plus its annualised
     filters (`fossil_like_for_like.kept_costs`), all v4-s38 charges. 'full' pays it all (v4-s38). 'fixed_less_margin'
@@ -1040,7 +1074,8 @@ def _lfl_args(s: Settings, y: int) -> tuple:
     return (s.margin, s.residual, s.transport, s.route, s.moe, s.closures, s.newbuild,
             s.gas_feedback, s.coal_lf, s.ic_basis, s.moe_crisis if y in MC.CRISIS_YEARS else "shao",
             s.extra_running, s.closure_test, s.kept_filter_vom, s.kept_coal_pay, s.kept_life_ext,
-            s.closures_real_date_class, s.cost_case)
+            s.closures_real_date_class, s.cost_case, s.ccgt_seasonal_maint, s.ccgt_tranches,
+            s.moe_biomass, s.moe_shao_cpih_index, s.carbon_policy)
 
 
 def go4_line(s: Settings) -> dict[int, dict]:
@@ -1111,6 +1146,9 @@ def record_netzero_fallbacks(s: Settings) -> None:
                 fb.record("bsuos-gen-share-interpolated", y, v["share"], "share of BSUoS (FY)",
                           "straight line between CMP308 anchors (50:50 to FY2012/13, 49:51 2017, 47:53 2020)"
                           if y < 2020 else "CMP308 'expected 47:53 by 2020' carried to FY2022/23")
+    if s.tnuos_gen == "removed" and s.go5_stations_share == "onshore_only":   # v4-s47: the four part-printed years
+        from gascf import onshore_share
+        onshore_share.record_fallbacks()
     fb.record("bsuos-fy2006-ibc-grossup", 2006, balancing.bsuos_fy()[2006]["gbp_m"], "£m nominal (FY)",
               "NZ6 FY2006/07: NG 2010 Table 1 IBC x (1 + FY2007/08 internal ratio)")
     fb.record("bsuos-fy2010-internal-cpih-interpolation", 2010, balancing.fy2010_internal(), "£m nominal (FY)",
@@ -1133,11 +1171,13 @@ def s1_lines(y: int) -> list[dict]:
 
 
 def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dict, V: dict) -> dict | None:
-    """0167 way 2 (`gascf.gen_nz_charge`): per year the net-zero part of the generators' BSUoS and TNUoS, £m, and
-    that part per MWh of real Britain's billed power. None when the switch is OFF. A component whose generators'
-    share is 'included' in both bills is already counted there, so it is zero here."""
+    """0167 way 2 (`gascf.gen_nz_charge`) refined in v4-s48 (M1-05): per year the net-zero part of the generators'
+    BSUoS (and TNUoS under 'fossil_price' only), £m, and that part per MWh of real Britain's billed power.
+    'bsuos_only' (v4-s48 central) excludes locational generator TNUoS paid primarily by Scottish/offshore wind.
+    None when 'none'."""
     from gascf import gen_nz_charge as GNC
-    if GNC.check(s.gen_nz_charge) == "none":
+    opt = GNC.check(s.gen_nz_charge)
+    if opt == "none":
         return None
     zero = {y: 0.0 for y in YEARS}
     if s.bsuos_gen == "removed":
@@ -1146,7 +1186,7 @@ def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dic
                               {y: go4w[y]["gbp_m"] for y in YEARS}, {y: go4[y]["gbp_m"] for y in YEARS}, YEARS)
     else:
         b = zero
-    if s.tnuos_gen == "removed":
+    if opt == "fossil_price" and s.tnuos_gen == "removed":
         fld = "gbp_m" if s.renewal == "central" else s.renewal          # the field the GO5 line reads
         nz7w, go5w = grid.nz7(YEARS, "included"), grid.go5(PRICE_BASE, YEARS, s.go5_index, "included")
         t = GNC.net_zero_part({y: nz7w[y]["gbp_m"] for y in YEARS}, {y: nz7[y]["gbp_m"] for y in YEARS},
@@ -1158,20 +1198,26 @@ def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dic
 
 
 def sl_unbilled_gbp_m(y: int, f: dict, s: Settings, gen_nz_per_mwh: float = 0.0) -> float:
-    """0059 D1/D4: the station load RB's fleet generates but does not bill, £m nominal, at the price it is
-    billed at today: Σ months (P(m) − C(m)) × SL(m) on the market-priced part (like for like); the all-new
-    fleet at P − C too (0108 item 1.5 (b); "fleet_avg" is a setting only); the kept-price sensitivities at P − C
-    (0108 item 1.6 (a)). 0167 way 2 (`gen_nz_per_mwh`, 0 when OFF): the market price less the generators' net-zero
-    charge per MWh; the fleet-average paths already carry it through f['gbp_per_mwh']."""
-    P, C, SL = p_elec(s.route), c_marg(), station_load_monthly()
+    """0059 D1/D4 + v4-s48 M1-04: the station load RB's fleet generates but does not bill, £m nominal, at the price
+    it is billed at today: Σ months (P_hh(m) − C(m) − gen_nz) × SL(m), shaped half-hourly by Elexon MID symmetrically
+    with NZ1 and GO1 when `s.hh_shape_kept` and M8 scope is 'both'."""
+    from gascf import hh_pricing as H8
+    P, C, SL = p_elec(s.route), c_marg(s.carbon_policy), station_load_monthly()
     months = [(y, m) for m in range(1, 13)]
     if s.sl_all_new_price not in ("fleet_avg", "less_carbon") or s.sl_kept_price not in ("less_carbon", "follow_kept"):
         raise ValueError((s.sl_all_new_price, s.sl_kept_price))
-    less_carbon = sum((P[k]["gbp_per_mwh"] - C[k]["gbp_per_mwh"] - gen_nz_per_mwh) * SL[k] for k in months)
+    shape_hh = s.hh_shape_kept and H8.active() and H8.scope() == "both" and y >= H8.HH_FROM[0].year
+    if shape_hh:
+        meth = H8.method()
+        sls = H8.station_load_sums(y)
+        p_sl = sum(sls[m].cost_gbp_m(P[(y, m)]["gbp_per_mwh"], meth, H8.mid_month_mean(y, m)) for m in range(1, 13))
+    else:
+        p_sl = sum(P[k]["gbp_per_mwh"] * SL[k] for k in months)
+    less_carbon = p_sl - sum((C[k]["gbp_per_mwh"] + gen_nz_per_mwh) * SL[k] for k in months)
     if s.fleet == "all_new":
         return f["gbp_per_mwh"] * sum(SL[k] for k in months) if s.sl_all_new_price == "fleet_avg" else less_carbon
     if s.sl_kept_price == "follow_kept" and s.kept_price == "actual":
-        return sum((P[k]["gbp_per_mwh"] - gen_nz_per_mwh) * SL[k] for k in months)
+        return p_sl - sum(gen_nz_per_mwh * SL[k] for k in months)
     if s.sl_kept_price == "follow_kept" and s.kept_price == "fleet_avg":
         return f["gbp_per_mwh"] * sum(SL[k] for k in months)
     return less_carbon
@@ -1207,10 +1253,16 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
     "fleet": {...}, "volume": {...}, "cm": {...}}}. Totals are nominal £m.
     """
     V, K, SL = v_monthly(), kept_monthly_neso(), station_load_monthly()
-    P, C = p_elec(s.route), c_marg()
+    NI = net_imports_monthly_neso()
+    P, C = p_elec(s.route), c_marg(s.carbon_policy)
     nz1 = nz1_by_year(s.route)
-    nz1c = nz1c_by_year()
+    nz1c = nz1c_by_year(s.carbon_policy)
     ro, cm = subsidies.ro(YEARS), subsidies.CM_paid(YEARS)
+    if s.ro_gb_share not in ("ofgem_rocs", "consumption"):
+        raise ValueError(s.ro_gb_share)
+    if s.go1k_import_carbon not in ("keep_eu", "strip"):
+        raise ValueError(s.go1k_import_carbon)
+    ro_gb_cy = subsidies.ro_gb_share_cy(YEARS) if s.ro_gb_share == "ofgem_rocs" else None
     if s.ro_mutualisation == "received":
         ro_mut = subsidies.ro_mutualisation_cy(YEARS)
     elif s.ro_mutualisation == "off":
@@ -1228,7 +1280,7 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
     vat_rate = same_in_both.domestic_vat_rate()["rate"]
     sch = schemes.schemes()
     go4 = go4_line(s)
-    go5 = grid.go5(PRICE_BASE, YEARS, s.go5_index, s.tnuos_gen)
+    go5 = grid.go5(PRICE_BASE, YEARS, s.go5_index, s.tnuos_gen, s.go5_stations_share)
     nz1c_sp = carbon.nz1c_split(nz1c) if s.carbon_split else None
     gnc = _gen_nz_charge_series(s, nz6, nz7, go4, go5, V)     # 0167 way 2; None when OFF
     record_netzero_fallbacks(s)
@@ -1277,16 +1329,32 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
             kept = {k: K[k] for k in months}
         kept_y = sum(kept.values())
         # ---- GO1k: kept output at the actual price less carbon (§15 7a (i))
-        # like for like: merit-order uplift and gas-price feedback on the kept (market-priced) output
+        # v4-s48 M1-04: exact signed half-hourly MID shaping symmetrically with NZ1 and GO1 when hh_shape_kept=True.
+        # v4-s48 D3 (M1-01): keep EU carbon inside net EU interconnector imports when go1k_import_carbon='keep_eu'
+        # (strip carbon only from domestic kept output: nuclear + net pumped storage = kept - net_imports).
+        from gascf import hh_pricing as H8
         uplift_k = f.get("moe_kept_gbp_m", 0.0)
         gfb_k = f.get("gas_feedback_kept_gbp_m", 0.0)
         moe_k = uplift_k + gfb_k
+        shape_k = (s.hh_shape_kept and s.residual == "neso" and H8.active()
+                   and H8.scope() == "both" and y >= H8.HH_FROM[0].year)
+        if shape_k:
+            meth8 = H8.method()
+            ksums = H8.kept_sums(y)
+            p_kept = sum(ksums[m].cost_gbp_m(P[(y, m)]["gbp_per_mwh"], meth8, H8.mid_month_mean(y, m))
+                         for m in range(1, 13))
+        else:
+            p_kept = sum(P[k]["gbp_per_mwh"] * kept[k] for k in months)
         if s.kept_price == "less_carbon":
-            go1k = sum((P[k]["gbp_per_mwh"] - C[k]["gbp_per_mwh"]) * kept[k] for k in months) + moe_k
+            if s.go1k_import_carbon == "keep_eu":
+                c_kept = sum(C[k]["gbp_per_mwh"] * (kept[k] - NI[k]) for k in months)
+            else:
+                c_kept = sum(C[k]["gbp_per_mwh"] * kept[k] for k in months)
+            go1k = p_kept - c_kept + moe_k
             go1k_basis = weakest("modelled", *(P[k]["basis"] for k in months), *(C[k]["basis"] for k in months))
             go1k_src = f"{nz1[y]['source_id']};{nz1c[y]['source_id']};neso-hdd;dukes-5.6;et-5.4"
         elif s.kept_price == "actual":
-            go1k = sum(P[k]["gbp_per_mwh"] * kept[k] for k in months) + moe_k
+            go1k = p_kept + moe_k
             go1k_basis, go1k_src = "modelled", f"{nz1[y]['source_id']};neso-hdd;dukes-5.6"
         elif s.kept_price == "fleet_avg":
             go1k = f["gbp_per_mwh"] * kept_y
@@ -1304,13 +1372,9 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
                                         "station_load_twh": sl_twh, "station_load_gbp_m": sl_cut,
                                         # GO1 + GO1k fall by this (before VAT; GO7 follows them)
                                         "fossil_cut_gbp_m": g["fleet_gbp_m"] + cut_k - sl_cut}}
-        # ---- NZ5 (§5.4, s32): the actual CM less what Reliable Britain would have paid anyway:
-        # its notional CM = that year's £/kW × the de-rated firm capacity whose fixed cost GO1
-        # does NOT already carry (existing unkept plant, unlisted firm plant, nuclear / pumped
-        # storage / imports at its residual peak). New plant, the firm spare and kept-open coal
-        # are excluded: GO1 pays their capital / keep-open cost in full, so a CM on them would
-        # count Reliable Britain's backup twice. cm_rule 'extra_kept_coal' (low side, §11)
-        # counts kept coal as needing CM too; 'full' (high side, 7c(ii)) the whole CM.
+        # ---- NZ5 (§5.4, s32 + v4-s48 M1-06): the actual CM less what Reliable Britain would have paid anyway:
+        # whenever GO1 pays £0 for kept coal's fixed cost (s.kept_coal_pay != 'full' and paid_gbp_m == 0), kept coal
+        # is NOT GO1-paid and is included in Reliable Britain's notional CM by default.
         cm_paid = cm[y]["gbp_m"]
         split = cm_split(f, y, s.residual, nuclear_column=s.nuclear_cm_column)
         firm_gw = split["total_gw"]
@@ -1321,7 +1385,10 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
         else:
             price_kw = cm_paid / q_cm[y] * 1000 if q_cm.get(y) else 0.0      # £/kW-yr
             price_basis = "CM paid / mean obligation (LCCC)"
-        cm_gw = split["non_go1_gw"] + (split["kept_coal_gw"] if s.cm_rule == "extra_kept_coal" else 0.0)
+        kept_coal_paid = (f.get("kept_coal_pay") or {}).get("paid_gbp_m", 0.0)
+        kept_coal_in_cm = (s.cm_rule == "extra_kept_coal"
+                           or (s.cm_rule == "extra" and s.kept_coal_pay != "full" and kept_coal_paid <= 1e-9))
+        cm_gw = split["non_go1_gw"] + (split["kept_coal_gw"] if kept_coal_in_cm else 0.0)
         cm_rb = price_kw * cm_gw                                               # £m (£/kW × GW)
         nz5_unfloored = cm_paid - cm_rb
         if s.cm_rule == "full":
@@ -1333,17 +1400,23 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
                         f"£{price_kw:.2f}/kW ({price_basis}) x {cm_gw:.1f} GW de-rated not paid by GO1 "
                         f"(existing unkept {split['existing_unkept_gw']:.1f} + unlisted {split['unlisted_gw']:.1f}"
                         f" + nuclear/PS/imports at peak {split['kept_at_peak_gw']:.1f}"
-                        + (f" + kept coal {split['kept_coal_gw']:.1f}" if s.cm_rule == "extra_kept_coal" else "")
+                        + (f" + kept coal {split['kept_coal_gw']:.1f}" if kept_coal_in_cm else "")
                         + f"); excluded as GO1-paid: new {split['new_gw']:.1f}, spare {split['firm_spare_gw']:.1f}"
-                        + ("" if s.cm_rule == "extra_kept_coal" else f", kept coal {split['kept_coal_gw']:.1f}")
+                        + ("" if kept_coal_in_cm else f", kept coal {split['kept_coal_gw']:.1f}")
                         + (f"; unfloored {nz5_unfloored:.1f}, floored at 0" if nz5_unfloored < 0 else ""))
         else:
             raise ValueError(s.cm_rule)
         H = households_count()[y]
         gb, gb_basis = gb_share_of_uk(y)
         gb_note = f"UK total x GB share of consumption {gb:.4f} (DESNZ subnational 7.1{'' if gb_basis == 'modelled' else ', nearest year'})"
+        if ro_gb_cy is not None:
+            ro_gb, ro_gb_basis = ro_gb_cy[y]
+            ro_gb_note = f"UK RO x Ofgem GB share of UK ROC obligations {ro_gb:.4f} ({ro_gb_basis})"
+            ro_gb_src = subsidies.SRC_RO_GB_SHARE
+        else:
+            ro_gb, ro_gb_basis, ro_gb_note, ro_gb_src = gb, gb_basis, gb_note, SRC_SUBNAT
         # ---- 0097: the Fossil Fuel Levy (the NFFO part of NZ2) is on the road at its 2001 level to 2019
-        otr2 = _otr.net({y: ro[y]["gbp_m"] * gb}, s.otr_nz2_level_gbp_m, indexation=s.otr_indexation,
+        otr2 = _otr.net({y: ro[y]["gbp_m"] * ro_gb}, s.otr_nz2_level_gbp_m, indexation=s.otr_indexation,
                         end_year=s.otr_nz2_end_year, applies_to="NZ2")
         otr_nz2 = otr2["netted"][y]
         # ---- 0097: EESoP (NZ10's predecessor) is on the road at its 2001 level, every year
@@ -1359,8 +1432,9 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
                          volume={y: _cclb.inferred_volume_gwh(nz8_paid, y)}, applies_to="NZ8")
                 if s.ccl_baseline != "none" else {"counted": {y: nz8_paid}, "netted": {y: 0.0}})
         otr_nz8 = otr8["netted"][y]
-        # ---- 0044 D5: the levy the counterfactual pays on RB-technology output exempt through LECs (2002 to Mar 2015),
-        # capped at RB's own replaced renewables volume, at the 2001 rate carried as in D3, x the GB share
+        # ---- 0044 D5 + v4-s48 M1-13: the levy the counterfactual pays on RB-technology output exempt through LECs
+        # (2002 to Mar 2015), capped at RB's own replaced renewables volume, at the 2001 rate carried as in D3.
+        # `lec.gb_rbtech_mwh_by_cy()` is already GB-only (England + Scotland + Wales), so no redundant `* gb`.
         lec_cy = _lec.gb_rbtech_mwh_by_cy()
         nz8_lec, lec_capped = 0.0, None
         if s.ccl_baseline != "none" and y in lec_cy:
@@ -1372,13 +1446,13 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
             if s.ccl_lec_cap:
                 mwh = min(mwh, rep_twh * 1e6)
             rate = _cclb.RATE_2001 * (dfl.cpih()[y] / dfl.cpih()[2001] if s.ccl_baseline == "cpih_2001" else 1.0)
-            nz8_lec = mwh * 1e3 * rate * gb / 1e6
+            nz8_lec = mwh * 1e3 * rate / 1e6
         nzl = [
             _line("NZ1", y, nz1[y]["gbp_m"], nz1[y]["basis"], nz1[y]["source_id"] + ";neso-hdd"),
-            _line("NZ2", y, otr2["counted"][y] + ro_mut[y], weakest(ro[y]["basis"], gb_basis),
-                  f"{ro[y]['source_id']};{SRC_SUBNAT};ons-ciqy-ffl"
+            _line("NZ2", y, otr2["counted"][y] + ro_mut[y], weakest(ro[y]["basis"], ro_gb_basis),
+                  f"{ro[y]['source_id']};{ro_gb_src};ons-ciqy-ffl"
                   + (f";{subsidies.SRC_RO_MUT}" if ro_mut[y] else ""),
-                  gb_note + (f"; Fossil Fuel Levy on the road at its 2001 level (0097) -{otr_nz2:.0f}" if otr_nz2 else "")
+                  ro_gb_note + (f"; Fossil Fuel Levy on the road at its 2001 level (0097) -{otr_nz2:.0f}" if otr_nz2 else "")
                   + (f"; GB RO mutualisation received +{ro_mut[y]:.1f} (decision 0169)" if ro_mut[y] else "")),
             _line("NZ3", y, fit[y]["gbp_m"], fit[y]["basis"], fit[y]["source_id"],
                   label=None if s.fit_basis == "levelisation" else "Feed-in tariffs (scheme value)"),
@@ -1539,8 +1613,11 @@ def val(b: dict, lid: str) -> float:
 
 # ----------------------------------------------------------------------------- ranges
 
-# Decision 0144 (Richard Lyon, 20 Oct 2026): row names used by the switch registries and the sensitivity rows.
-FEEDBACK_KRICHENE = "gas-price feedback (Krichene world long-run pair, 0.16 + 0.45 = 0.61)"   # item 2, row B
+# Decision 0144 (Richard Lyon, 20 Oct 2026) & v4-s48 (Rulings D4, M1-05): switch registry names.
+FEEDBACK_KRICHENE = "gas-price feedback (Krichene world long-run pair, 0.16 + 0.45 = 0.61)"   # 1918-2004 (methods page in v4-s48)
+FEEDBACK_KRICHENE_1974 = "gas-price feedback (Krichene world long-run pair 1974-2004, 0.21 + 0.06 = 0.27)"   # v4-s48 D4 range row
+GEN_NZ_NONE = "generators' net-zero charge (none)"                                             # v4-s48 M1-05 range row
+CLOSURES_ACTUAL = "closures as they actually happened"                                         # v4-s48 D4 moved into range
 MOE_STACK = "merit-order uplift (engine's own stack estimate)"                                 # item 4A
 EXTRA_AT_COST = "extra running at fuel, running and transport cost (the v4-s36 mix)"            # item 1, row C
 MOE_UCL = "merit-order uplift 2021-23: UCL short-run (preprint)"                                # item 3, row B
@@ -1557,11 +1634,11 @@ SWITCHES: dict[str, tuple[Settings, ...]] = {
     "balancing (other sourced share / baseline)": (),            # filled in switch_settings()
     "grid renewal R (low / high)": (replace(CENTRAL, renewal="low"), replace(CENTRAL, renewal="high")),
     "gas transport (none)": (replace(CENTRAL, transport=False),),
-    # Decision 0144 item 4A (Richard Lyon, 20 Oct 2026): the engine's own four-block stack estimate moved to the
-    # methods page (kept as a sensitivity row, METHOD_SWITCHES); the feedback row rebuilt with a paired
-    # elasticity: Krichene's own world long-run pair (0144 item 2, sensitivity row B). v4-s36's supply-only rows
-    # (0.34 / 0.06) are gone with the supply-only formula.
-    FEEDBACK_KRICHENE: (replace(CENTRAL, gas_feedback="krichene_lr"),),
+    # v4-s48 Ruling D4: Krichene 1974-2004 (e=0.27) replaces WWI 1918-2004 (e=0.61) in SWITCHES;
+    # closures='actual' and gen_nz_charge='none' (M1-05) join SWITCHES.
+    FEEDBACK_KRICHENE_1974: (replace(CENTRAL, gas_feedback="krichene_lr_1974"),),
+    GEN_NZ_NONE: (replace(CENTRAL, gen_nz_charge="none"),),
+    CLOSURES_ACTUAL: (replace(CENTRAL, closures="actual"),),
 }
 # 0097 (ticket 26): the named sensitivity on_the_road_cash_flat, the 2001 levels of NZ2 and NZ10 held in cash.
 # Separate from ticket 12's CCL cash-frozen switch (the paper prints the two apart).
@@ -1591,8 +1668,8 @@ METHOD_SWITCHES: dict[str, tuple[Settings, ...]] = {
     "merit-order uplift (smaller of model / Shao)": (replace(CENTRAL, moe="smaller"),),
     MOE_UCL: (replace(CENTRAL, moe_crisis="ucl_stmoe"),),   # 0069; 0144 item 3 row B
     "no gas-price feedback": (replace(CENTRAL, gas_feedback="none"),),
+    FEEDBACK_KRICHENE: (replace(CENTRAL, gas_feedback="krichene_lr"),),   # v4-s48 D4: 1918-2004 moved out of SWITCHES
     "no coal load-factor cap (s23b rule)": (replace(CENTRAL, coal_lf="none"),),
-    "closures as they actually happened": (replace(CENTRAL, closures="actual"),),
     "new build gas only (no new coal, s22 rule)": (replace(CENTRAL, newbuild="gas_only"),),
     # rpi_x, CCL cash-frozen and the 2001 levels cash-flat moved to SWITCHES (the range) by decision 0112
     # Decision 0144 (Richard Lyon, 20 Oct 2026): item 4A, the four-block stack estimate, out of the range and kept
@@ -1601,7 +1678,7 @@ METHOD_SWITCHES: dict[str, tuple[Settings, ...]] = {
     MOE_STACK: (replace(CENTRAL, moe="model"),),
     EXTRA_AT_COST: (replace(CENTRAL, extra_running="cost"),),
 }
-# RB v1.1 (decision 0160, card [internal ticket]): switches built OFF by default and run as named rows so their value is
+# RB v1.1 (decision 0160, card t_bf883717): switches built OFF by default and run as named rows so their value is
 # measured, but held out of the range, the methods page and the headline until Richard rules where each is printed
 # (rulings sheet R10, R13, R18; O5a is the 0044 "note run only"). Read by `one_at_a_time` into its `held` block,
 # which no range or table key reads. A ruling moves a row into SWITCHES or METHOD_SWITCHES; nothing here is central.
@@ -1681,6 +1758,34 @@ def ranges() -> dict:
         out[y]["low"] = out[y]["central"] + sum(v["low"] for v in sw)
         out[y]["high"] = out[y]["central"] + sum(v["high"] for v in sw)
     return out
+
+
+def combined_scenario_settings() -> tuple[Settings, Settings]:
+    """v4-s48 Ruling D4 (M1-08): coherent joint low and joint high Settings combining the major downside and
+    upside SWITCHES simultaneously (actual engine builds capturing full parameter interactions)."""
+    shares = balancing_workbook_shares()
+    lo_opt, lo_w = go4_stacked_choice().split("|")
+    hi_opt, hi_w = go4_high_choice().split("|")
+    pick = {"first": shares[2018], "min": min(shares.values()), "max": max(shares.values())}
+    low_s = replace(
+        CENTRAL,
+        closures="actual",
+        gen_nz_charge="none",
+        go5_index="rpi_x",
+        bal_option=lo_opt, bal_share=pick[lo_w],
+        margin="high",
+    )
+    high_s = replace(
+        CENTRAL,
+        gas_feedback="krichene_lr_1974",
+        cm_rule="full",
+        renewal="low",
+        bal_option=hi_opt, bal_share=pick[hi_w],
+        ccl_baseline="cash_2001",
+        otr_indexation="cash",
+        margin="low",
+    )
+    return low_s, high_s
 
 
 # ----------------------------------------------------------------------------- §9.3

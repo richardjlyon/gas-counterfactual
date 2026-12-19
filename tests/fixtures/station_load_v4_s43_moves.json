@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: tests/test_station_load_0059.py test 2, the fleet keys of b435 (pre_s37 B.build(V435), real register) that differ from the frozen v4-s35 run file at v4-s43, from work/[internal ticket]/repin_s43.py at commit dc6889cdf8b6; outside 2002-05 every value equals the v4-s42 fixture; 2002-05 moved by decision 0197 (each year's own NI list).",
+ "_comment": "Card t_b7f775eb: tests/test_station_load_0059.py test 2, the fleet keys of b435 (pre_s37 B.build(V435), real register) that differ from the frozen v4-s35 run file at v4-s43, from work/t_b7f775eb/repin_s43.py at commit dc6889cdf8b6; outside 2002-05 every value equals the v4-s42 fixture; 2002-05 moved by decision 0197 (each year's own NI list).",
  "moves": {
   "2002": {
    "gas_burn_twh": {

@@ -1,4 +1,4 @@
-"""RB v1.1 F1 and F2 for Annex B (card [internal ticket] item 1, after W2; read-through items 49 and 84-98).
+"""RB v1.1 F1 and F2 for Annex B (card t_6c0411d4 item 1, after W2; read-through items 49 and 84-98).
 
 F1: each Annex B line carries its tag: measured, modelled or labelled estimate. The tag is the engine's own data basis
 for that line and year (the weakest evidence among its inputs): "estimated" prints as "labelled estimate" (0007).

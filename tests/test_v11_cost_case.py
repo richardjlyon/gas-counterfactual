@@ -1,4 +1,4 @@
-"""RB v1.1 O2 (decision 0160, card [internal ticket]): a plant-cost case threaded through `fossil_fleet.edition()` and its
+"""RB v1.1 O2 (decision 0160, card t_bf883717): a plant-cost case threaded through `fossil_fleet.edition()` and its
 readers, off by default ('medium' = v4-s37), run as two held rows for ruling R13:
 
 - 'high_capital': the editions' high column for the capital rows only (pre-development, construction / EPC,
@@ -38,7 +38,7 @@ HIGH = {
     (2021, "ccgt"): (20.0, 700.0, 16100.0),             # EGC 2020 KeyData CCGT H Class 2025: High; infrastructure single
     (2024, "ccgt"): (20.0, 700.0, 34600.0),             # EGC 2023 Annex A CCGT H Class 2025: High rows
     # v4-s42 (A4, decision 0195): 2025 is costed on EGC 2023 Annex A (2025 column), read by hand from the stored
-    # workbook (work/[internal ticket] egc_col.py): CCGT H Class and OCGT 600MW 500 hr, High rows. Was EGC 2025 (1100 / 600).
+    # workbook (work/t_4c8d4798 egc_col.py): CCGT H Class and OCGT 600MW 500 hr, High rows. Was EGC 2025 (1100 / 600).
     (2025, "ccgt"): (20.0, 700.0, 34600.0),             # EGC 2023 Annex A CCGT H Class 2025: High rows
     (2025, "ocgt"): (30.0, 300.0, 34600.0),             # EGC 2023 Annex A OCGT 600MW 500 hr 2025: High rows
 }
@@ -103,7 +103,7 @@ def test_settings_default_medium_and_two_held_rows():
     assert [s.cost_case for s in B.HELD_SWITCHES[B.HELD_O2_CAP]] == ["high_capital"]
     for reg in (B.switch_settings(), B.METHOD_SWITCHES):
         assert all(s.cost_case == "medium" for sets in reg.values() for s in sets)
-    assert B._lfl_args(B.replace(B.CENTRAL, cost_case="high_capital"), 2018)[-1] == "high_capital"
+    assert "high_capital" in B._lfl_args(B.replace(B.CENTRAL, cost_case="high_capital"), 2018)
 
 
 def test_all_new_fleet_refuses_a_cost_case_it_does_not_carry():

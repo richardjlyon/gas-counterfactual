@@ -1,4 +1,4 @@
-"""RB v1.1 new keys (decision 0160, card [internal ticket]): tables whose numbers are already in the run file but had no key.
+"""RB v1.1 new keys (decision 0160, card t_bf883717): tables whose numbers are already in the run file but had no key.
 No number moves. Each key is checked against the released v4-s37 keys it must add up to (out/figures/v4-s37.json),
 never against its own code. All run on the released v4-s37 run file (light)."""
 from __future__ import annotations
@@ -178,7 +178,7 @@ def test_a3_keys_2025p_print_false_and_the_working_adds_to_the_released_keys(run
     assert v["npg_estimate_2025p_low_gbp_bn"] == pytest.approx(0.4 * r)
     assert v["npg_estimate_2025p_gross_gbp_bn"] == pytest.approx(2.0 * r)
     for k in ("npg_estimate_2025p_central_gbp_bn", "npg_estimate_2025p_low_gbp_bn", "npg_estimate_2025p_gross_gbp_bn"):
-        assert K.DECLARED[k]["print"] is True and K.DECLARED[k]["ruling"] == "R21 (a)"   # 0163 ([internal ticket])
+        assert K.DECLARED[k]["print"] is True and K.DECLARED[k]["ruling"] == "R21 (a)"   # 0163 (t_6c0411d4)
         assert K.values(run)[k] is None                         # v4-s37 has no 2025 row
     w = v["table_npg_working"]
     assert [x["year"] for x in w["years"]] == list(range(2002, 2025))

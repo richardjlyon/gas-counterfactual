@@ -1,4 +1,4 @@
-"""Read each Excel workbook once per process (card [internal ticket], 20 Oct 2026).
+"""Read each Excel workbook once per process (card t_bf43d1db, 20 Oct 2026).
 
 One export used to open the EGC cost workbooks 598 times (`fossil_fleet.edition` has no cache, and
 EGC 2020 KeyData re-parses a 20.7 MB external-link part on every open) and the ECR capacity workbook

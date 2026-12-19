@@ -1,4 +1,4 @@
-"""RB v1.1 rows placed by ruling (decision 0163, card [internal ticket] item 3).
+"""RB v1.1 rows placed by ruling (decision 0163, card t_6c0411d4 item 3).
 
 O2, R13 (a) (DESNZ's published high case as it stands, capital and hurdle rate) and O3, R18 (a) (nuclear in
 the Capacity Market at its auction obligation) are methods-page rows; M10, R10 (a) (UCL long-term 2021-23) and A5,

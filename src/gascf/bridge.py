@@ -54,11 +54,11 @@ from gascf.subsidies import ccl_electricity_exempt_period
 RAW = Path(__file__).parents[2] / "data/raw"
 # Stored byte copies of the live Clock, GitHub master 35132e73 (files as served 21 Oct 2026, equal by sha256 to
 # that commit's site/data), so the bridge does not move when the Clock's working tree does (review s25c).
-# SHA-256 in data/raw/SHA256SUMS. v4-s39 (card [internal ticket]) replaced the stale cf9b292e copy (2026-10-10), which
+# SHA-256 in data/raw/SHA256SUMS. v4-s39 (card t_a6fd25b7) replaced the stale cf9b292e copy (2026-10-10), which
 # stays in data/raw for reruns of v4-s38 and earlier.
 CLOCK = RAW / "subsidy_clock/s39-combined-annual_35132e73.csv"
 CLOCK_TIMESERIES = RAW / "subsidy_clock/s39-timeseries_35132e73.json"
-CLOCK_HOUSEHOLDS = 29_000_000          # subsidy-clock/reference/context.yaml 'households'
+CLOCK_HOUSEHOLDS = 29_000_000          # model-bill-already-paid/reference/context.yaml 'households' (the Clock's, aios-harness#140)
 SRC_CLOCK = "subsidy-clock-combined-annual-2026-10-21"
 SRC_CLOCK_TS = "subsidy-clock-timeseries-2026-10-21"
 COLS = ("cfd_renewable", "constraints", "capacity_market", "ro", "fit", "ccl", "ets", "tnuos",

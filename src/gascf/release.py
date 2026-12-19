@@ -109,12 +109,12 @@ def release(version: str, run: Path, note: str, *, root: Path = ROOT, tests: dic
 # ----------------------------------------------------------------------------- ticket 32 (B16)
 
 # release-suite-run.md D1, one process: Richard, 18 Oct 2026, never `pytest -n` (parallel runs crashed the VM).
-# `-p no:xdist` keeps it single even if a config ever adds -n. K7 (card [internal ticket]): -rfEsxX, the command the 0-failed
-# suite was proved with (M4 job [internal ticket]-jS3), so an xfail or an xpass is named in the kept log.
+# `-p no:xdist` keeps it single even if a config ever adds -n. K7 (card t_829491f5): -rfEsxX, the command the 0-failed
+# suite was proved with (M4 job t_68fa7aba-jS3), so an xfail or an xpass is named in the kept log.
 SUITE_COMMAND = ["python", "-m", "pytest", "-p", "no:xdist", "-p", "no:cacheprovider", "-q", "-rfEsxX"]
 # Failures Richard ruled to stay red, each disclosed in the paper, by pytest node id -> decision. The cut accepts a
 # suite whose failures are exactly a subset of these (no errors, every failure named in the -rf report) and records
-# them in the row; anything else is refused. Empty since card [internal ticket] (sweep 5.11): decision 0111's ticket 13 test 7
+# them in the row; anything else is refused. Empty since card t_68fa7aba (sweep 5.11): decision 0111's ticket 13 test 7
 # (tests/test_fossil_like_for_like.py::test_early_years_gap_close_to_net_zero_extras_pooled) has passed since RB v1.1
 # M6 (0163 R7 (a)); a passing test left here could go red at a gate unnoticed.
 DISCLOSED_FAILURES: dict[str, str] = {}
@@ -129,7 +129,7 @@ def _failed_ids(out: str) -> list[str]:
     return [m.group(1) for m in re.finditer(r"^FAILED (\S+)", out, flags=re.MULTILINE)]
 
 
-# Card [internal ticket] (sweep 5.1): the gate keeps its full suite output. Each run's output and junit go to
+# Card t_68fa7aba (sweep 5.1): the gate keeps its full suite output. Each run's output and junit go to
 # .release-logs/<version>/ (kept whether the cut is refused or not; the folder ignores itself, so a refused cut still
 # leaves `git status` clean), and on a cut that is written, to out/tests/<version>-<phase>.log and -junit.xml, pinned
 # by sha256 in the row's suite_output and carried into the bundle.
@@ -159,7 +159,7 @@ def junit_counts(junit: Path) -> dict:
 
 
 def run_in_full(summary: dict, junit: Path) -> str | None:
-    """K1 (card [internal ticket]; critic finding 1; the CE's rule for the v4-s40 cut: 0 skipped, 0 failed in the saved
+    """K1 (card t_829491f5; critic finding 1; the CE's rule for the v4-s40 cut: 0 skipped, 0 failed in the saved
     junit; the paper says the suite "ran in full"). None if the run skipped nothing and its junit agrees with its
     summary line; otherwise the reason it did not run in full. Read by the code, so no person has to read the junit."""
     if summary["skipped"] > 0:
@@ -179,7 +179,7 @@ def run_in_full(summary: dict, junit: Path) -> str | None:
     return None
 
 
-# K4, card [internal ticket] (critic finding 4; sweep T6, sweep-technical R8b): figures.json carries 44 nested null or empty
+# K4, card t_829491f5 (critic finding 4; sweep T6, sweep-technical R8b): figures.json carries 44 nested null or empty
 # fields (the same in v4-s39 and v4-s40). They are recorded by path in this file, and the cut passes only when the
 # figures it writes have EXACTLY that set: a new null fails, and so does filling one without updating the record.
 NULL_FIELDS_FILE = "reference/figures_null_fields.json"
@@ -223,7 +223,7 @@ def check_null_fields(fig_path: Path, root: Path = ROOT) -> dict:
 def cut(version: str, run: Path, note: str, *, commit: str, root: Path = ROOT, runner=None) -> dict:
     """Cut a release with its own test-suite record (release-suite-run.md D1-D4): refuses a dirty tree or
     HEAD ≠ `commit`, runs the full suite in that checkout, refuses on any failure or error other than the disclosed
-    (DISCLOSED_FAILURES) and release-pending (RELEASE_PENDING) ones, and on any skip (K1, card [internal ticket]: the summary
+    (DISCLOSED_FAILURES) and release-pending (RELEASE_PENDING) ones, and on any skip (K1, card t_829491f5: the summary
     line and the junit must both show 0 skipped and agree), records the
     result in the releases.yaml row and the run file's meta.test_suite. It never tags: Richard tags the commit."""
     dirty = _git("status", "--porcelain", root=root)
@@ -269,12 +269,12 @@ def cut(version: str, run: Path, note: str, *, commit: str, root: Path = ROOT, r
         payload["meta"]["test_suite"] = tests
         run_path.write_text(json.dumps(payload, indent=1, allow_nan=False))
         figs = write_figures(run_path, fig_path, root=root)  # ticket 35 / R2-SP1a: non-None gate
-        nulls = check_null_fields(figs, root)                 # K4 ([internal ticket]): the exact expected null set
+        nulls = check_null_fields(figs, root)                 # K4 (t_829491f5): the exact expected null set
         row = release(version, run, note, root=root, tests=tests, figures=figs)
     except BaseException:
         restore()                       # a refused cut leaves the tree as it found it (code review, 19 Oct 2026)
         raise
-    # Card [internal ticket] (sweep 5.2): EVERY cut re-runs tests/test_releases.py against the new row, not only when a
+    # Card t_68fa7aba (sweep 5.2): EVERY cut re-runs tests/test_releases.py against the new row, not only when a
     # release-pending test failed (at v4-s40 none was pending, so the row's own CM case would have shipped red).
     # A failure other than a disclosed one (DISCLOSED_FAILURES), or any error, rolls the release back.
     pout, pdur, p_log, p_junit = _logged_run(runner, POST_RELEASE_COMMAND, root, version, "post-release")

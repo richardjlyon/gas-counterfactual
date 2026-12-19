@@ -1,4 +1,4 @@
-"""Card [internal ticket], sweep-flags row 6 (0175 items 2 and 9; 0177): the life-extension method check (R6 (a), R33: CEPA/GHD
+"""Card t_68fa7aba, sweep-flags row 6 (0175 items 2 and 9; 0177): the life-extension method check (R6 (a), R33: CEPA/GHD
 2025 £81/kW per five years on kept coal) prints a change of exactly 0.0 on v4-s40. Show why, from the run file.
 
 - The run file carries kept coal's pay by year (fleet[y].kept_coal_pay: fixed cost, the road margin after the

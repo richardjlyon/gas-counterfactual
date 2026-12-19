@@ -1,0 +1,47 @@
+{
+ "about": "Forward model, stage 2 (aios-harness#289; forward-spec.md P9; rulings C1, C10, C18): Britain's nuclear stations of 2025, each with its operator's published end of generation and the saved source that prints it (items-1-16.md item 3; files under data/raw/forward/, each in data/FETCH.tsv). The model checks each quote is in its file and reads each station's capacity from DUKES 2026 Table 5.11 (data/raw/DUKES_5.11.xlsx, sheet '5.11 Full list', by the site name here), the edition of the station list (C10). 'generates_to' is the last month of generation (YYYY-MM). Sizewell B has two published facts and no default (C18): the run must name which closing year it takes; a year printed with no month is read as closing on 1 January of that year: the proposed contract runs 'starting from 2035, the original closure date' (DESNZ, gov.uk news, 8 Jul 2026, data/raw/forward/govuk_nuclear/govuk-news-sizewell-b-lifetime-extension-to-2055.html), and EDF's '20-year Sizewell B life extension (2035-2055)' runs from the start of 2035 to the start of 2055, so without the contract Sizewell B generates nothing in 2035, and with it nothing in 2055.",
+ "stations": [
+  {
+   "site": "Hartlepool",
+   "generates_to": "2030-03",
+   "source": "data/raw/forward/edf_energy/edf-news-uk-energy-security-supported-further-nuclear-power-station-life-extensions.html",
+   "quote": "Heysham 1 and Hartlepool nuclear power stations are to generate to March 2030"
+  },
+  {
+   "site": "Heysham 1",
+   "generates_to": "2030-03",
+   "source": "data/raw/forward/edf_energy/edf-news-uk-energy-security-supported-further-nuclear-power-station-life-extensions.html",
+   "quote": "Heysham 1 and Hartlepool nuclear power stations are to generate to March 2030"
+  },
+  {
+   "site": "Heysham 2",
+   "generates_to": "2030-03",
+   "source": "data/raw/forward/edf_energy/edf-news-2025-fleet-update.html",
+   "quote": "Torness and Heysham 2 were not in scope for that review and are currently due to generate until March 2030"
+  },
+  {
+   "site": "Torness",
+   "generates_to": "2030-03",
+   "source": "data/raw/forward/edf_energy/edf-news-2025-fleet-update.html",
+   "quote": "Torness and Heysham 2 were not in scope for that review and are currently due to generate until March 2030"
+  },
+  {
+   "site": "Sizewell B",
+   "generates_to": null,
+   "published": [
+    {
+     "case": "without_contract",
+     "closes": 2035,
+     "source": "data/raw/forward/govuk_nuclear/cma-sau-referral-edf-energy-nuclear-generation.html",
+     "quote": "Without intervention, the plant is currently expected to cease operations in 2035"
+    },
+    {
+     "case": "with_contract",
+     "closes": 2055,
+     "source": "data/raw/forward/edf_energy/edf-news-milestone-moment-sizewell-b-life-extension-agreement.html",
+     "quote": "Now Heads of Terms have been signed on a CfD to extend the lifetime out to 2055"
+    }
+   ]
+  }
+ ]
+}

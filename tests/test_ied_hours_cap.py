@@ -1,4 +1,4 @@
-"""Card [internal ticket] (measure only; Richard has not ruled): kept coal obeys each unit's IED hours cap.
+"""Card t_90ef8976 (measure only; Richard has not ruled): kept coal obeys each unit's IED hours cap.
 
 Switch: coal_lf rule. "dukes_max" (default, OFF) is v4-s38. "dukes_max+ied_<reading>_<hours>" ON:
   reading "permits" = each kept unit held to its station's real post-1-July-2020 permit (analyst reading B:

@@ -316,6 +316,226 @@
     "out/tests/v4-s43-post-release.log": "cc2c0f14c0e57847f20cffb52565c19e287c01504cd3e5a10048e878564d97aa",
     "out/tests/v4-s43-post-release-junit.xml": "720762afd1ab7758493f5539716e3e0cc54d72dfa68f1adacff91dfde8e95756"
    }
+  },
+  {
+   "version": "v4-s44",
+   "date": "2026-11-23",
+   "commit": "447325a0df6226d5fd5348bdacc8737c791513bb",
+   "run_commit": "adad7191a63c256826294db0a251b49aa7611cb8",
+   "run_file": "out/v4/2026-11-22-s44.json",
+   "run_sha256": "1e2b9aa5d95d44899d94649424205065c99d298f988575e9180955a23f2cff65",
+   "clock_export_file": "out/clock/v4-s44.json",
+   "clock_export_sha256": "5a6aa3cfe3907896adf8f297160d8b6bcc0da95305ee242f9e88b396bf032760",
+   "note": "v4-s44: new keys only, the road's cost of power per megawatt hour its fossil fleet generates, by year 2002-2025, and the electricity side of the 2001 energy-saving scheme's level as the road keeps it, by year 2002-2026, both in 2024 prices; no figure of v4-s43 moves. The suite needs pdftotext 25.03.0 first on the path and the shared cost register's home (SHARED_COST_REGISTER_HOME or its default path): see RERUN.md",
+   "tests": {
+    "commit": "447325a0df6226d5fd5348bdacc8737c791513bb",
+    "passed": 1847,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 112,
+    "duration_s": 1145.07,
+    "started_utc": "2026-11-23T00:42:49+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s44.json",
+   "figures_sha256": "d824fee6b73e0d194b5230cc89330d7b0cca90a449cb67bb940e0ce601902e45",
+   "post_release_check": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 0.69,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 44,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s44-suite.log": "aa17572f114f4f57c636bdaed4bb3a230bfa6ba6efa3b87bf375df033e962260",
+    "out/tests/v4-s44-suite-junit.xml": "0a5729c47be9a68c23a5f21f49fd2e5f0902e54c60265cdc066c3541866c4ccc",
+    "out/tests/v4-s44-post-release.log": "ec9941c43670a293c87b368afde4fb28109797e28353f33c0db9baa0e5071c73",
+    "out/tests/v4-s44-post-release-junit.xml": "b2e9a5a53061bbf5fc30e414d820693e1bd029bcae120929f0724e1ba51f57e1"
+   }
+  },
+  {
+   "version": "v4-s45",
+   "date": "2026-11-24",
+   "commit": "d7240378649094779ab46634877703c6811f1361",
+   "run_commit": "d7240378649094779ab46634877703c6811f1361",
+   "run_file": "out/v4/2026-11-24-s45.json",
+   "run_sha256": "6e8cc25f6485a659d708b0ed87626ae86d648175950729500e8a38efce57205d",
+   "clock_export_file": "out/clock/v4-s45.json",
+   "clock_export_sha256": "b667d919a7755b6f5525907eaf0f7c1f25ee4871822ac3b2ba6630190a54cb9d",
+   "note": "v4-s45: new keys only, the forward model of the normal system, 2026 to 2050 (the fwd.* family), run on five fixed inputs held in reference/forward/settled_inputs.json, so an export needs nothing set by hand; no figure of v4-s44 or v4-s43 moves. The suite needs pdftotext 25.03.0 first on the path and the shared cost register's home (SHARED_COST_REGISTER_HOME or its default path): see RERUN.md",
+   "tests": {
+    "commit": "d7240378649094779ab46634877703c6811f1361",
+    "passed": 2320,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 113,
+    "duration_s": 2321.2,
+    "started_utc": "2026-11-24T23:16:40+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s45.json",
+   "figures_sha256": "f43a77799301bf0d21a13da4d671e497672d4f01ce094d66372f34e61ddbd78e",
+   "post_release_check": {
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 1.0,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 44,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s45-suite.log": "44e4648f9cbdd6485bae5c061cac72d4e9cade1108d356c288e3c11a39369aba",
+    "out/tests/v4-s45-suite-junit.xml": "00740eb9793a74a9884b7e0a8de85b398e98830f113f67f96b43d5eea9878f52",
+    "out/tests/v4-s45-post-release.log": "9a187f05a1d92275e75c665912495a97b85e18a71650d5975113cafbe0fb0358",
+    "out/tests/v4-s45-post-release-junit.xml": "90f1f125831fcc549d768409daba3e38c672081ca6855e7ad67898ee9faa1ad1"
+   }
+  },
+  {
+   "version": "v4-s46",
+   "date": "2026-11-29",
+   "commit": "a5f3f43b1a992d64bb56b96f881e5dea35b408d9",
+   "run_commit": "a5f3f43b1a992d64bb56b96f881e5dea35b408d9",
+   "run_file": "out/v4/2026-11-29-s46.json",
+   "run_sha256": "b8a1826abd52acd897737791b408db4531f77df51cbe16ee1dbe20a91efaadab",
+   "clock_export_file": "out/clock/v4-s46.json",
+   "clock_export_sha256": "a071aeef170220462aa40153075bf7d06ae8af64eab6ed81829ae9bec5860d70",
+   "note": "v4-s46: new keys only, the normal system's high-voltage grid, 2026 to 2050, with power stations' share of the grid charge taken off for the onshore network alone, and each run's total, its cost after 2050 and the things' electricity on that grid (every new key ends .onshore_share.real, with the shares as check keys); no figure of v4-s45, v4-s44 or v4-s43 moves. The suite needs pdftotext 25.03.0 first on the path and the shared cost register's home (SHARED_COST_REGISTER_HOME or its default path): see RERUN.md",
+   "tests": {
+    "commit": "a5f3f43b1a992d64bb56b96f881e5dea35b408d9",
+    "passed": 2377,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 114,
+    "duration_s": 2326.81,
+    "started_utc": "2026-11-29T03:56:53+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s46.json",
+   "figures_sha256": "5d39f2b259fc04d02355eb2aca64bbf72d94f20d101d8922d34d72da782cde0c",
+   "post_release_check": {
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 1.04,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 44,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s46-suite.log": "bc6f8064d5b02cd02ad230de06aed1337ef1263fb13c99ea439dcbc127e013a8",
+    "out/tests/v4-s46-suite-junit.xml": "cc8a120ad028e7b41dab779393a3801aae696441320a1055dde1688b2a220fb7",
+    "out/tests/v4-s46-post-release.log": "a400a1c64fcbdcadedc8b081bb63fbd662b48fc1f51a07643c1bfda783b77fc1",
+    "out/tests/v4-s46-post-release-junit.xml": "fdfdeaa9addaa33cf749ca97e45a979158c3696968e8958069fa0756625f305a"
+   }
+  },
+  {
+   "version": "v4-s47",
+   "date": "2026-11-29",
+   "commit": "248505e88cce798eb979c1084fa306d7c508e6c6",
+   "run_commit": "248505e88cce798eb979c1084fa306d7c508e6c6",
+   "run_file": "out/v4/2026-11-29-s47.json",
+   "run_sha256": "541e8adf399b3725ad5919aec5f48bdc05e51146f1bd7faf60b799fadb07f190",
+   "clock_export_file": "out/clock/v4-s47.json",
+   "clock_export_sha256": "fcdaebb497c8a8b072e04a19fc2312ee15317dc9c8e43c611fdd306be3faef40",
+   "note": "v4-s47: a correction, figures move. In the past years 2002 to 2025 the normal system's high-voltage grid has power stations' share of the grid charge taken off for the onshore network alone, wherever that grid is used (the grid line, and the sum taken off the normal system's price of power); four charging years whose documents do not print offshore wind farms' local charges are estimated by NESO's own 75% rule. The grid line 2002 to 2024 falls from GBP 14.55bn to GBP 12.11bn and the power line rises to match; the headline falls by GBP 1.7m. 115 new keys (the shares by year, the rule, the weak points, two forward checks) and one new central setting, so earlier bases can still be rebuilt; every forward value of v4-s46 is unchanged, its words corrected. The suite needs pdftotext 25.03.0 first on the path and the shared cost register's home (SHARED_COST_REGISTER_HOME or its default path): see RERUN.md",
+   "tests": {
+    "commit": "248505e88cce798eb979c1084fa306d7c508e6c6",
+    "passed": 2533,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 114,
+    "duration_s": 2354.79,
+    "started_utc": "2026-11-29T16:38:08+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s47.json",
+   "figures_sha256": "b629089df6928c2d9d0e79852d99a20734c576924512375bcc7ddafe2f2d8402",
+   "post_release_check": {
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 1.11,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 45,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s47-suite.log": "c4caf0ff719a29f8ec3af680275b90af4c3daf9cc4dad21b892aa8336e0e3868",
+    "out/tests/v4-s47-suite-junit.xml": "6188b45270ada29fbefbb4511d85033adc4e3b4db7ca3ee63d2714d661941e69",
+    "out/tests/v4-s47-post-release.log": "0c1b8a1010a8169d7a7a2bce3b70bef8da0ce0b868edea79fa133316b3a7c957",
+    "out/tests/v4-s47-post-release-junit.xml": "d6de57259771b3997ebe325518e92d845d8955249eba88f7c18b7b5b00195263"
+   }
+  },
+  {
+   "version": "v4-s48",
+   "date": "2026-12-18",
+   "commit": "2e67d29e154ff2b98d60a8451f829758a0713632",
+   "run_commit": "1f7057bf3d385a4bf0fa5eecb1871130d7a431f5",
+   "run_file": "out/v4/2026-12-18-s48.json",
+   "run_sha256": "f0fb0d9c77748c037a7c8dcb7fb9d6352fbd80ac157dfc3e1ab504854dc944c2",
+   "clock_export_file": "out/clock/v4-s48.json",
+   "clock_export_sha256": "2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b",
+   "note": "v4-s48: Pre-Crisis Remediation Phase 1A (M1-04 signed HH MID shaping for GO1k/station_load; M1-05 volumetric pre-Apr-2023 generator BSUoS only in gen_nz_charge; M1-06 NZ5 kept-coal CM alignment when GO1 pays GBP 0 fixed cost; M1-07 firm_capacity total de-rated CCGT & NZ CM-only disclosure; M1-09 balancing.py Jan-Mar 2026 date fix; M1-13 LEC double GB-scaling removed; D1 biomass MOE + CPIH-indexed Shao + 3-tranche CCGT; D2 non_power_gas fixes, 2022-23 LNG bottleneck sensitivity & paired Whole GB Energy Bill headline; D3 GO1k EU import carbon retained, co-equal UK-unilateral EU-ETS-retained scenario, exact EU ETS/UK ETS/CPS split & HMRC EGL in welfare reconciliation; D4 symmetric EU IED 1,500h caps on Drax 1-4/Lynemouth, seasonal CCGT maintenance 80%/88%, Krichene 1974-2004 & closures=actual & gen_nz_charge=none in SWITCHES, multi-parameter Combined Scenario Range, dup_c_own_bills_per_household_gbp, Ofgem GB share of UK ROC obligations). Electricity gap 2002-24 moves GBP 140.310bn -> GBP 112.544bn (whole GB energy bill GBP 94.235bn). All v4-s44..v4-s47 forward-model projection keys preserved unchanged.",
+   "tests": {
+    "commit": "2e67d29e154ff2b98d60a8451f829758a0713632",
+    "passed": 2558,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 132,
+    "duration_s": 2381.93,
+    "started_utc": "2026-12-18T21:04:28+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s48.json",
+   "figures_sha256": "d107c0eff0ee404cf15021887813ad3ec7ad8c28c1b8950c3f1753c5a65aa11c",
+   "post_release_check": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 1.35,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 44,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s48-suite.log": "a1581a24726399dad406d97ef169d38f809df1144eebca627520dd2a996023d4",
+    "out/tests/v4-s48-suite-junit.xml": "7eda462fae3e0ccd93371ec96be5255cfd39cd8f936c66825fe940648629ea45",
+    "out/tests/v4-s48-post-release.log": "05b549d986ff7a6115685f5410e01e763779b523c4d41f1bfbe7d8e9e169146d",
+    "out/tests/v4-s48-post-release-junit.xml": "d92d94de37a6f7ff2ab25f839f9c6912bc1bcea731a78fea42a1f72717a94918"
+   }
   }
  ]
 }

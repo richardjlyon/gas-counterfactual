@@ -1,5 +1,5 @@
 """RB v1.1 M7 (decision 0163, R8 (a)): carbon taken out of the price at the marginal plant's intensity from
-1 Jan 2009, at gas intensity before. Built as a switch, OFF by default (chief-executive, card [internal ticket],
+1 Jan 2009, at gas intensity before. Built as a switch, OFF by default (chief-executive, card t_dd53df12,
 21 Oct 2026: "Build (b) ... as a switch OFF by default, measure only, and measure (a) ... alongside it";
 Richard rules which, if either, goes into the central case).
 
@@ -29,7 +29,7 @@ ENV = "GASCF_M7_CARBON_MARGINAL"
 
 
 def test_gas_setting_leaves_the_carbon_price_unchanged(monkeypatch):
-    """v4-s39 (0167, M7 "A"; card [internal ticket]): the default is the merit order; 'gas' (v4-s38) is the explicit
+    """v4-s39 (0167, M7 "A"; card t_a6fd25b7): the default is the merit order; 'gas' (v4-s38) is the explicit
     setting that leaves the carbon price as it was."""
     from gascf import bills as B, carbon
     from gascf import marginal_carbon as M

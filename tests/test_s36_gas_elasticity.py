@@ -27,11 +27,13 @@ def test_gas_elasticity_names_inverse_of_keys():
 
 
 def test_switch_label_by_value():
-    """The SWITCHES label names its pair (0144 item 4A: feedback rows rebuilt with paired elasticities)."""
+    """The SWITCHES label names its pair (v4-s48 D4: 1974-2004 pair 0.21 + 0.06 = 0.27 in ranked SWITCHES;
+    1918-2004 world long-run pair moved to METHOD_SWITCHES)."""
     from gascf import bills as B
     lab = next(k for k in B.SWITCHES if k.startswith("gas-price feedback"))
-    assert lab == "gas-price feedback (Krichene world long-run pair, 0.16 + 0.45 = 0.61)" == B.FEEDBACK_KRICHENE
-    assert [s.gas_feedback for s in B.SWITCHES[lab]] == ["krichene_lr"]
+    assert lab == "gas-price feedback (Krichene world long-run pair 1974-2004, 0.21 + 0.06 = 0.27)" == B.FEEDBACK_KRICHENE_1974
+    assert [s.gas_feedback for s in B.SWITCHES[lab]] == ["krichene_lr_1974"]
+    assert B.FEEDBACK_KRICHENE in B.METHOD_SWITCHES
 
 
 def _block_above_gas_elasticity() -> str:

@@ -26,14 +26,23 @@ def test_tnuos_gen_share_read_from_documents():
     assert sh[2018] == pytest.approx(430.1 / 2670)
 
 
-def test_nz7_and_go5_lose_the_same_share():
+def test_nz7_loses_the_whole_share_and_go5_the_onshore_only_share():
+    """Rewritten on purpose for v4-s47 (aios-harness#311; report-series ADR 0296, "a"; the conductor's ruling B4). Until
+    v4-s46 this test was `test_nz7_and_go5_lose_the_same_share` and held GO5 = included x (1 - the whole share) in every
+    year. The rule now: NZ7 loses the share of NESO's whole charge; GO5 loses power stations' share of the onshore
+    network's charge (`grid.tnuos_gen_share_normal_cy`): the same share to CY2009, from charging year 2010/11 the
+    onshore-only share, smaller in every year 2010 to 2025."""
     new, old = g.nz7(), g.nz7(gen_share="included")
-    gs = g.tnuos_gen_share_cy()
+    gs, gn = g.tnuos_gen_share_cy(), g.tnuos_gen_share_normal_cy()
     go_new, go_old = g.go5(2025), g.go5(2025, gen_share="included")
     for y in YEARS:
         assert new[y]["gbp_m"] == pytest.approx(old[y]["gbp_m"] * (1 - gs[y]), rel=0.02)   # FY mix
-        assert go_new[y]["gbp_m"] == pytest.approx(go_old[y]["gbp_m"] * (1 - gs[y]))
+        assert go_new[y]["gbp_m"] == pytest.approx(go_old[y]["gbp_m"] * (1 - gn[y]))
         assert new[y]["gbp_m"] < old[y]["gbp_m"]
+        if y < 2010:
+            assert gn[y] == gs[y] == 0.27, y
+        else:
+            assert gn[y] < gs[y], y
     with pytest.raises(ValueError):
         g.nz7(gen_share="bogus")
 
@@ -87,7 +96,7 @@ def test_fit_levelisation_fund_values():
     assert s.FIT_FALLBACKS == []
 
 
-# C-008 (input audit [internal ticket]): Ofgem's published levelisation fund for FIT years 1-5, £, as printed in each
+# C-008 (input audit t_5206001f): Ofgem's published levelisation fund for FIT years 1-5, £, as printed in each
 # year's own annual report (file, table, PDF page). Typed from the PDFs, not from the engine.
 FIT_SY1_5_OFGEM = {
     2010: (14_435_324.77, "FIT_annual_report_2010-11.pdf", "Levelisation fund row", 5),

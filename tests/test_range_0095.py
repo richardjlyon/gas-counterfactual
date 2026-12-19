@@ -64,7 +64,7 @@ def run():
     gas = next(k for k in B.SWITCHES if k.startswith("gas-price feedback"))
     special = {
         "spare margin (6.6% / 8.2%)": [_opt(r, {"margin": "low"}, -0.1), _opt(r, {"margin": "high"}, 0.1)],
-        gas: [_opt(r, {"gas_feedback": "krichene_lr"}, 0.4)],          # 0144 4A: one paired row (was 0.34 / 0.06)
+        gas: [_opt(r, {"gas_feedback": "krichene_lr_1974"}, 0.4)],     # v4-s48 D4: 1974-2004 pair in ranked
         "kept_price (actual / fleet avg)": [_opt(r, {"kept_price": "actual"}, -0.7),
                                             _opt(r, {"kept_price": "fleet_avg"}, 0.0)],
         # the options the ticket-28 sensitivity keys look up by their settings
@@ -116,21 +116,23 @@ def test_case_b_never_enters_the_range(run, built):
 
 
 def test_every_registry_switch_needs_a_row(run):
+    from gascf import export_v4 as X
     r = json.loads(json.dumps(run))
+    r["meta"]["engine_version"] = X.ENGINE_VERSION
     r["one_at_a_time"]["ranked"] = {k: v for k, v in r["one_at_a_time"]["ranked"].items() if not k.startswith("spare")}
     with pytest.raises(KeyError, match="spare margin"):
         F.generate(r)
 
 
 def test_gas_feedback_row_labels_by_value_and_pair(built):
-    """0144 (v4-s37): the feedback row is named by its paired elasticity, never by an engine word; v4-s36's
-    sens_e006 / sens_e034 keys are gone with the supply-only rows."""
+    """0144 (v4-s37) & D4 (v4-s48): the ranked feedback row is Krichene's 1974-2004 pair (0.21 + 0.06 = 0.27),
+    named by its paired elasticity, never by an engine word."""
     import re
     from gascf.fossil_like_for_like import GAS_ELASTICITY
     rows = [r for r in _v(built, "table_one_at_a_time") if "gas_feedback" in r["settings"] and r["block"] == "ranked"]
-    assert [r["settings"]["gas_feedback"] for r in rows] == ["krichene_lr"]
+    assert [r["settings"]["gas_feedback"] for r in rows] == ["krichene_lr_1974"]
     for r in rows:
-        assert f"elasticity {GAS_ELASTICITY[r['settings']['gas_feedback']]:g} (supply 0.16 + demand 0.45)" in r["option"]
+        assert f"elasticity {GAS_ELASTICITY[r['settings']['gas_feedback']]:g} (supply 0.21 + demand 0.06)" in r["option"]
         assert not re.search(r"\b(low|high)\b", r["option"]), r["option"]
     assert "sens_e006_2002_24_gbp_bn" not in built["keys"] and "sens_e034_2002_24_gbp_bn" not in built["keys"]
 
@@ -154,7 +156,7 @@ def test_one_at_a_time_carbon_and_ccl_rows_apart(run, built):
     for r in _v(built, "table_one_at_a_time"):
         assert isinstance(r["lines_moved"], list)
     bad = json.loads(json.dumps(run))
-    bad["one_at_a_time"]["methods_page"]["closures as they actually happened"] = [
+    bad["one_at_a_time"]["ranked"]["closures as they actually happened"] = [
         _opt(bad, {"closures": "actual"}, 0.0, moved={"NZ1": 5.0})]
     assert "NZ1" in next(r for r in F.generate(bad)["keys"]["table_one_at_a_time"]["value"]
                          if r["switch"] == "closures as they actually happened")["lines_moved"]
@@ -186,7 +188,7 @@ def test_range_registry_is_switches_plus_the_0112_alternatives():
     assert B.NFFO_85_5 in RANGE_0112_ADDED and B.OTR_CASH_FLAT in RANGE_0112_ADDED and B.CCL_CASH_FROZEN in RANGE_0112_ADDED
     assert "merit-order uplift 2021-23: UCL short-run (preprint)" in B.METHOD_SWITCHES          # 2.4: M8 stays out
     assert "merit-order uplift 2021-23: UCL short-run (preprint)" not in B.SWITCHES
-    assert "closures as they actually happened" in B.METHOD_SWITCHES
+    assert "closures as they actually happened" in B.SWITCHES   # v4-s48 D4: promoted to ranked SWITCHES
 
 
 def test_0112_rows_are_ranked_and_can_set_an_end(run):
@@ -216,7 +218,7 @@ def test_named_range_row_keys_read_their_ranked_rows_0112(run):
 
 
 SENS_ROWS = {  # figures-keys.md rows (ticket 28): key -> (block, switch label, the option's settings or None if one)
-    "sens_closures_actual_2002_24_gbp_bn": ("methods_page", "closures as they actually happened", None),
+    "sens_closures_actual_2002_24_gbp_bn": ("ranked", "closures as they actually happened", None),
     "sens_margin_low_2002_24_gbp_bn": ("ranked", "spare margin (6.6% / 8.2%)", {"margin": "low"}),
     "sens_ic_metered_2002_24_gbp_bn": ("ranked", "interconnectors at peak (metered flow, v4-s35)", None),
     "sens_cm_kept_coal_2002_24_gbp_bn": ("ranked", "capacity market (kept coal in CM / full CM)",

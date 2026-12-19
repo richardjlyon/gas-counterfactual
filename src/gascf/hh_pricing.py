@@ -27,7 +27,7 @@ from functools import lru_cache
 ENV, SCOPE_ENV = "GASCF_M8_HH_PRICE", "GASCF_M8_SCOPE"
 METHODS = ("monthly", "mid_level", "mid_shape")
 SCOPES = ("fossil", "both")
-# v4-s39 central (card [internal ticket]; decision 0167, Richard Lyon 22 Oct 2026: "Approve."): MID shape in both Britains.
+# v4-s39 central (card t_a6fd25b7; decision 0167, Richard Lyon 22 Oct 2026: "Approve."): MID shape in both Britains.
 # "monthly" / "fossil" = v4-s38.
 DEFAULT, DEFAULT_SCOPE = "mid_shape", "both"
 MID_YEARS = range(2016, 2027)
@@ -120,6 +120,35 @@ class MonthSums:
         return {"covered_mw_hh": self.cov_w, "uncovered_mw_hh": self.unc_w, "gap_halfhours": self.gaps}
 
 
+class SignedMonthSums:
+    """Signed half-hourly accumulator for series that can be negative (e.g. `r.kept` when pumping or exports
+    exceed nuclear + imports) or non-negative (`r.station_load`). Unlike `MonthSums.add`, never drops `w <= 0`
+    and computes exact monthly cost directly (£m, from MW per half-hour) without dividing by `cov_w`."""
+    __slots__ = ("cov_w", "cov_wp", "unc_w", "gaps")
+
+    def __init__(self):
+        self.cov_w = self.cov_wp = self.unc_w = 0.0
+        self.gaps = 0
+
+    def add(self, mid: float | None, w: float, gap: bool = False) -> None:
+        if mid is None:
+            self.unc_w += w
+            self.gaps += int(gap)
+        else:
+            self.cov_w += w
+            self.cov_wp += w * mid
+
+    def cost_gbp_m(self, p_month: float, meth: str, mid_mean: float | None) -> float:
+        """Exact monthly energy cost, £m nominal, for weights `w` in MW per half-hour (MWh = w / 2, TWh = w / 2e6)."""
+        if meth == "monthly" or mid_mean is None:
+            return (self.cov_w + self.unc_w) * p_month / 2e6
+        if meth == "mid_level":
+            return (self.cov_wp + self.unc_w * p_month) / 2e6
+        if meth == "mid_shape":
+            return (self.cov_wp * (p_month / mid_mean) + self.unc_w * p_month) / 2e6
+        raise ValueError(meth)
+
+
 def effective(p_month: float, sums: "MonthSums | None", year: int, month: int, meth: str) -> float:
     if sums is None or meth == "monthly":
         return p_month
@@ -134,6 +163,26 @@ def demand_sums(year: int) -> dict:
     for r in rn.read_neso(year):
         out[r.day.month].add(mid_at(r.day, r.period), r.nd + r.embedded_wind + r.embedded_solar,
                              is_gap(r.day, r.period))
+    return out
+
+
+@lru_cache(maxsize=None)
+def kept_sums(year: int) -> dict[int, SignedMonthSums]:
+    """Signed half-hourly MID sums for `r.kept` (nuclear + PS - pumping + imports - exports), by month (M1-04)."""
+    from gascf import residual_neso as rn
+    out = {m: SignedMonthSums() for m in range(1, 13)}
+    for r in rn.residual_neso_year(year):
+        out[r.day.month].add(mid_at(r.day, r.period), r.kept, is_gap(r.day, r.period))
+    return out
+
+
+@lru_cache(maxsize=None)
+def station_load_sums(year: int) -> dict[int, SignedMonthSums]:
+    """Signed half-hourly MID sums for `r.station_load`, by month (M1-04)."""
+    from gascf import residual_neso as rn
+    out = {m: SignedMonthSums() for m in range(1, 13)}
+    for r in rn.residual_neso_year(year):
+        out[r.day.month].add(mid_at(r.day, r.period), r.station_load, is_gap(r.day, r.period))
     return out
 
 

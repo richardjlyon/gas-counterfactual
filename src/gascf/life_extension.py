@@ -1,4 +1,4 @@
-"""RB v1.1 M5: a life-extension cost for coal kept open past its real closing date (card [internal ticket]).
+"""RB v1.1 M5: a life-extension cost for coal kept open past its real closing date (card t_fa6c8885).
 
 Decision 0163 R6 (a) (Richard Lyon, 21 Oct 2026, as relayed: "Agree. Next."): in the central case if the analyst
 finds a published cost; a sensitivity row if the figure is only an assumption. No published coal figure was found

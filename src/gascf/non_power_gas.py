@@ -47,6 +47,8 @@ SRC_DUKES41 = "desnz-dukes-2026-4.1-gas-balance"
 SRC_SUBNAT_GAS = "desnz_subnational_consumption_2024_t7.2"
 YEARS = list(range(2002, 2025))          # 0099: 2002-24, matching the headline; 2025 only as year_2025p (v1.1 A3)
 E = {"central": GAS_ELASTICITY["central"], "krichene_lr": GAS_ELASTICITY["krichene_lr"]}   # 0144 item 2A
+E_LNG_BOTTLENECK_2022_23 = 0.169   # v4-s48 D2: Albrizio demand-only (e_s = 0) during 2022-23 NW Europe LNG bottleneck
+LNG_BOTTLENECK_YEARS = (2022, 2023)
 LABEL = "estimate (0007): extra cost to non-power gas users, beside the gap, never added to it (0070)"
 METHOD = ("0070 D1: rise = dQ / (e Q) from the engine's feedback; gross = rise x actual gas price x non-power gas "
           "volume (DUKES 2026 Table 4.1, demand less electricity generation) x GB share (DESNZ sub-national "
@@ -121,7 +123,9 @@ def _row(y: int, g: dict, inp: dict | None, share: tuple | None, price: float | 
     s, d = inp.get("uk_production_twh") or 0.0, inp.get("uk_demand_twh") or 0.0
     sh, sh_basis = share if share is not None else (None, None)
     p = price if price is not None else 0.0
-    keep = (1 - s / d) if d else 0.0
+    # v4-s48 D2 (M1-02): clamp (1 - S_uk / D) at 0 when UK was a net gas exporter (2002-03, S_uk/D > 1)
+    # so net domestic welfare cost does not flip sign.
+    keep = max(0.0, 1.0 - s / d) if d else 0.0
     net_m = {k: (dq / (e * q)) * p * v * (sh or 0.0) * keep for k, e in E.items()}
     gross_m = (dq / (E["central"] * q)) * p * v * (sh or 0.0)
     if dq == 0:
@@ -151,20 +155,36 @@ def block(built: dict, inputs: dict | None = None, shares: dict | None = None, g
            "low": sum(r["range"]["krichene_lr"] for r in years.values()),
            "gross": sum(r["gross_gbp_bn_real"] for r in years.values()),
            "producers_gain": sum(r["producers_gain_gbp_bn_real"] for r in years.values())}
-    # RB v1.1 A3 (decision 0160, card [internal ticket]): 2025, provisional, by the same rule, kept OUTSIDE `years` and the
+    # RB v1.1 A3 (decision 0160, card t_bf883717): 2025, provisional, by the same rule, kept OUTSIDE `years` and the
     # 2002-24 totals (0099: the estimate covers 2002-24 to match the headline). Printed under R21 (a) (0163); 0099
     # set aside for this 2025 figure only, as ruled in 0164 R36 (a).
     # The GB share takes the nearest published year (Table 7.2 ends 2024), recorded by gb_gas_share's fallback.
     p25 = None
     if 2025 in built and inputs.get(2025) is not None:     # a toy or partial input set without 2025: not computed
         g = built[2025]["fleet"]["gas_feedback"]
-        need = g["dq_twh"] > 0
+        need = g["dq_twh"] != 0
         share = (shares.get(2025) if shares is not None else (gb_gas_share(2025) if need else None))
         price = (gas_price.get(2025) if gas_price is not None else (actual_gas_price(2025) if need else None))
         p25 = _row(2025, g, inputs.get(2025), share, price) | {"provisional": True, "in_totals": False,
                                                                 "ruling": "R21 (a): printed in §9.8 and Annex D"}
-    return {"years": years, "totals": {"2002-2024": tot}, "year_2025p": p25, "basis": "estimated", "label": LABEL,
-            "method": METHOD,
+    # v4-s48 D2 (M1-02): 2022-23 LNG-bottleneck sensitivity (e_s = 0, e = 0.169 in 2022-23; 0.229 in other years)
+    lng_mult = E["central"] / E_LNG_BOTTLENECK_2022_23
+    lng_gross_by_y = {y: r["gross_gbp_bn_real"] * (lng_mult if int(y) in LNG_BOTTLENECK_YEARS else 1.0)
+                      for y, r in years.items()}
+    lng_net_by_y = {y: r["net_gbp_bn_real"] * (lng_mult if int(y) in LNG_BOTTLENECK_YEARS else 1.0)
+                    for y, r in years.items()}
+    lng = {
+        "elasticity_2022_23": E_LNG_BOTTLENECK_2022_23,
+        "years_applied": list(LNG_BOTTLENECK_YEARS),
+        "gross_2002_24_gbp_bn_real": sum(lng_gross_by_y.values()),
+        "net_2002_24_gbp_bn_real": sum(lng_net_by_y.values()),
+        "gross_2022_gbp_bn_real": lng_gross_by_y["2022"],
+        "net_2022_gbp_bn_real": lng_net_by_y["2022"],
+        "gross_2023_gbp_bn_real": lng_gross_by_y["2023"],
+        "net_2023_gbp_bn_real": lng_net_by_y["2023"],
+    }
+    return {"years": years, "totals": {"2002-2024": tot}, "year_2025p": p25, "lng_bottleneck_2022_23": lng,
+            "basis": "estimated", "label": LABEL, "method": METHOD,
             "in_gap": False, "print_sections": ["§9", "§16"], "money": "£bn in the run's price base (CPIH)",
             "elasticities": E, "pass_through": "full, same year (D5; stated, not adjusted)",
             "decisions": DECISIONS}

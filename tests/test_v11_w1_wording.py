@@ -1,4 +1,4 @@
-"""RB v1.1 W1 (decision 0160, card [internal ticket]): release wording, no number moves (paper line 1200).
+"""RB v1.1 W1 (decision 0160, card t_bf883717): release wording, no number moves (paper line 1200).
 
 The expected words are literals: the wording the fact register's checker gave for each Annex A row (decision 0154
 rule 1, logged in reliable-britain review/fact-register-v1-changes.md and applied by the paper's fill/make_figures.py
@@ -45,7 +45,7 @@ FIXES = {
     "sourced.ukets_incentives_defra_2006_results_gbp_m": ("label", "penultimate column '2002 - 2006",
                                                           "last column '2002 - 2006"),
     "sourced.ccl_2001_rate_real_p_kwh": ("label", "ONS CPIH (L522): CPIH 2024", "ONS CPIH (L522): Sch. 6 para 42(1); CPIH"),
-    # W6 (card [internal ticket] item 7) re-labels this key as the two-year average it is (tests/test_v11_w6_eesop.py)
+    # W6 (card t_6c0411d4 item 7) re-labels this key as the two-year average it is (tests/test_v11_w6_eesop.py)
     "sourced.eesop_fy2001_02_level_gbp_m": ("label", "average a year over April 2000 to March 2002",
                                             "supplier cost £110 million over April 2000 to March 2002, halved"),
     "sourced.eesop_elec_share_pct": ("label", "in App. 5, pp.63-64 (PDF pp.69-70))", "in App. 5, PDF pp.63-64)"),

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below. The technical paper and the report it supports are listed under references."
 type: software
 title: "gas-counterfactual"
-version: v4-s43
+version: v4-s48
 doi: 10.5281/zenodo.23652961
 date-released: 2026-10-25
 license: MIT

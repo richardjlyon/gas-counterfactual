@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part A find 2 (A2): Northern Ireland CCGT deduction, 2006 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part A find 2 (A2): Northern Ireland CCGT deduction, 2006 (card t_9d806708; v4-s42, decision 0195).
 
 The 'DUKES 2006' sheet of DUKES 2026 Table 5.11 labels Coolkeeragh CCGT (420 MW) 'N. Ireland', not 'Northern
 Ireland', so the engine's region filter missed it: NI CCGT 2006 read as 616 MW (Ballylumford C only); the sheet

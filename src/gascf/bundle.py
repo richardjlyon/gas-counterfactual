@@ -29,11 +29,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "gas-counterfactual"
-RELEASES_ROOT = Path(os.environ.get("RELEASES_ROOT", "releases"))
+RELEASES_ROOT = Path(os.environ.get("RELEASES_ROOT", "/workspace/releases"))
 
 RERUN_SH = """#!/bin/bash
 # Rerun of {model} {version} (model-release step 5). review-report runs this in a sealed box (image
-# a sealed container, no network) from a writable copy of source/, with BUNDLE set to this read-only bundle
+# aios/modeller-sandbox:2, no network) from a writable copy of source/, with BUNDLE set to this read-only bundle
 # and UV_CACHE_DIR to a writable copy of uv-cache/. Ends with RERUN PASS {version} or RERUN FAIL {version} <n> mismatches.
 set -euo pipefail
 : "${{BUNDLE:?BUNDLE must point at the release bundle}}"
@@ -121,7 +121,7 @@ def build(version: str, ref: str, *, uv_cache: Path, releases_root: Path = RELEA
     shutil.copytree(uv_cache, out / "uv-cache", symlinks=False)
     (out / Path(row["run_file"]).name).write_bytes(_git_bytes(root, "show", f"{ref}:{row['run_file']}"))
     (out / "figures.json").write_bytes(_git_bytes(root, "show", f"{ref}:{row['figures_file']}"))
-    # card [internal ticket] (sweep 5.1): the gate's full suite output and junit, as pinned in the row
+    # card t_68fa7aba (sweep 5.1): the gate's full suite output and junit, as pinned in the row
     for f, sha in (row.get("suite_output") or {}).items():
         b = _git_bytes(root, "show", f"{ref}:{f}")
         if hashlib.sha256(b).hexdigest() != sha:

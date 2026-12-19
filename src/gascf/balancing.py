@@ -15,7 +15,7 @@ Net-zero Britain (NZ6), one basis every year: **costs incurred, external + SO in
 | 2005/06 | NAO "£642 million in 2005-06" | measured | `nao_s18b/Electricity-Balancing-Services.txt` |
 | 2006/07 | GB IBC outturn 495 (NG Table 1) × (1 + internal/external 2007/08) | estimated | `neso_s18b/neso_doc_46611.txt`; `ofgem_s18b/transmission_annual_report_final.txt` T22 |
 | 2007/08–09/10 | "Balancing External" + "Balancing Internal" | measured | Ofgem TAR 2008-09 Table 22; TAR 2009-10 |
-| 2010/11 | MBSS March 2011 §9 YTD "TOTAL (excl TLIC)" less "NIA" + internal by CPIH interpolation 2009/10 ↔ 2011/12 (card [internal ticket]) | estimated | `neso_s42/ng-mbss-march-2011-v2.txt` |
+| 2010/11 | MBSS March 2011 §9 YTD "TOTAL (excl TLIC)" less "NIA" + internal by CPIH interpolation 2009/10 ↔ 2011/12 (card t_2dca67b2) | estimated | `neso_s42/ng-mbss-march-2011-v2.txt` |
 | 2011/12–15/16 | MBSS March issue, §10.3 total outturn row + "Estimated Internal BSUoS (£m)" | measured | `neso_s20d/s20d-MBSS_MARCH_{2013,2014_V2,2016v1}.txt`, `neso_s18b/neso_doc_60556.txt` |
 | 2016/17–22/23 | Σ half-hourly "Half-hourly Charge" | measured | `neso_s18b/bsuos_charges/2016-2023-rf.csv` |
 | 2023/24–24/25 | Σ "Actual BSUoS Cost (£)" | measured | `…/2023-2024-rf.csv`, `…/2024-2025-rf.csv` |
@@ -246,7 +246,7 @@ def mbss_march_2011() -> dict:
     """FY2010/11 external balancing cost, £m nominal: MBSS March 2011 (v2), section 9 "Summary of BSIS Costs",
     PDF p.27, column "Year to Date Total Cost" (1 Apr 2010 to 31 Mar 2011; the 4th money column; the same table is
     printed twice in the issue and both must agree). External before the Net Imbalance Adjustment = TOTAL (excl
-    TLIC) less NIA, the basis of the FY2011/12 MBSS March 2013 table, which has no NIA row (card [internal ticket];
+    TLIC) less NIA, the basis of the FY2011/12 MBSS March 2013 table, which has no NIA row (card t_2dca67b2;
     basis (i), NIA not netted, ruled by Richard in decision 0195, 24 Oct 2026, "yes to all three")."""
     t = MBSS_2011.read_text(encoding="utf-8")
 
@@ -334,20 +334,26 @@ def bsuos_daily() -> dict[date, float]:
     return out
 
 
-def fy2025_estimate() -> dict:
+def fy2025_estimate(partial_csv: Path | None = None) -> dict:
     """FY2025/26 cost to the last day held, scaled by 2024/25 full-year ÷ the same days of 2024/25."""
     part, last = 0.0, None
-    with next(BSUOS.glob("webprice_output_rf_2025-26_*.csv")).open(encoding="utf-8-sig") as f:
+    p = partial_csv if partial_csv is not None else next(BSUOS.glob("webprice_output_rf_2025-26_*.csv"))
+    with Path(p).open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             dd, mm, yy = r["Settlement Date"].split("-")
             d = date(int(yy), int(mm), int(dd))
             part += float(r["Actual BSUoS Cost_GBP"]) / 1e6
             last = max(last or d, d)
+    if last is None:
+        raise ValueError(f"no BSUoS rows in {p}")
+    # M1-09 fix (v4-s48): map `last` back exactly one year (handles Jan-Mar 2026 -> Jan-Mar 2025 as well as Apr-Dec 2025 -> Apr-Dec 2024)
+    prev_day = 28 if (last.month == 2 and last.day == 29) else last.day
+    cutoff = date(last.year - 1, last.month, prev_day)
     same = 0.0
     with (BSUOS / "2024-2025-rf.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             d = _day(r["Settlement Day"])
-            if d <= date(2024, last.month, last.day):
+            if d <= cutoff:
                 same += float(r["Actual BSUoS Cost (£)"]) / 1e6
     full = bsuos_csv_fy()[2024]["cost"]
     return {"gbp_m": part * full / same, "held_gbp_m": part, "last_day": last}

@@ -1,4 +1,4 @@
-"""RB v1.1 A3, R21 (a) (decision 0163; card [internal ticket] item 4): §9.8 prints the 2002-24 and 2025 figures for other gas
+"""RB v1.1 A3, R21 (a) (decision 0163; card t_6c0411d4 item 4): §9.8 prints the 2002-24 and 2025 figures for other gas
 users, with the working in Annex D. Plus R26 / R123 (research-director's comment on the card): the Shao-method
 uplift for 2021 and 2023 beside the 2022 key, same basis. No number moves.
 

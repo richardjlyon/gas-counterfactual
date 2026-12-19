@@ -1,4 +1,4 @@
-"""RB v1.1 F4 (decision 0160, card [internal ticket]): each one-at-a-time option's 2025 figure (provisional), beside its
+"""RB v1.1 F4 (decision 0160, card t_bf883717): each one-at-a-time option's 2025 figure (provisional), beside its
 2002-24 headline, for the ranked block and the methods page (the rows of table_one_at_a_time, same order). Held rows
 (one_at_a_time.held) are not in it: where they print is a ruling.
 

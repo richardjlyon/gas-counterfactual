@@ -45,7 +45,7 @@ def test_shao_uplift_2022_is_declared_modelled_not_sourced():
     assert "Shao's" not in e["meta"]["label"]
     assert e["meta"]["units"] == "£/MWh, cash" and e["meta"]["period"] == "2022"
     assert e["meta"].get("status") != "SOURCED" and "claims_id" not in e["meta"]
-    # Re-pinned 19 Oct 2026 (card [internal ticket]): the export half is built; the value is the run's own 2022 Shao mean.
+    # Re-pinned 19 Oct 2026 (card t_84ef40b1): the export half is built; the value is the run's own 2022 Shao mean.
     assert e["value"] == RUN["fleet"]["2022"]["moe"]["shao_mean_gbp_mwh"]
     sourced = ROOT / "data/figures/sourced.yaml"
     if sourced.exists():
@@ -84,8 +84,8 @@ def test_wh_keys_take_placeholder_names():
         assert k[f"wh_{p}_uplift_gbp_mwh"]["value"] == WH[p]["scaled_step_gbp_mwh"]
         assert k[f"annex.s4.merit_order_uplift_raw_{p}_gbp_mwh"]["value"] == WH[p]["raw_step_gbp_mwh"]
     assert not [n for n in k if n.startswith("rb.s4.")]
-    # without worked_hh every wh key is None; shao_uplift_2022 reads fleet[2022] (re-pinned 19 Oct 2026, [internal ticket]),
-    # and so do shao_uplift_2021 and _2023 (R26, [internal ticket]; card [internal ticket])
+    # without worked_hh every wh key is None; shao_uplift_2022 reads fleet[2022] (re-pinned 19 Oct 2026, t_84ef40b1),
+    # and so do shao_uplift_2021 and _2023 (R26, t_6c0411d4; card t_a6fd25b7)
     assert all(v["value"] is None for n, v in F.generate(RUN, modules=[worked_hh])["keys"].items()
                if not n.startswith("shao_uplift_"))
 

@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: the central gap of B.build() on the conftest fixture register at the v4-s39 central, by work/[internal ticket]/repin_moe_0069.py; parts: the s36-merged pin's parts plus 's39' (the v4-s39 rulings, 0159-0170, C-005/C-008/C-009).",
+ "_comment": "Card t_a6fd25b7: the central gap of B.build() on the conftest fixture register at the v4-s39 central, by work/t_a6fd25b7/repin_moe_0069.py; parts: the s36-merged pin's parts plus 's39' (the v4-s39 rulings, 0159-0170, C-005/C-008/C-009).",
  "commit": "704f686249c76cc27ffc8a0146010c186b162fc1",
  "gap_gbp_m": {
   "2002": 122.44944917190696,

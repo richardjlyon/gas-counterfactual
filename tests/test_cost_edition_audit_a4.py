@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part A find 4 (A4): the cost edition in force for 2025 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part A find 4 (A4): the cost edition in force for 2025 (card t_9d806708; v4-s42, decision 0195).
 
 fossil_fleet.edition states the rule 'the latest official cost set published by the end of `year`'. DESNZ Electricity
 Generation Costs 2025 was first published on 14 January 2026 (GOV.UK content API, first_published_at 2026-01-14;

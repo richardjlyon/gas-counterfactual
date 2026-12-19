@@ -1,4 +1,4 @@
-"""Card [internal ticket]: closure_test._year_inputs must run for 2025 (B.build(V11_COAL_CENTRAL) stopped with KeyError 2025).
+"""Card t_3b9e5ce5: closure_test._year_inputs must run for 2025 (B.build(V11_COAL_CENTRAL) stopped with KeyError 2025).
 
 DUKES 5.10.C prints no coal efficiency for 2025. The engine's existing rule (fossil_like_for_like._eta_dukes, s27a)
 runs coal kept open after the last printed year at the 2015-2023 coal-fleet mean and records the fallback. The

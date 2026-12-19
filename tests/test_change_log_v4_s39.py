@@ -1,4 +1,4 @@
-"""Card [internal ticket]: the Annex E change log (reference/change_log_v4_s39.json, read into annex_e_change_log) is complete
+"""Card t_a6fd25b7: the Annex E change log (reference/change_log_v4_s39.json, read into annex_e_change_log) is complete
 at the cut: every step measured or named as moving no number, none pending, each with where it was measured, and the
 steps add up to the cut run file's headline less v4-s37's (the release card's stop rule), to £0.01bn (the steps are
 measured to 3 dp on the release-candidate builds)."""
@@ -28,6 +28,6 @@ def test_the_v4_s39_rulings_each_have_a_step():
 def test_steps_add_up_to_the_cut_headline():
     r = json.loads(RUN.read_text())
     headline = sum(to_2024(r["gap"][str(y)]["national_gbp_bn_real"], r) for y in range(2002, 2025))
-    # v4-s40 (card [internal ticket]) appends its own steps, marked release v4-s40: this test keeps to the v4-s39 steps
+    # v4-s40 (card t_18235261) appends its own steps, marked release v4-s40: this test keeps to the v4-s39 steps
     steps = sum(s["headline_change_gbp_bn"] for s in LOG["steps"] if s.get("release", "v4-s39") == "v4-s39")
     assert abs(headline - LOG["baseline"]["headline_2002_24_gbp_bn"] - steps) < 0.01

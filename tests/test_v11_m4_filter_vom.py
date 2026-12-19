@@ -1,4 +1,4 @@
-"""RB v1.1 M4 tests (card [internal ticket]; decision 0163 R5 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree. Next."):
+"""RB v1.1 M4 tests (card t_fa6c8885; decision 0163 R5 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree. Next."):
 the pollution-filter running cost on kept coal's extra output is counted once.
 
 Since v4-s37 (0144 item 1A) the extra running of the plant real Britain had is charged the market price, in place of
@@ -19,10 +19,10 @@ import pytest
 from gascf import bills as B
 
 ROOT = Path(__file__).resolve().parents[1]
-# v4-s39 (card [internal ticket]): CENTRAL now carries the ruled coal settings; the v4-s37/v4-s38 kept-coal settings these
-# tests reproduce are an explicit setting.
-V38 = replace(B.CENTRAL, closure_test="register", kept_coal_pay="full", kept_filter_vom="added", coal_lf="dukes_max",
-              gen_nz_charge="none", ro_mutualisation="off", moe_crisis="shao")
+# v4-s39/v4-s48: CENTRAL now carries the ruled coal & pre-crisis settings; the v4-s37/v4-s38 kept-coal settings
+# these tests reproduce are an explicit setting.
+from _pre_0133 import V4_S38  # noqa: E402
+V38 = replace(B.CENTRAL, **V4_S38)
 RUN37 = json.loads((ROOT / "out/v4/2026-10-20-s37.json").read_text())
 
 
@@ -60,10 +60,10 @@ def test_in_price_drops_the_second_charge_at_the_market_price():
     assert got["total_gbp_m"] == pytest.approx(_total(f37) - f37["kept_abatement_vom_gbp_m"] + S42_2024, abs=1e-6)
 
 
-# v4-s42 (card [internal ticket], decision 0195): the seven input fixes move fossil Britain's 2024 fleet cost on this seam by
+# v4-s42 (card t_4c8d4798, decision 0195): the seven input fixes move fossil Britain's 2024 fleet cost on this seam by
 # S42_2024 GBP m, the same with the filters added or in the price (re-pinned from this test's own obtained values on
 # the v4-s42 build: 17462.543007 and 17458.085688), attributed to A3 (gas transport 2021-25 at National Gas's
-# published rates; the only fix that moves 2024) by the single-fix candidate trees ([internal ticket]) on the M4. Nothing
+# published rates; the only fix that moves 2024) by the single-fix candidate trees (t_9d806708) on the M4. Nothing
 # else in the v4-s37 2024 fleet moves: the abatement charge and the VOM are compared unchanged.
 S42_2024 = -48.067966949334
 
@@ -85,7 +85,7 @@ def test_at_cost_the_filters_are_still_charged_once():
 
 @pytest.fixture(autouse=True)
 def _v4_s38_price_settings(monkeypatch):
-    """v4-s39 (card [internal ticket]): M7 and M8 are central by default (0167); these tests reproduce v4-s37, so they set the
+    """v4-s39 (card t_a6fd25b7): M7 and M8 are central by default (0167); these tests reproduce v4-s37, so they set the
     v4-s38 readings explicitly and clear the carbon-price cache either side."""
     monkeypatch.setenv("GASCF_M7_CARBON_MARGINAL", "gas")
     monkeypatch.setenv("GASCF_M8_HH_PRICE", "monthly")

@@ -120,13 +120,14 @@ REPLACED_TWH = {2002: 1.256, 2003: 1.285, 2004: 1.935, 2005: 2.904, 2006: 4.225,
 
 
 def test_4b_lec_exemption_capped_reproduces_ccl2_json(central):
-    """Spec test 4 (D5, cap ruling): the extra counterfactual levy on RB-technology LECs, capped each year at RB's own
-    replaced renewables volume, x the 2001 rate indexed by CPIH x the GB share, sums to 1.241 (2002-24), 1.241
-    (2002-25), 0.055 (2002-05) £bn to ±0.001 (`b_cpih|lec_capped|extra_levy`); capped in 2002-14, not in 2015;
+    """Spec test 4 (D5, cap ruling; updated v4-s48 M1-13 removing double GB-scaling of already-GB LEC volumes):
+    the extra counterfactual levy on RB-technology LECs, capped each year at RB's own replaced renewables volume,
+    x the 2001 rate indexed by CPIH, sums to 1.275 (2002-24), 1.275 (2002-25), 0.057 (2002-05) £bn to ±0.001
+    (previously 1.241 / 1.241 / 0.055 when redundantly multiplied by gb_share_of_uk); capped in 2002-14, not in 2015;
     zero from 2016; the cap is the same run's replaced renewables volume (= ccl2.json `replaced_twh` to 0.001 TWh)."""
     lec = lambda y: central[y]["on_the_road"]["nz8_lec_exempt_gbp_m"]          # noqa: E731
     for k, ys in P.items():
-        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.055, "2002-24": 1.241, "2002-25": 1.241}[k], abs=0.001), k
+        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.057, "2002-24": 1.275, "2002-25": 1.275}[k], abs=0.001), k
     for y in range(2002, 2016):
         assert central[y]["fleet"]["renewables_replaced_twh"] == pytest.approx(REPLACED_TWH[y], abs=0.0005), y
         assert central[y]["on_the_road"]["nz8_lec_capped"] is (y <= 2014), y
@@ -139,9 +140,9 @@ def _others(b, y):
 
 def test_5_cash_frozen_switch_a_cash_lec_capped_moves_only_nz8(central, whole):
     """Spec test 5 (D3 cash, its own named sensitivity `ccl_2001_cash_frozen`, apart from 26's cash-flat case): the
-    METHOD_SWITCHES row is the central case with the 2001 rate held cash-frozen. CCL counted after D3 alone sums to
+    SWITCHES row is the central case with the 2001 rate held cash-frozen. CCL counted after D3 alone sums to
     3.627 (2002-24), 3.958 (2002-25), 0.000 (2002-05) £bn (ccl.json `a_cash` ccl_counted) and the capped LEC extra
-    levy to 0.983 / 0.983 / 0.053 (ccl2.json `a_cash|lec_capped|extra_levy`), ±0.001. Every other net zero line is
+    levy (v4-s48 M1-13 GB-only, no double scaling) to 1.010 / 1.010 / 0.054, ±0.001. Every other net zero line is
     unchanged against central to 1e-9 (only NZ8 moves)."""
     assert B.SWITCHES[B.CCL_CASH_FROZEN] == (replace(B.CENTRAL, ccl_baseline="cash_2001"),)
     cf = B.build(*B.SWITCHES[B.CCL_CASH_FROZEN])
@@ -149,7 +150,7 @@ def test_5_cash_frozen_switch_a_cash_lec_capped_moves_only_nz8(central, whole):
     lec = lambda y: cf[y]["on_the_road"]["nz8_lec_exempt_gbp_m"]                    # noqa: E731
     for k, ys in P.items():
         assert _bn(d3, ys) == pytest.approx({"2002-05": 0.0, "2002-24": 3.627, "2002-25": 3.958}[k], abs=0.001), k
-        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.053, "2002-24": 0.983, "2002-25": 0.983}[k], abs=0.001), k
+        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.054, "2002-24": 1.010, "2002-25": 1.010}[k], abs=0.001), k
     for y in B.YEARS:
         assert _others(cf, y) == pytest.approx(_others(central, y), abs=1e-9), y
 
@@ -159,20 +160,21 @@ def _nz8_note(b, y):
 
 
 def test_6_uncapped_note_run_b_cpih_lec_uncapped():
-    """Spec test 6 (D5 alternative, for the note on 0044's cap ruling): with the cap off, the extra levy on all
-    RB-technology LEC output sums to 1.542 (2002-24), 1.542 (2002-25), 0.111 (2002-05) £bn ±0.001
-    (ccl2.json `b_cpih|lec_uncapped|extra_levy`); the NZ8 line's note says the LEC part is uncapped, not capped."""
+    """Spec test 6 (D5 alternative, updated v4-s48 M1-13): with the cap off, the extra levy on all
+    RB-technology LEC output sums to 1.583 (2002-24), 1.583 (2002-25), 0.114 (2002-05) £bn ±0.001
+    (previously 1.542 / 1.542 / 0.111 when double-scaled by gb_share_of_uk); the NZ8 line's note says uncapped."""
     un = B.build(replace(B.CENTRAL, ccl_lec_cap=False))
     lec = lambda y: un[y]["on_the_road"]["nz8_lec_exempt_gbp_m"]                    # noqa: E731
     for k, ys in P.items():
-        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.111, "2002-24": 1.542, "2002-25": 1.542}[k], abs=0.001), k
+        assert _bn(lec, ys) == pytest.approx({"2002-05": 0.114, "2002-24": 1.583, "2002-25": 1.583}[k], abs=0.001), k
     for y in range(2002, 2016):
         assert "uncapped" in _nz8_note(un, y) and "capped at RB" not in _nz8_note(un, y), (y, _nz8_note(un, y))
 
 
 # calibration-residual.md row "CCL counted, £m: today / (b) / (b)+LEC", 2002-05 in 2025 money
-CAL_ROW = {2002: (1106.0, -16.3, -26.0), 2003: (1088.9, -30.7, -40.6), 2004: (985.9, -42.3, -57.3),
-           2005: (902.5, -58.1, -80.6)}
+# (v4-s48 M1-13: b+LEC updated for removal of redundant * gb on already-GB LEC volumes)
+CAL_ROW = {2002: (1106.0, -16.3, -26.30), 2003: (1088.9, -30.7, -40.88), 2004: (985.9, -42.3, -57.69),
+           2005: (902.5, -58.1, -81.17)}
 
 
 def test_7_2002_05_counted_ccl_by_year_matches_calibration_residual(central, whole):
@@ -229,7 +231,7 @@ def test_8a_waterfall_step7_is_the_netted_nz8_and_carbon_is_not_in_it(central):
         assert st[7]["value_gbp_m_nominal"] == pytest.approx(_nz8(central, y), abs=1e-9), y
         assert not {"NZ1c", "NZ1c_tax", "NZ1c_price"} & set(st[7]["lines"]) and "NZ8" not in st[2]["lines"], y
         tot += to_real(st[7]["value_gbp_m_nominal"], y, 2024) / 1e3
-    assert tot == pytest.approx(-0.106 - 1.241, abs=0.002)
+    assert tot == pytest.approx(-0.106 - 1.275, abs=0.002)
 
 
 def _carbon(b, y):

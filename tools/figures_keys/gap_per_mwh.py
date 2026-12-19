@@ -1,4 +1,4 @@
-"""RB v1.1 O4 (decision 0160, card [internal ticket]; ruled R19 (a), decision 0163, card [internal ticket]): the gap per MWh at
+"""RB v1.1 O4 (decision 0160, card t_bf883717; ruled R19 (a), decision 0163, card t_6c0411d4): the gap per MWh at
 actual demand.
 
 - billed: the gap over Britain's billed volume V (years[y].volume_twh: NESO demand plus embedded wind and solar, the

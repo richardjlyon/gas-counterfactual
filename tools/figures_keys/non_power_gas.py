@@ -34,7 +34,7 @@ DECLARED = {
     "npg_estimate_2002_24_gross_gbp_bn": _m("the same before netting UK producers' gain (gross, elasticity 0.229), "
                                             "2002-24, shown beside the net figure",
                                             "rb.non_power_gas_estimate.gross.2002-2024", "gross"),
-    # v1.1 A3 ([internal ticket] item 4): the report-writer's provisional name, confirmed. Gross less net, Annex D's working.
+    # v1.1 A3 (t_6c0411d4 item 4): the report-writer's provisional name, confirmed. Gross less net, Annex D's working.
     "npg_producers_gain_2002_24_gbp_bn": _m("UK gas producers' gain netted from the gross figure (gross less net, "
                                             "central elasticity 0.229), 2002-24; Annex D working",
                                             "rb.non_power_gas_estimate.producers_gain.2002-2024", "producers_gain"),
@@ -42,8 +42,8 @@ DECLARED = {
 _PART = {"npg_estimate_2002_24_central_gbp_bn": "central", "npg_estimate_2002_24_low_gbp_bn": "low",
          "npg_estimate_2002_24_gross_gbp_bn": "gross", "npg_producers_gain_2002_24_gbp_bn": "producers_gain"}
 
-# RB v1.1 A3 (decision 0160, card [internal ticket]): the 2025 figure (provisional; non_power_gas.year_2025p, outside the
-# 2002-24 totals of 0099) and the working by year; printed under R21 (a) (card [internal ticket]). The block holds no high
+# RB v1.1 A3 (decision 0160, card t_bf883717): the 2025 figure (provisional; non_power_gas.year_2025p, outside the
+# 2002-24 totals of 0099) and the working by year; printed under R21 (a) (card t_6c0411d4). The block holds no high
 # case (0144 removed it: no sourced pair gives more feedback than central), so no high key is re-instated.
 _P25 = {"npg_estimate_2025p_central_gbp_bn": ("central", "the same, 2025 (provisional), central elasticity 0.229"),
         "npg_estimate_2025p_low_gbp_bn": ("krichene_lr", "the same, 2025 (provisional), low end (0.61)"),
@@ -96,6 +96,25 @@ def _working(run: dict, b: dict) -> dict:
 def method(run: dict) -> str | None:
     """The run's own method text for Annex C (annex_v11 reads it here: this module is the block's only reader)."""
     return (run.get("non_power_gas") or {}).get("method")
+
+
+def gross_and_lng_2024(run: dict) -> dict | None:
+    """Gross non-power gas series by year (2002-24 and 2025p) and 2022-23 LNG bottleneck sensitivity in 2024 £bn,
+    for tools/figures_keys/pre_crisis_v48.py (keeping non_power_gas.py as the single reader of the run block)."""
+    b = run.get("non_power_gas")
+    if b is None:
+        return None
+    bn = lambda v: to_2024(v * 1e3, run) / 1e3  # noqa: E731
+    gross_y = {y: bn(r["gross_gbp_bn_real"]) for y, r in b["years"].items()}
+    p25 = b.get("year_2025p")
+    gross_25 = bn(p25["gross_gbp_bn_real"]) if p25 is not None else 0.0
+    lng = b.get("lng_bottleneck_2022_23") or {}
+    return {
+        "gross_by_year": gross_y,
+        "gross_2025p": gross_25,
+        "lng_gross_2002_24": bn(lng["gross_2002_24_gbp_bn_real"]) if "gross_2002_24_gbp_bn_real" in lng else sum(gross_y.values()),
+        "lng_gross_2022": bn(lng["gross_2022_gbp_bn_real"]) if "gross_2022_gbp_bn_real" in lng else gross_y["2022"],
+    }
 
 
 def values(run: dict) -> dict:

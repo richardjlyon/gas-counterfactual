@@ -1,8 +1,8 @@
-"""Card [internal ticket] (measure only, OFF by default; Richard has not ruled): kept LCPD opt-out stations held to their hours.
+"""Card t_3671994f (measure only, OFF by default; Richard has not ruled): kept LCPD opt-out stations held to their hours.
 
 Under M2 (closure_test='road_lf') the closure test keeps two LCPD opt-outs open past their real closes: Tilbury B
 (real close 30 Jun 2011, kept to its LCPD date 31 Aug 2013) and Ironbridge (real close 30 Jun 2013, kept to
-31 Dec 2015). Card [internal ticket]'s '+existing' rules hold the opt-outs to the 20,000 operating hours from 1 Jan 2008
+31 Dec 2015). Card t_3b9e5ce5's '+existing' rules hold the opt-outs to the 20,000 operating hours from 1 Jan 2008
 (Directive 2001/80/EC Art. 4(4)(a)) only while they are in the existing block (register coal end on or after 31 Dec),
 so the kept years run free of the limit. With $GASCF_IED_LCPD_KEPT=on (set before the process starts), a kept opt-out
 is held to the same hours left, for the share of the year it is kept, under a '+existing' rule only.

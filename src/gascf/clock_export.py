@@ -83,7 +83,7 @@ def capacity_market(run: dict) -> dict:
         years[str(int(y))] = {
             # CM paid = the whole levy paid (LCCC, calendar year): the engine's own capacity_market line, which
             # is the register's CM_PAID. Never the Clock's displayed CM line (clock_cm_gbp_m): since Clock
-            # 35132e73 that is only the net-zero part (decisions 0168, 0177; card [internal ticket]).
+            # 35132e73 that is only the net-zero part (decisions 0168, 0177; card t_68fa7aba).
             "cm_paid_gbp": _pennies(k["cm_paid_gbp_m"]),
             "netzero_gbp": _pennies(c["nz5_gbp_m"]),
             "netzero_low_gbp": _pennies(c["nz5_low_gbp_m"]),

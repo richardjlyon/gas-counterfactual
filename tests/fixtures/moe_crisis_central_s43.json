@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: the central gap of B.build() on the conftest fixture register at v4-s43, by work/[internal ticket]/repin_s43.py; parts: the v4-s42 pin's parts plus 's43' (decision 0197, each year's own NI list, 2002-05). s43_uplift_moves: the uplift on actual and kept output where it differs from the pre-18 fixture (outside 2002-05 equal to the v4-s42 fixture).",
+ "_comment": "Card t_b7f775eb: the central gap of B.build() on the conftest fixture register at v4-s43, by work/t_b7f775eb/repin_s43.py; parts: the v4-s42 pin's parts plus 's43' (decision 0197, each year's own NI list, 2002-05). s43_uplift_moves: the uplift on actual and kept output where it differs from the pre-18 fixture (outside 2002-05 equal to the v4-s42 fixture).",
  "commit": "dc6889cdf8b61717ea5452347c9b3f5b4f6f2ff9",
  "gap_gbp_m": {
   "2002": 119.16747988041061,

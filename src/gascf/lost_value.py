@@ -67,7 +67,7 @@ def price_rise(t: dict) -> float:
     """r = ΔP/P, the gap over the whole bill customers pay (0082), counted once. bills.py builds totals.go_gbp_m as the
     Reliable Britain lines plus the same-in-both block, so go_gbp_m is that whole bill; adding s1_gbp_m again (as
     dwl.py's first draft and this port did, TOTAL_GO + S1_TOTAL) counted the same-in-both block twice (card
-    [internal ticket] item 5)."""
+    t_6c0411d4 item 5)."""
     return t["gap_gbp_m"] / t["go_gbp_m"]
 
 

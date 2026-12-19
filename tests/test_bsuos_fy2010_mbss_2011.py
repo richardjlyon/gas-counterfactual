@@ -1,4 +1,4 @@
-"""NZ6 FY2010/11 from National Grid's March 2011 MBSS (input audit part D, card [internal ticket]; fix prepared on [internal ticket]).
+"""NZ6 FY2010/11 from National Grid's March 2011 MBSS (input audit part D, card t_357f1ddd; fix prepared on t_2dca67b2).
 
 Until v4-s41 the engine had no source for FY2010/11 and took the real-terms (CPIH) mean of FY2009/10 and FY2011/12
 for the whole year: £851.41m nominal. The March 2011 MBSS (v2), section 9 "Summary of BSIS Costs", PDF p.27, column

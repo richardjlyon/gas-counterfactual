@@ -12,10 +12,10 @@ sensitivity row for each finding of the critic's review of v4-s36 that the decis
 | 5bB | 5b, "to Britain" with the transfers netted out: B's measurable part, a partial whole-Britain view | arithmetic on this run's keys: central less carbon price receipts, less VAT, less Reliable Britain's non-power gas cost |
 | 7B | 7, energy-saving schemes line out of the gap | arithmetic: central less the NZ10 waterfall step; treated as additive, any VAT knock-on not measured |
 
-5bB's sign (the sheet's round 2, accepted by the research-director on [internal ticket] round 2): the headline is actual
+5bB's sign (the sheet's round 2, accepted by the research-director on t_1a09bedf round 2): the headline is actual
 Britain's cost less Reliable Britain's. The non-power gas estimate is an extra cost that Reliable Britain's dearer gas
 puts on its own non-power gas users, so counting it raises Reliable Britain's cost and lowers the gap. The research-
-director's build card ([internal ticket]) and 0144 note 1 had it with the opposite sign (+npg, -£15.915bn on v4-s36); the
+director's build card (t_858c93fb) and 0144 note 1 had it with the opposite sign (+npg, -£15.915bn on v4-s36); the
 PR body records both. The British share of the £50.4bn carbon rest and finding 1 on a resource basis are not
 measured, so the row is partial.
 
@@ -126,8 +126,15 @@ def measure(run: dict, only=None) -> dict:
             h = hit[0]["headline_2002_24_gbp_bn"]
         elif fid == "5bB":
             npg = non_power_gas.values(run)["npg_estimate_2002_24_central_gbp_bn"]
-            parts = (cv["carbon_price_receipts_2002_24_gbp_bn"], cv["wf_vat_gbp_bn"], npg)
+            v48 = run.get("pre_crisis_v48")
+            egl = (to_2024(v48["egl_receipts"]["total_2023_24_real_bn"] * 1e3, run) / 1e3
+                   if v48 and "egl_receipts" in v48 else 0.0)
+            parts = (cv["carbon_price_receipts_2002_24_gbp_bn"], cv["wf_vat_gbp_bn"], egl, npg)
             h = None if None in parts else central - sum(parts)      # a run without a block: None, as other modules
+            if v48 and "egl_receipts" in v48:
+                r = {**r, "name": "B's measurable part, a partial whole-Britain view: carbon price receipts, domestic VAT "
+                                  "and HMRC Electricity Generator Levy netted out, Reliable Britain's non-power gas cost "
+                                  "counted (finding 5b, option B; EGL added v4-s48 D3)"}
         elif fid == "7B":
             h = None if cv["wf_schemes_gbp_bn"] is None else central - cv["wf_schemes_gbp_bn"]
         out[fid] = {"id": fid, "finding": r["finding"], "name": r["name"], "headline_gbp_bn": h,
@@ -136,6 +143,15 @@ def measure(run: dict, only=None) -> dict:
 
 
 def values(run: dict) -> dict:
+    has_egl = bool((run.get("pre_crisis_v48") or {}).get("egl_receipts"))
+    lab_5b = (
+        "B's measurable part, a partial whole-Britain view: less carbon price receipts, less VAT, less HMRC "
+        "Electricity Generator Levy (v4-s48 D3), less Reliable Britain's non-power gas cost (finding 5b, option B)"
+        if has_egl else _LABEL["5bB"]
+    )
+    DECLARED[_key("5bB", "headline")] = _m(f"Headline 2002-24 with {lab_5b}", "sens_0144.measure[5bB].headline_gbp_bn")
+    DECLARED[_key("5bB", "change")] = _m(f"Change from the central headline 2002-24 with {lab_5b}",
+                                         "sens_0144.measure[5bB].change_gbp_bn")
     if "one_at_a_time" not in run:
         return {k: None for k in DECLARED}
     rows = measure(run)

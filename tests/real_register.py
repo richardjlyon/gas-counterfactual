@@ -1,5 +1,5 @@
 """The real-register builds the suite checks, made once per session in one fresh interpreter
-([internal ticket], item 2).
+(t_bf43d1db, item 2).
 
 The suite runs on the conftest fixture register, and the engine caches by register, so a check on the
 real closure register (`reference/fossil_closures.yaml`, the register behind out/v4) has to build in a

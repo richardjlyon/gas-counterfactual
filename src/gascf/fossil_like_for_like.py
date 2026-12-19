@@ -104,27 +104,27 @@ MOE_HIGH = "model"                   # the engine's own supply-stack estimate: h
 MOE_METHODS = "none"                 # §15.3 rule, kept for the methods page
 
 # s27a, spec §15.5 item 3: kept coal capped at the best recorded GB coal-fleet load factor.
-# Card [internal ticket] (built OFF; decision 0166 makes 'dukes_max+ied_permits_1500+existing' central in v4-s39, the 'route'
+# Card t_90ef8976 (built OFF; decision 0166 makes 'dukes_max+ied_permits_1500+existing' central in v4-s39, the 'route'
 # reading a check row only): "dukes_max+ied_<reading>_<hours>" also
 # holds each kept coal unit in reference/ied_hours_caps.json to an IED hours cap from 1 July 2020
 # (reading "permits" = the stations' real permits; "route" = also Drax 1-4 and Lynemouth; hours 1500 or 2250).
 IED_HOURS_RULES = tuple(f"dukes_max+ied_{r}_{h}" for r in ("permits", "route") for h in (1500, 2250))
-# Card [internal ticket] (built OFF; central in v4-s39 under 0166): "<kept rule>+existing" also holds existing coal
+# Card t_3b9e5ce5 (built OFF; central in v4-s39 under 0166): "<kept rule>+existing" also holds existing coal
 # to its real caps (the file's "existing" part): the LCPD opt-outs' 20,000 hours from 2008, and West Burton A and
 # Drax 5-6 to their permits from 1 July 2020 while still open in reality.
 IED_KEPT_RULES = IED_HOURS_RULES
 IED_HOURS_RULES += tuple(f"{r}+existing" for r in IED_HOURS_RULES)
-# Card [internal ticket] (measure only, OFF; not used under 0166, which rules SCR-instead out): a suffix "+ex_cap_<hours>" holds the
+# Card t_0b506f56 (measure only, OFF; not used under 0166, which rules SCR-instead out): a suffix "+ex_cap_<hours>" holds the
 # EXISTING coal stations in the same file's "existing_jul2020" list (West Burton A, Drax 5-6) to the hours cap from
 # 1 July 2020 while they are in the existing block; "+ex_scr" charges them SCR instead (no cap), costed as kept SCR.
 # rb-v4-s39-rc merge: the suffix goes on dukes_max or a kept-coal rule, not on a '+existing' rule (the two cards'
 # existing-coal treatments are alternatives, never stacked).
 IED_EXISTING_SUFFIXES = ("+ex_cap_1500", "+ex_cap_2250", "+ex_scr")
-# Card [internal ticket] (built OFF; ON by default in v4-s39 under 0166, see below): under a '+existing' rule, $GASCF_IED_LCPD_KEPT=on
+# Card t_3671994f (built OFF; ON by default in v4-s39 under 0166, see below): under a '+existing' rule, $GASCF_IED_LCPD_KEPT=on
 # also holds the LCPD opt-outs that M2's closure test KEEPS past their real closes (Tilbury B, Ironbridge) to the
 # 20,000 hours (`ied_existing_units`).
 LCPD_KEPT_ENV = "GASCF_IED_LCPD_KEPT"
-# v4-s39 central (card [internal ticket]; decision 0166, Richard Lyon 22 Oct 2026: "As long as it was lawful, then it's
+# v4-s39 central (card t_a6fd25b7; decision 0166, Richard Lyon 22 Oct 2026: "As long as it was lawful, then it's
 # legitimate. Approved."): ON when the variable is unset; "off" turns it off (for reruns of the older line).
 
 
@@ -135,8 +135,8 @@ def lcpd_kept_on() -> bool:
 
 # v4-s40 item 1 (step-3 sheet item 1 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC to "The coal
 # fix caps coal at its legal energy limit, without building a station-by-station timetable."; verified on card
-# [internal ticket]). To v4-s39 the s29 actual-output floor overrode the permit-derived energy limit (2012-13 breaches,
-# review [internal ticket] item 1). "absolute" (central, unset): where a permit-derived limit is supplied it binds; the floor
+# t_3fa29312). To v4-s39 the s29 actual-output floor overrode the permit-derived energy limit (2012-13 breaches,
+# review t_3773b61e item 1). "absolute" (central, unset): where a permit-derived limit is supplied it binds; the floor
 # stays only under the DUKES load-factor cap, which is not a legal limit. "floored" = v4-s39 (explicit only). Set the
 # variable before the process starts (lfl_year is cached).
 COAL_CEILING_ENV = "GASCF_COAL_CEILING"
@@ -175,9 +175,9 @@ SRC_510 = "desnz-dukes-5.10"
 # Q = EU historic gas demand 4,000 TWh (Neuhoff 2022 Table 2) + GB gas demand (Energy Trends 4.1
 # 'Total demand', by year). dQ = fossil Britain's gas burn for power less the actual (DUKES 5.6.A
 # MPP gas fuel used), floored at 0.
-# - krichene_lr_1974 (0.21, 0.06) = 0.27, RB v1.1 A5 (J3; decision 0160, card [internal ticket]), a held row for ruling R14,
+# - krichene_lr_1974 (0.21, 0.06) = 0.27, RB v1.1 A5 (J3; decision 0160, card t_bf883717), a held row for ruling R14,
 #   never in the range: Krichene (2005) Table 2 (PDF p.13), VECM panel, 1974-2004: supply 0.21 (t 6.51), demand -0.06
-#   (t -1.67, not significant at 5%). Confirmed by the analyst (card [internal ticket]) from the same table as krichene_lr.
+#   (t -1.67, not significant at 5%). Confirmed by the analyst (card t_d418f1ce) from the same table as krichene_lr.
 GAS_FEEDBACK_RULES = ("central", "krichene_lr", "high", "none", "krichene_lr_1974")
 DEFAULT_GAS_FEEDBACK = "central"
 GAS_ELASTICITY_PAIRS = {"central": (0.06, 0.169), "krichene_lr": (0.16, 0.45), "high": (0.06, 0.0),
@@ -214,10 +214,52 @@ SHAO_WIND_FY = {2009: -1.39, 2010: -1.57, 2011: -1.83, 2012: -1.71, 2013: -1.57,
                 2015: -1.19, 2016: -1.65, 2017: -0.61, 2018: -1.05, 2019: -0.98, 2020: -1.77}
 SHAO_WIND_POOLED = -1.28          # Table 3 / abstract, April 2009 - March 2021
 SHAO_SOLAR_POOLED = -2.98         # Table 3 (year-by-year solar terms unstable, not used)
+SHAO_CPIH_BASE_YEARS = range(2009, 2021)   # v4-s48 D1: CPIH base for indexing nominal Shao slopes outside 2009-2020
+
+# v4-s48 D1 & D4: seasonal CCGT availability (planned summer maintenance Apr-Sep vs winter Oct-Mar)
+# and 3-tranche vintage CCGT heat-rate structure (E/F/H class preserving DUKES fleet harmonic-mean efficiency).
+CCGT_MAINT_RULES = ("seasonal", "flat")
+CCGT_AVAIL_SUMMER = 0.80          # Apr-Sep (months 4-9): planned summer maintenance overhaul schedule
+CCGT_AVAIL_WINTER = 0.88          # Oct-Mar (months 10-12, 1-3): winter peak availability
+CCGT_TRANCHE_RULES = ("three", "single")
+CCGT_H_CLASS_MULT = 1.10          # H-class efficiency = 1.10 x DUKES fleet mean; E-class solves exact harmonic mean
 
 # Existing-plant efficiencies not in DUKES 5.10 (estimated): gas turbines and gas/oil steam.
 ETA_OTHER_GAS = 0.30
 ETA_OIL = 0.30
+
+
+def shao_cpih_scale(year: int) -> float:
+    """CPIH indexation factor for Shao et al. (2022) nominal 2009-2020 slopes outside 2009-2020 (v4-s48 D1)."""
+    if year in SHAO_CPIH_BASE_YEARS:
+        return 1.0
+    from gascf import deflator_cpih as dfl
+    cp = dfl.cpih()
+    base = sum(cp[y] for y in SHAO_CPIH_BASE_YEARS) / len(SHAO_CPIH_BASE_YEARS)
+    return cp[year] / base
+
+
+def _ccgt_tranche_etas(eta_avg: float) -> tuple[tuple[str, float], ...]:
+    """Three equal-MW vintage CCGT efficiency tranches (H/F/E class) whose mean heat rate equals 1 / eta_avg."""
+    eta_h = eta_avg * CCGT_H_CLASS_MULT
+    eta_f = eta_avg
+    eta_e = 1.0 / (3.0 / eta_avg - 1.0 / eta_h - 1.0 / eta_f)
+    return (("ccgt_h", eta_h), ("ccgt_f", eta_f), ("ccgt_e", eta_e))
+
+
+def _avail_by_month(ex: "Existing", der: dict[str, float], ccgt_seasonal_maint: str = "flat") -> dict[int, dict[str, float]]:
+    """Available existing capacity (MW) per month by block. 'flat': constant ECR de-rated all year (to v4-s47);
+    'seasonal' (v4-s48 D4): CCGT 80% Apr-Sep (planned maintenance), 88% Oct-Mar; other blocks at ECR de-rated."""
+    if ccgt_seasonal_maint not in CCGT_MAINT_RULES:
+        raise ValueError(f"unknown ccgt_seasonal_maint {ccgt_seasonal_maint!r}; one of {CCGT_MAINT_RULES}")
+    base = ex.derated(der)
+    if ccgt_seasonal_maint == "flat":
+        return {m: dict(base) for m in range(1, 13)}
+    out = {}
+    for m in range(1, 13):
+        factor = CCGT_AVAIL_SUMMER if 4 <= m <= 9 else CCGT_AVAIL_WINTER
+        out[m] = {**base, "ccgt": ex.ccgt * factor}
+    return out
 
 
 @lru_cache(maxsize=None)
@@ -259,9 +301,9 @@ def _row57(table: str, gen: str, fuel: str) -> dict[int, float]:
             if h and str(h).isdigit() and isinstance(v, (int, float))}
 
 
-# Decision 0197 (Richard Lyon, 24 Oct 2026, msg 8982: "each year's own list"; card [internal ticket], v4-s43): the NI rows
+# Decision 0197 (Richard Lyon, 24 Oct 2026, msg 8982: "each year's own list"; card t_b7f775eb, v4-s43): the NI rows
 # of DUKES 2002 and DUKES 2003 Table 5.10, entered from the archived editions (data/raw/dukes_s43/, checked cell by
-# cell by work/[internal ticket]/check_ni_rows.py), and the NI stations of the 'DUKES 2004' and 'DUKES 2005' sheets of
+# cell by work/t_b7f775eb/check_ni_rows.py), and the NI stations of the 'DUKES 2004' and 'DUKES 2005' sheets of
 # DUKES 5.11, which print no region column and are read by station name.
 NI_LISTS_2002_2003 = RAW / "dukes_s43/dukes_5_10_ni_2002_2003.csv"
 NI_STATIONS_BY_NAME = {"DUKES 2004": ("Kilroot", "Coolkeeragh", "Ballylumford"),
@@ -371,13 +413,13 @@ def closures_path() -> Path:
     return Path(os.environ.get(CLOSURES_ENV) or CLOSURES_FILE)
 
 
-# Card [internal ticket] (measure only; Richard has not ruled): one switch per station for the Rugeley rule
+# Card t_f9f9bb65 (measure only; Richard has not ruled): one switch per station for the Rugeley rule
 # ("use the capacity in the DUKES 5.11 edition sheet listing last before closure") on five closures.
 # All OFF by default. Turn on by naming switches in $GASCF_EDITION_MW (comma-separated), for example
 # "barry,fawley,ironbridge_940,deeside,uskmouth_230". The register file is never edited by a switch.
 EDITION_MW_FILE = ROOT / "reference/closures_edition_mw.yaml"
 EDITION_MW_ENV = "GASCF_EDITION_MW"
-# v4-s39 central (card [internal ticket]; corrections log C-009 under the Rugeley rule, 0159): the five switches ON
+# v4-s39 central (card t_a6fd25b7; corrections log C-009 under the Rugeley rule, 0159): the five switches ON
 # when $GASCF_EDITION_MW is unset. Ironbridge (900 or 940) and Uskmouth (230 or 363) are still open for
 # Richard (0164 item 3); set as C-009 has them. "none" reads the register as stored (the v4-s38 MW).
 EDITION_MW_CENTRAL = "barry,deeside,fawley,ironbridge_900,uskmouth_230"
@@ -495,7 +537,7 @@ def _read_closures(path: str, switches: tuple[str, ...] = ()) -> tuple[dict, ...
 
 def edition_mw_switches_for(path: str | Path) -> tuple[str, ...]:
     """The switches for the register at `path`. The central default (variable unset) belongs to the real register
-    only: a fixture register read with the variable unset gets none (card [internal ticket]). A switch named in
+    only: a fixture register read with the variable unset gets none (card t_a6fd25b7). A switch named in
     $GASCF_EDITION_MW applies to any register, strictly, as before."""
     if os.environ.get(EDITION_MW_ENV) is None and Path(path).resolve() != Path(CLOSURES_FILE).resolve():
         return ()
@@ -697,22 +739,44 @@ def _oil_price(year: int, month: int) -> float:
     return q[k0]
 
 
-def stack_month(year: int, month: int, avail: dict[str, float], tv: float = 0.0) -> list[tuple[str, float, float]]:
+def stack_month(year: int, month: int, avail: dict[str, float], tv: float = 0.0,
+                ccgt_tranches: str = "single") -> list[tuple[str, float, float]]:
     """Existing plant as (name, MW available, SRMC £/MWh, no carbon), cheapest first."""
-    return [(k, mw, c) for k, mw, c, _ in stack_parts(year, month, avail, tv)]
+    return [(k, mw, c) for k, mw, c, _ in stack_parts(year, month, avail, tv, ccgt_tranches=ccgt_tranches)]
 
 
-def stack_parts(year: int, month: int, avail: dict[str, float], tv: float = 0.0):
-    """As `stack_month`, with the parts of each SRMC: (name, MW, SRMC, {fuel, transport, vom})."""
+def stack_parts(year: int, month: int, avail: dict[str, float], tv: float = 0.0,
+                ccgt_tranches: str = "single"):
+    """As `stack_month`, with the parts of each SRMC: (name, MW, SRMC, {fuel, transport, vom}).
+    `ccgt_tranches='three'` (v4-s48 D1) splits existing CCGT into three equal-MW vintage heat-rate
+    tranches (H/F/E class) preserving the DUKES fleet mean heat rate."""
+    if ccgt_tranches not in CCGT_TRANCHE_RULES:
+        raise ValueError(f"unknown ccgt_tranches {ccgt_tranches!r}; one of {CCGT_TRANCHE_RULES}")
     ed = edition(year)
     gas = gas_price(year, month)
     coal = coal_price(year, month)
-    eta = {"coal": _eta_dukes("coal", year), "ccgt": _eta_dukes("ccgt", year),
+    eta_ccgt_avg = _eta_dukes("ccgt", year)
+    eta = {"coal": _eta_dukes("coal", year), "ccgt": eta_ccgt_avg,
            "other_gas": ETA_OTHER_GAS, "oil": ETA_OIL}
     fuel = {"coal": coal, "ccgt": gas, "other_gas": gas, "oil": _oil_price(year, month)}
     tvk = {"coal": 0.0, "ccgt": tv, "other_gas": tv, "oil": 0.0}
     vom = {"coal": ff.vom_gbp_mwh(ed, "coal"), "ccgt": ff.vom_gbp_mwh(ed, "ccgt"),
            "other_gas": ff.vom_gbp_mwh(ed, "ocgt"), "oil": ff.vom_gbp_mwh(ed, "ocgt")}
+    if ccgt_tranches == "three":
+        out = []
+        for k in avail:
+            if avail[k] <= 0:
+                continue
+            if k == "ccgt":
+                mw_each = avail["ccgt"] / 3.0
+                for tk, te in _ccgt_tranche_etas(eta_ccgt_avg):
+                    p = {"fuel": gas / te, "transport": tv / te, "vom": vom["ccgt"], "burn": 1.0 / te}
+                    out.append((tk, mw_each, p["fuel"] + p["transport"] + p["vom"], p))
+            else:
+                p = {"fuel": fuel[k] / eta[k], "transport": tvk[k] / eta[k], "vom": vom[k],
+                     "burn": 1.0 / eta[k] if k in ("ccgt", "other_gas") else 0.0}
+                out.append((k, avail[k], p["fuel"] + p["transport"] + p["vom"], p))
+        return sorted(out, key=lambda x: x[2])
     parts = {k: {"fuel": fuel[k] / eta[k], "transport": tvk[k] / eta[k], "vom": vom[k],
                  "burn": 1 / eta[k] if k in ("ccgt", "other_gas") else 0.0} for k in eta}
     out = [(k, avail[k], sum(v for q, v in parts[k].items() if q != "burn"), parts[k])
@@ -789,8 +853,8 @@ class LfLYear:
     coal_avail_scale: float = 1.0        # share of the coal block left in its merit place (rest moved to the top)
     coal_lf_achieved: float = 0.0        # coal block's yearly output / (nameplate x hours)
     coal_twh: float = 0.0                # coal block's yearly output, TWh (s29: >= actual)
-    coal_ied: dict = None                # card [internal ticket]: IED hours-capped kept coal units and the block's limit
-    existing_scr_fixed_gbp_m: float = 0.0   # card [internal ticket] "+ex_scr": SCR on existing WBA and Drax 5-6, £m
+    coal_ied: dict = None                # card t_90ef8976: IED hours-capped kept coal units and the block's limit
+    existing_scr_fixed_gbp_m: float = 0.0   # card t_0b506f56 "+ex_scr": SCR on existing WBA and Drax 5-6, £m
     existing_scr_vom_gbp_m: float = 0.0     # and its running cost, £m (year-y money)
     gas_marginal_share: float = 0.0      # share of half-hours gas plant is marginal at fossil Britain's load
     gas_marginal_share_actual_load: float = 0.0   # the same at the actual fossil load (check vs Zakeri 2023)
@@ -811,6 +875,9 @@ class LfLYear:
     coal_twh_m: dict = None
     coal_moe_vol_m: dict = None
     coal_m8: dict = None
+    # v4-s48 D1: removed baseload biomass GW included in MOE (when moe_biomass=True) and Shao CPIH scale
+    biomass_gw_mean: float = 0.0
+    shao_cpih_scale: float = 1.0
 
 
 def _new_block(year, rows, short, transport, der, newbuild: str = "gas_only", cost_case: str = "medium"):
@@ -915,11 +982,11 @@ def _ied_hours_file() -> dict:
 
 
 def ied_capped_units(year: int, rule: str, path: str | None = None) -> list[tuple[str, str, float, float, float]]:
-    """Kept coal units held to an IED hours cap in `year` under coal_lf `rule` (card [internal ticket]):
+    """Kept coal units held to an IED hours cap in `year` under coal_lf `rule` (card t_90ef8976):
     [(station, unit, register MW, share of the year kept on or after the cap's start, cap hours a year)].
     Empty unless the rule is one of IED_HOURS_RULES. Dates are the closure register's, as `kept_open`."""
     coal_lf_cap(rule)                                   # rejects an unknown rule
-    rule = rule.split("+ex_")[0]                        # card [internal ticket]: the existing-coal suffix is not kept coal
+    rule = rule.split("+ex_")[0]                        # card t_0b506f56: the existing-coal suffix is not kept coal
     if rule not in IED_HOURS_RULES:
         return []
     reading, hours = rule.removeprefix("dukes_max+ied_").removesuffix("+existing").rsplit("_", 1)
@@ -937,7 +1004,7 @@ def ied_capped_units(year: int, rule: str, path: str | None = None) -> list[tupl
 
 
 def existing_ied_units(year: int, rule: str, path: str | None = None) -> list[tuple]:
-    """Card [internal ticket] (measure only): EXISTING coal stations the IED reaches from 1 July 2020 under the rule's
+    """Card t_0b506f56 (measure only): EXISTING coal stations the IED reaches from 1 July 2020 under the rule's
     suffix: [(station, unit, register MW, share of the year, cap hours a year or None under "+ex_scr")].
     A station is existing in a year if it is in DUKES's end-of-year capacity (the engine's coal-block basis):
     every year before its real closure year. Empty without a suffix."""
@@ -974,7 +1041,7 @@ def _year_hours(year: int) -> float:
 
 
 def lcpd_hours_used(year: int, lf_by_year: dict[int, float]) -> float:
-    """Card [internal ticket]: an LCPD opt-out station's operating hours used from the opt-out's start to the end of
+    """Card t_3b9e5ce5: an LCPD opt-out station's operating hours used from the opt-out's start to the end of
     `year` - 1, at the coal block's achieved load factor each year (`lf_by_year`), never more than the total."""
     f = _ied_hours_file()["existing"]["lcpd"]
     total, used = float(f["total_hours"]), 0.0
@@ -986,13 +1053,13 @@ def lcpd_hours_used(year: int, lf_by_year: dict[int, float]) -> float:
 def ied_existing_units(year: int, rule: str, path: str | None = None,
                        lcpd_used_h: float = 0.0,
                        kept_stations: tuple = ()) -> list[tuple[str, str, float, float, float]]:
-    """Existing (not kept) coal held to its real hours cap in `year` (card [internal ticket]), as `ied_capped_units`:
+    """Existing (not kept) coal held to its real hours cap in `year` (card t_3b9e5ce5), as `ied_capped_units`:
     [(station, unit, register MW, share of the year capped, cap hours a year)]. Empty unless the rule ends in
     '+existing'. A station counts only while in the coal block on the engine's DUKES end-year capacity basis
     (register coal end on or after 31 December). LCPD opt-outs: hours left = total - `lcpd_used_h`, listed only
     when that is under the block cap x the year's hours (otherwise the cap does not bind). Permits: the reading's
     hours a year from the permits' start, pro rata.
-    Card [internal ticket] (built OFF; ON by default in v4-s39 under 0166): with $GASCF_IED_LCPD_KEPT=on, an LCPD opt-out that is KEPT open
+    Card t_3671994f (built OFF; ON by default in v4-s39 under 0166): with $GASCF_IED_LCPD_KEPT=on, an LCPD opt-out that is KEPT open
     past its real close (`kept_stations`, the `kept_open` list for the year, as M2's closure test sets it) is held to
     the same hours left for the share of the year it is kept: (station, unit, register MW, kept MW / register MW,
     hours left). Set the variable before the process starts (lfl_year is cached)."""
@@ -1034,7 +1101,7 @@ def coal_energy_limit_mwh(year: int, coal_mw: float, hours: float, rule: str,
     """The coal block's yearly energy limit, MWh, before the actual-output floor (s29). Off ('dukes_max'):
     cap x nameplate x hours. On (IED_HOURS_RULES): each capped unit at most its cap hours for the share of the
     year it is capped; the rest of the block at the 65.04% cap. None under 'none'. `extra_units`: existing coal
-    held to its caps (card [internal ticket], `ied_existing_units`)."""
+    held to its caps (card t_3b9e5ce5, `ied_existing_units`)."""
     cap = coal_lf_cap(rule)
     if cap is None:
         return None
@@ -1059,7 +1126,8 @@ def _cap_stack(st, sc: float):
     return out[:-1] + top + out[-1:] if out and out[-1][0] != "coal" else out + top
 
 
-def _coal_scale(year, avail, coal_mw, cap, L, F, H, rows, tv, cap_mwh: float | None = None) -> tuple[float, float]:
+def _coal_scale(year, avail, coal_mw, cap, L, F, H, rows, tv, cap_mwh: float | None = None,
+                avail_m: dict | None = None, ccgt_tranches: str = "single") -> tuple[float, float]:
     """(share of the coal block left in its merit place, achieved load factor). The coal
     block's yearly output in fossil Britain (actual + extra running, existing + kept coal) may
     not exceed cap x nameplate x hours. The share is lowered until it does (`_cap_stack`): the
@@ -1070,12 +1138,13 @@ def _coal_scale(year, avail, coal_mw, cap, L, F, H, rows, tv, cap_mwh: float | N
     hours = len(rows) / 2
     if coal_mw <= 0 or avail.get("coal", 0.0) <= 0:
         return 1.0, 0.0
-    A = sum(avail.values())
-    base = {m: stack_month(year, m, avail, tv) for m in range(1, 13)}
+    am = avail_m if avail_m is not None else {m: avail for m in range(1, 13)}
+    Am = {m: sum(am[m].values()) for m in range(1, 13)}
+    base = {m: stack_month(year, m, am[m], tv, ccgt_tranches=ccgt_tranches) for m in range(1, 13)}
 
     def out(sc):
         st = {m: _cap_stack(base[m], sc) for m in base}
-        return sum(_walk(st[r.day.month], max(0.0, min(l, max(A, f)) - h))[2].get("coal", 0.0) / 2
+        return sum(_walk(st[r.day.month], max(0.0, min(l, max(Am[r.day.month], f)) - h))[2].get("coal", 0.0) / 2
                    for r, l, f, h in zip(rows, L, F, H))
 
     o = out(1.0)
@@ -1087,7 +1156,7 @@ def _coal_scale(year, avail, coal_mw, cap, L, F, H, rows, tv, cap_mwh: float | N
     # below the actual output in 2003, 2005-07, 2012 and 2013. Scaling the cap to DUKES's
     # basis instead was rejected: it runs the engine's smaller fleet at 77-83% and raises the
     # gap (spec §15.1 conservative rule).
-    # card [internal ticket]: `cap_mwh` (coal_energy_limit_mwh) replaces cap x nameplate x hours when IED hours caps are on
+    # card t_90ef8976: `cap_mwh` (coal_energy_limit_mwh) replaces cap x nameplate x hours when IED hours caps are on
     # v4-s40 item 1 (0175): a permit-derived limit (cap_mwh) is absolute unless $GASCF_COAL_CEILING=floored (v4-s39)
     if cap_mwh is not None and coal_ceiling_reading() == "absolute":
         lim = cap_mwh
@@ -1110,7 +1179,9 @@ def _coal_scale(year, avail, coal_mw, cap, L, F, H, rows, tv, cap_mwh: float | N
 
 @lru_cache(maxsize=None)
 def road_lf_closures(residual: str, margin: str, transport_key, newbuild: str, closures_file: str | None,
-                     coal_lf: str, ic_basis: str, real_date_class: str = "none", cost_case: str = "medium") -> dict:
+                     coal_lf: str, ic_basis: str, real_date_class: str = "none", cost_case: str = "medium",
+                     ccgt_seasonal_maint: str = "flat", ccgt_tranches: str = "single",
+                     moe_biomass: bool = False, moe_shao_cpih_index: bool = False) -> dict:
     """RB v1.1 M2 (decision 0163 R1-R3 (a)): the 'mixed' rows' closes by the margin test at the road's own coal load
     factor, repeated until the list stops changing (`closure_test.fixed_point`). The load factor is the road's under
     the same settings as the run (so a sensitivity that moves the road's coal output re-runs the test)."""
@@ -1123,7 +1194,8 @@ def road_lf_closures(residual: str, margin: str, transport_key, newbuild: str, c
 
     def lf_of(y: int, state: tuple) -> float:
         return lfl_year(y, residual, margin, transport_key, "legitimate", newbuild, closures_file, coal_lf, ic_basis,
-                        False, "register", state, real_date_class, cost_case).coal_lf_achieved
+                        False, "register", state, real_date_class, cost_case,
+                        ccgt_seasonal_maint, ccgt_tranches, moe_biomass, moe_shao_cpih_index).coal_lf_achieved
 
     def margin_of(r: dict, y: int, lf: float, state: tuple) -> tuple[float, float]:
         m = CT.station_margin(r["closure_test"]["margin_name"], y, lf)
@@ -1181,7 +1253,9 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
              closures: str = DEFAULT_CLOSURES, newbuild: str = DEFAULT_NEWBUILD,
              closures_file: str | None = None, coal_lf: str = DEFAULT_COAL_LF,
              ic_basis: str = "metered", keep_hh: bool = False, closure_test: str = "register",
-             overrides: tuple = (), real_date_class: str = "none", cost_case: str = "medium") -> LfLYear:
+             overrides: tuple = (), real_date_class: str = "none", cost_case: str = "medium",
+             ccgt_seasonal_maint: str = "flat", ccgt_tranches: str = "single",
+             moe_biomass: bool = False, moe_shao_cpih_index: bool = False) -> LfLYear:
     """cost_case (RB v1.1 O2, `fossil_fleet.COST_CASES`): the plant-cost case for new build, firm spare plant and the
     kept coal's filters; 'medium' = central. The merit-order stack uses running costs only, which no case moves.
     rb-v4-s39-rc merge: under closure_test='road_lf' the fixed point runs at the same cost_case (the road's load
@@ -1195,7 +1269,8 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
         if overrides:
             raise ValueError("closure_test='road_lf' sets its own overrides")
         ct_detail = road_lf_closures(residual, margin, transport_key, newbuild, closures_file, coal_lf, ic_basis,
-                                     real_date_class, cost_case)
+                                     real_date_class, cost_case, ccgt_seasonal_maint, ccgt_tranches,
+                                     moe_biomass, moe_shao_cpih_index)
         overrides = ct_detail["overrides"]
     if residual == "fuelhh" and year >= 2016:
         from gascf.residual import residual_year
@@ -1212,6 +1287,8 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
                   oil=ex0.oil + km["oil"], basis=ex0.basis if not kept["stations"] else
                   ("estimated" if "estimated" in (ex0.basis, kept["basis"]) else ex0.basis))
     avail = ex.derated(der)
+    avail_m = _avail_by_month(ex, der, ccgt_seasonal_maint)
+    A_m = {m: sum(avail_m[m].values()) for m in range(1, 13)}
     A_actual = sum(ex0.derated(der).values())     # the plant the actual system really had
     keys = tuple((r.day, r.period) for r in rows)
     rtr, rbasis = renewables_trans_year(year, keys)
@@ -1223,21 +1300,24 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
     cap = coal_lf_cap(coal_lf)
     cpath = closures_file or str(closures_path()) if closures == "legitimate" else None
     ied_u = ied_capped_units(year, coal_lf, cpath) if kept["stations"] else []
-    ex_jul = existing_ied_units(year, coal_lf, cpath)        # card [internal ticket]: existing coal under the IED, Jul 2020
+    ex_jul = existing_ied_units(year, coal_lf, cpath)        # card t_0b506f56: existing coal under the IED, Jul 2020
     lcpd_used = 0.0
     lc_from = date.fromisoformat(_ied_hours_file()["existing"]["lcpd"]["from"]).year
     if coal_lf.endswith("+existing") and year > lc_from:
-        # card [internal ticket]: LCPD hours used to the end of last year, at this rule's own block load factors.
+        # card t_3b9e5ce5: LCPD hours used to the end of last year, at this rule's own block load factors.
         # rb-v4-s39-rc merge: the earlier years run with this run's own closure list, class row and cost case
         # (closure_test resolved to its overrides above), so under road_lf the hours are the road's own.
         lcpd_used = lcpd_hours_used(year, {t: lfl_year(t, residual, margin, transport_key, closures, newbuild,
                                                        closures_file, coal_lf, ic_basis, keep_hh, "register",
-                                                       overrides, real_date_class, cost_case).coal_lf_achieved
+                                                       overrides, real_date_class, cost_case,
+                                                       ccgt_seasonal_maint, ccgt_tranches,
+                                                       moe_biomass, moe_shao_cpih_index).coal_lf_achieved
                                            for t in range(lc_from, year)})
     ex_u = ied_existing_units(year, coal_lf, cpath, lcpd_used, tuple(kept["stations"]))
     cap_mwh = (coal_energy_limit_mwh(year, ex.coal, len(rows) / 2, coal_lf, cpath, ex_u)
                if (ied_u or ex_u or any(u[4] is not None for u in ex_jul)) and ex.coal > 0 else None)
-    scale, lf_got = _coal_scale(year, avail, ex.coal, cap, L, F, H, rows, tv, cap_mwh)
+    scale, lf_got = _coal_scale(year, avail, ex.coal, cap, L, F, H, rows, tv, cap_mwh,
+                                avail_m=avail_m, ccgt_tranches=ccgt_tranches)
     capped_eq = sum(mw * sh for _, _, mw, sh, _ in ied_u)
     coal_ied = {"rule": coal_lf, "capped_mw_eq": capped_eq,
                 "capped_cap_twh": sum(mw * sh * h for _, _, mw, sh, h in ied_u) / 1e6,
@@ -1256,12 +1336,12 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
                 "existing_units": [{"station": s, "unit": u, "mw": mw, "capped_share": sh, "cap_hours": h}
                                    for s, u, mw, sh, h in ex_u]}
     A = sum(avail.values())                       # full coal MW: the cap limits energy, not capacity
-    serv = [min(l, max(A, f)) for l, f in zip(L, F)]            # existing plant in fossil Britain
+    serv = [min(l, max(A_m[r.day.month], f)) for r, l, f in zip(rows, L, F)]  # existing plant in fossil Britain
     short = [l - s for l, s in zip(L, serv)]
     new = _new_block(year, rows, short, tr, der, newbuild, cost_case)
     ed = edition(year, cost_case)      # O2: firm spare fixed cost; efficiencies and VOM are the same in every case
-    stacks = {m: _cap_stack(stack_month(year, m, avail, tv), scale) for m in range(1, 13)}
-    sparts = {m: {k: p for k, _, _, p in stack_parts(year, m, avail, tv)} for m in range(1, 13)}
+    stacks = {m: _cap_stack(stack_month(year, m, avail_m[m], tv, ccgt_tranches=ccgt_tranches), scale) for m in range(1, 13)}
+    sparts = {m: {k: p for k, _, _, p in stack_parts(year, m, avail_m[m], tv, ccgt_tranches=ccgt_tranches)} for m in range(1, 13)}
     xparts = {"fuel": 0.0, "transport": 0.0, "vom": 0.0, "burn": 0.0}
     xgen = {k: 0.0 for k in avail}
     xgas_fuel = 0.0
@@ -1300,16 +1380,21 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
         c1, p1, g1 = _walk(st, w1)
         for k in g1:
             dg = (g1[k] - g0.get(k, 0.0)) / 2                # MWh of extra running, this block
-            xgen[k] += dg
+            k_base = "ccgt" if k.startswith("ccgt") else k
+            xgen[k_base] += dg
             for q in xparts:
                 xparts[q] += dg * sparts[m][k][q]
-            if k in ("ccgt", "other_gas"):
+            if k_base in ("ccgt", "other_gas"):
                 xgas_fuel += dg * gas_price(year, m) * sparts[m][k]["burn"]     # commodity only
         # gas marginal at fossil Britain's load: the top existing block that ran is gas, or
         # new plant (CCGT/OCGT; new coal only under 'cheapest', counted as gas: small) is running
-        if sh > 0 or (g1 and list(g1)[-1] in ("ccgt", "other_gas")):
+        top1_raw = list(g1)[-1] if g1 else None
+        top0_raw = list(g0)[-1] if g0 else None
+        top1_base = ("ccgt" if top1_raw.startswith("ccgt") else top1_raw) if top1_raw else None
+        top0_base = ("ccgt" if top0_raw.startswith("ccgt") else top0_raw) if top0_raw else None
+        if sh > 0 or (top1_base in ("ccgt", "other_gas")):
             n_gas_marg += 1
-        if g0 and list(g0)[-1] in ("ccgt", "other_gas"):
+        if top0_base in ("ccgt", "other_gas"):
             n_gas_marg0 += 1
         kept_m[m] += r.kept / 2e6
         if sh > 0:
@@ -1317,7 +1402,7 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
         extra_cost += (c1 - c0) / 2
         d = max(0.0, p1 - p0)
         top_block = (("new_ocgt" if sh > new_ccgt_mw + 1e-6 else "new_ccgt") if sh > 1e-9
-                     else (list(g1)[-1] if g1 else None))
+                     else top1_base)
         hh_cap.append((r.residual, r.day, r.period, d, p0, p1, top_block, m, w0, w1, sh))
         moe_sum[m] += d
         moe_f[m] += d * f / 2
@@ -1371,31 +1456,39 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
     called_m = {m: 0.0 for m in range(1, 13)}
     n_called = 0
     for r_, l, f_ in zip(rows, L, F):
-        c = max(0.0, l - (max(A, f_) + new_mw + spare))
+        c = max(0.0, l - (max(A_m[r_.day.month], f_) + new_mw + spare))
         if c > 0:
             called_m[r_.day.month] += c / 2e6
             n_called += 1
     fc = ff.fixed_gbp_kw_yr(ed, "ocgt") + (tr.fixed_gbp_kw_e_yr(ed.ocgt.efficiency_gcv) if tr else 0.0)
-    # Shao cross-check: mean wind and solar GW removed
+    # Shao cross-check: mean wind, solar and (v4-s48 D1) baseload biomass GW removed
     emb = embedded_split(year)
     mix = neso_mix_year(year)
     wind_tr = [mix[k]["WIND"] if k in mix else None for k in keys]
     if rbasis == "estimated" or sum(v is None for v in wind_tr) > 0.05 * len(keys):
         wind_gw = _dukes56_supplied(year, "Total wind") / (len(keys) / 2)
+        biomass_gw = 0.0
         fb.record("wind_gw_dukes_flat", year, wind_gw, "GW mean", "DUKES 5.6.E wind spread flat")
     else:
         wv = [v for v in wind_tr if v is not None]
         wind_gw = (sum(wv) / len(wv) + sum(emb.get(k, (0, 0))[0] for k in keys) / len(keys)) / 1e3
+        vals_m = [mix.get(k) for k in keys]
+        have_m = [v for v in vals_m if v]
+        mean_m = {c: sum(v[c] for v in have_m) / len(have_m) for c in have_m[0]}
+        bv = [(v or mean_m)["BIOMASS"] + ((v or mean_m)["OTHER"] if (v or mean_m)["BIOMASS"] <= 0 else 0.0) for v in vals_m]
+        biomass_gw = sum(bv) / len(bv) / 1e3
     solar_gw = sum(emb.get(k, (0, 0))[1] for k in keys) / len(keys) / 1e3
     b, note = shao_wind_coeff(year)
-    shao = -b * wind_gw - SHAO_SOLAR_POOLED * solar_gw
+    cpih_sc = shao_cpih_scale(year) if moe_shao_cpih_index else 1.0
+    bio_in_shao = biomass_gw if moe_biomass else 0.0
+    shao = (-b * (wind_gw + bio_in_shao) - SHAO_SOLAR_POOLED * solar_gw) * cpih_sc
     moe_m = {m: moe_sum[m] / n_m[m] if n_m[m] else 0.0 for m in range(1, 13)}
     model_mean = sum(moe_sum.values()) / max(1, sum(n_m.values()))
     basis = "estimated" if "estimated" in (rbasis, ex.basis) else "modelled"
     kfix, kvom, kdet = kept_costs(year, kept, cost_case) if kept["stations"] else (0.0, 0.0, {})
     # filters' running cost on kept coal's extra output (kept coal's share of the coal block)
     k_ab_vom = kvom * xgen.get("coal", 0.0) * (km["coal"] / ex.coal if ex.coal else 0.0) / 1e6
-    # card [internal ticket] "+ex_scr": SCR on existing West Burton A and Drax 5-6, fixed as kept SCR, and its running
+    # card t_0b506f56 "+ex_scr": SCR on existing West Burton A and Drax 5-6, fixed as kept SCR, and its running
     # cost on the two stations' MW share of the coal block's whole output (actual + extra)
     ex_scr_fixed, ex_scr_v = existing_scr_costs(year, coal_lf, cpath)
     coal_twh = lf_got * ex.coal * (len(rows) / 2) / 1e6
@@ -1430,6 +1523,7 @@ def lfl_year(year: int, residual: str = "neso", margin: str = "central", transpo
         sizing=sp, firm_req=fr, ic_called_twh_m=called_m, ic_called_twh=sum(called_m.values()),
         ic_called_halfhours=n_called, worked_hh=None, m8_sums=m8,
         coal_twh_m=coal_m, coal_moe_vol_m=coal_moe, coal_m8=coal_m8,
+        biomass_gw_mean=biomass_gw, shao_cpih_scale=cpih_sc,
         hh_cap=tuple(hh_cap) if keep_hh else None,
         hh_debug={"stacks": stacks, "new_srmc": new_srmc, "new_ccgt_mw": new_ccgt_mw} if keep_hh else None)
     return replace(y, worked_hh=_worked_hh(hh_cap, moe_factor(y, "shao")))
@@ -1477,7 +1571,7 @@ def actual_power_gas_burn_twh(year: int) -> float:
     return float(r[j]) / 1e3
 
 
-# Card [internal ticket]: M6 (0163 R7 (a)) both ways is the default; the v4-s37/v4-s38 floored dQ is an explicit setting,
+# Card t_a6fd25b7: M6 (0163 R7 (a)) both ways is the default; the v4-s37/v4-s38 floored dQ is an explicit setting,
 # $GASCF_M6_FEEDBACK=floored, for guards that reproduce frozen releases cut before v4-s39. Not a range or methods row.
 M6_ENV, M6_OPTIONS, M6_DEFAULT = "GASCF_M6_FEEDBACK", ("both", "floored"), "both"
 
@@ -1520,7 +1614,7 @@ def gas_feedback(y: LfLYear, rule: str = DEFAULT_GAS_FEEDBACK) -> dict:
     # difference; where fossil Britain burns less gas than the actual system, its gas price is lower (was floored at 0).
     m6 = m6_reading()
     dq = fossil_burn - actual_burn
-    if m6 == "floored":          # v4-s37/v4-s38 reading, explicit only (card [internal ticket])
+    if m6 == "floored":          # v4-s37/v4-s38 reading, explicit only (card t_a6fd25b7)
         dq = max(0.0, dq)
     d = gb_gas_demand_twh()
     yy = y.year if y.year in d else (min(d) if y.year < min(d) else max(d))

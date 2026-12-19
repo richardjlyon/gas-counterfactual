@@ -1,7 +1,7 @@
-"""Card [internal ticket] (Grok audit [internal ticket] / [internal ticket] item 1): the engine's stored Clock copy is the live Clock,
+"""Card t_a6fd25b7 (Grok audit t_c0c3e904 / t_2e9b92c0 item 1): the engine's stored Clock copy is the live Clock,
 GitHub master 35132e73 (site/data files as served on 21 Oct 2026, equal to that commit's site/data by sha256,
 current-online.md). The bridge table only: the headline does not read it (rows A and B cancel).
-Expected hashes are the live files' own sha256, taken on 21 Oct 2026 ([internal ticket]), not the engine's output."""
+Expected hashes are the live files' own sha256, taken on 21 Oct 2026 (t_2e9b92c0), not the engine's output."""
 import hashlib
 from pathlib import Path
 

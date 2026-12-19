@@ -1,4 +1,4 @@
-"""v4-s41 point release (decision 0184, card [internal ticket]): two added series in table_results_by_year, the actual bill
+"""v4-s41 point release (decision 0184, card t_ad7dadc5): two added series in table_results_by_year, the actual bill
 and the road's bill per MWh billed, 2002-25 (2025 provisional), £/MWh in 2024 prices. Built from the run file's own
 unrounded bills (bills[y].totals.nz_real, .go_real) over the billed volume (years[y].volume_twh), the volume the
 paper already uses for per-MWh figures (R19 (a), decision 0163). No method change, no new input, and no v4-s40
@@ -112,16 +112,24 @@ def test_every_v4_s40_key_is_unchanged(built, rel):
         for k in NEW:
             r.pop(k, None)
     t["meta"]["columns"] = [c for c in t["meta"]["columns"] if c["name"] not in NEW]
-    # v4-s42 (card [internal ticket]): Annex E's change log is read from reference/change_log_v4_s39.json, to which v4-s42
+    # v4-s42 (card t_4c8d4798): Annex E's change log is read from reference/change_log_v4_s39.json, to which v4-s42
     # appends its own steps (decision 0195). Take those out and recompute the two sums the reader derives from them;
     # every v4-s40 step, and every other key, is still compared byte for byte.
     ae = b["keys"]["annex_e_change_log"]["value"]
-    # v4-s43 (card [internal ticket]): v4-s43 appends its step (decision 0197) the same way; taken out the same way.
-    ae["steps"] = [s for s in ae["steps"] if s.get("release") not in ("v4-s42", "v4-s43")]
+    # v4-s43 (card t_b7f775eb): v4-s43 appends its step (decision 0197) the same way; taken out the same way.
+    # v4-s47 (aios-harness#311, the closing fixes' ruling D2): v4-s47 appends its step; taken out the same way.
+    ae["steps"] = [s for s in ae["steps"] if s.get("release") not in ("v4-s42", "v4-s43", "v4-s47", "v4-s48")]
     measured = [s["headline_change_gbp_bn"] for s in ae["steps"] if s["headline_change_gbp_bn"] is not None]
     ae["sum_of_measured_steps_gbp_bn"] = sum(measured)
     total = b["keys"]["headline_2002_24_gbp_bn"]["value"]
     ae["unexplained_gbp_bn"] = total - ae["baseline"]["headline_2002_24_gbp_bn"] - sum(measured)
+    # v4-s44: new keys only (tools/figures_keys/road_past.py), each with its row in Annex A's register; taken out
+    # the same way. That no v4-s43 figure moves is tests/test_no_v4_s43_figure_moves.py.
+    from tools.figures_keys import road_past
+    for k in road_past.DECLARED:
+        b["keys"].pop(k, None)
+    reg = b["keys"]["annex_a_figure_register"]
+    reg["value"] = [r for r in reg["value"] if r["key"] not in road_past.DECLARED]
     assert set(b["keys"]) == set(rel["keys"])
     changed = [k for k in rel["keys"] if b["keys"][k] != rel["keys"][k]]
     assert changed == []

@@ -110,7 +110,7 @@ def cost_editions() -> dict:
     return json.loads(EDITIONS_FILE.read_text())
 
 
-# RB v1.1 O2 (decision 0160, card [internal ticket]): the plant-cost case, off by default. Each case names the column read for
+# RB v1.1 O2 (decision 0160, card t_bf883717): the plant-cost case, off by default. Each case names the column read for
 # the capital rows (pre-development, construction / EPC, infrastructure) and for the hurdle rate. Only an edition that
 # prints a high hurdle (EGC 2025 Annex A) can give one; the others print one hurdle, used in every case. Held for
 # ruling R13 (bills.HELD_SWITCHES): 'high_capital_hurdle' is DESNZ's published high case as it stands, 'high_capital'
@@ -535,7 +535,7 @@ def _kilroot_rows() -> dict[int, dict[str, float]]:
 @lru_cache(maxsize=None)
 def kilroot_split() -> dict[int, float]:
     """{edition: MW of Kilroot's OCGT printed inside its coal/oil row}. Input audit v4-s41, part A find 1 (card
-    [internal ticket]; v4-s42, decision 0195): 'DUKES 2010' and 'DUKES 2011' print one row 'Kilroot coal/oil
+    t_9d806708; v4-s42, decision 0195): 'DUKES 2010' and 'DUKES 2011' print one row 'Kilroot coal/oil
     662'; 'DUKES 2012', the first sheet that lists 'Kilroot OCGT' separately, splits it into coal/oil 520 and OCGT
     142. An earlier edition whose single row equals that first split's coal + OCGT carries the OCGT inside it."""
     rows = _kilroot_rows()

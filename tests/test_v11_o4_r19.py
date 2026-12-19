@@ -1,4 +1,4 @@
-"""RB v1.1 O4, ruling R19 (a) (decision 0163, card [internal ticket] item 2): "the per-MWh gap at actual demand uses the
+"""RB v1.1 O4, ruling R19 (a) (decision 0163, card t_6c0411d4 item 2): "the per-MWh gap at actual demand uses the
 billed volume the paper already uses for per-MWh figures". The billed-volume keys print; the station-load keys stay
 in the file, unprinted. Values are tested in tests/test_v11_new_keys.py (released gaps over the run's volumes).
 Light: the released v4-s37 run file."""

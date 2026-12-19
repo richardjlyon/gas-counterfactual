@@ -1,10 +1,10 @@
-"""Decision 0177 / 0168 (card [internal ticket]): CM paid is one number from one source.
+"""Decision 0177 / 0168 (card t_68fa7aba): CM paid is one number from one source.
 
 CM paid is the whole levy paid to capacity providers: LCCC "Capacity Obligation by Auction",
 Capacity_Payment_GBP, summed by calendar year of the delivery month. That is the engine's own
 capacity_market[y].cm_paid_gbp_m and the shared cost register's CM_PAID line. The Clock export's
 cm_paid_gbp must be that number, not the Clock's displayed CM line (which since Clock 35132e73, 13 Oct
-2026, is only the net-zero part; analyst note cm-sources.md, [internal ticket]).
+2026, is only the net-zero part; analyst note cm-sources.md, t_98dc74dc).
 
 Checked, every modelled year 2017-25, in the engine's Clock export (built from the run file now) and in
 the run file itself:
@@ -27,7 +27,7 @@ from gascf import export_v4 as X
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# £m cash, LCCC Capacity_Payment_GBP by calendar year of delivery month (cm-sources.md Table 1a, [internal ticket])
+# £m cash, LCCC Capacity_Payment_GBP by calendar year of delivery month (cm-sources.md Table 1a, t_98dc74dc)
 LCCC_PAID_GBP_M = {
     2017: 117.562, 2018: 549.449, 2019: 962.992, 2020: 1005.762, 2021: 1061.709,
     2022: 646.942, 2023: 898.210, 2024: 1256.981, 2025: 1431.463,

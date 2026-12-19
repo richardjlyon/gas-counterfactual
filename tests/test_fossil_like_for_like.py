@@ -69,17 +69,19 @@ def test_calibration_early_block_discloses_the_0111_failure(central):
     # (dQ < 0), so the gap is less negative and the pooled check now PASSES (22.7% against the 30% limit; was 36.6%).
     # The engine sets disclosed_failure from the result (calibration_block); nothing here is loosened.
     assert blk["pooled"] == pytest.approx(want["pooled"]) and blk["passed"] is want["passed"] is True
-    # v4-s39 (card [internal ticket]): re-pinned from the cut export out/v4/2026-10-22-s39.json, tests.calibration_early.pooled
+    # v4-s39 (card t_a6fd25b7): re-pinned from the cut export out/v4/2026-10-22-s39.json, tests.calibration_early.pooled
     # (pct 17.814, diff_hh -3.481): the v4-s39 rulings (coal hours 0166, M7/M8 and the generators' share 0167, RO
     # mutualisation 0169) move the 2002-04 gap and lines; still a pass.
-    # v4-s42 (card [internal ticket], decision 0195): re-pinned from the v4-s42 cut's run file (pct 17.943, diff_hh -3.506), moved
-    # by A2 alone (the same on the candidate's A2 run, [internal ticket]): Coolkeeragh counted in 2006 is also deducted in
+    # v4-s42 (card t_4c8d4798, decision 0195): re-pinned from the v4-s42 cut's run file (pct 17.943, diff_hh -3.506), moved
+    # by A2 alone (the same on the candidate's A2 run, t_9d806708): Coolkeeragh counted in 2006 is also deducted in
     # 2002-04 by the unchanged nearest-year rule (Q-0195-A, not ruled); still a pass.
-    # v4-s43 (card [internal ticket], decision 0197, "each year's own list"): re-pinned from the v4-s43 build on this seam
-    # (work/[internal ticket]/repin_s43.py: pct 16.847, diff_hh -3.293), moved by the 2002-05 NI lists alone (fails at 59512c8,
+    # v4-s43 (card t_b7f775eb, decision 0197, "each year's own list"): re-pinned from the v4-s43 build on this seam
+    # (work/t_b7f775eb/repin_s43.py: pct 16.847, diff_hh -3.293), moved by the 2002-05 NI lists alone (fails at 59512c8,
     # passes at a7e5ee4); still a pass.
-    assert blk["pooled"]["pct"] == pytest.approx(16.85, abs=0.05)   # 17.94 at v4-s42; 17.81 at v4-s39-s41
-    assert blk["pooled"]["diff_hh"] == pytest.approx(-3.29, abs=0.01)   # -3.51 at v4-s42; -3.48 at v4-s39-s41
+    # v4-s48 (Pre-Crisis Phase 1A: M1-05 BSUoS-only gen_nz_charge, M1-13 LEC GB-only, D4 Ofgem GB RO share & seasonal
+    # CCGT): 2002-04 pooled check improves dramatically to 0.71% (+£0.14/hh); still a pass.
+    assert blk["pooled"]["pct"] == pytest.approx(0.71, abs=0.05)       # 16.85 at v4-s43-s47; 17.94 at v4-s42
+    assert blk["pooled"]["diff_hh"] == pytest.approx(0.14, abs=0.01)   # -3.29 at v4-s43-s47; -3.51 at v4-s42
     assert blk["decision"] == "0111" and blk["disclosed_failure"] is False
     assert "0097" in blk["note"] and "headline" in blk["note"]
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -167,7 +169,7 @@ def test_moe_central_is_shao_and_none_is_a_methods_switch(central):
         assert f["moe_gbp_m"] >= 0.0 and f["moe_kept_gbp_m"] >= 0.0, y
         if f["moe"].get("crisis_rule", "shao") == "shao":
             assert f["moe"]["applied_mean_gbp_mwh"] == pytest.approx(max(0.0, f["moe"]["shao_mean_gbp_mwh"])), y
-        else:   # v4-s39 (0164, M9 B): May 2021-Dec 2023 scaled up from Shao (k_B 2.63-2.83, [internal ticket])
+        else:   # v4-s39 (0164, M9 B): May 2021-Dec 2023 scaled up from Shao (k_B 2.63-2.83, t_99299395)
             assert f["moe"]["applied_mean_gbp_mwh"] > 1.5 * max(0.0, f["moe"]["shao_mean_gbp_mwh"]), y
         # the uplift makes fossil Britain dearer -> smaller (or equal) gap
         assert central[y]["totals"]["gap_gbp_m"] <= nn[y]["totals"]["gap_gbp_m"] + 1e-6, y

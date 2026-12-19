@@ -23,7 +23,7 @@ def repo(tmp_path, monkeypatch):
     (root / "out/v4").mkdir(parents=True)
     (root / "src/x.py").write_text("x = 1\n")
     (root / "out/v4/run.json").write_text(json.dumps({"meta": {"engine_version": "v4-s99"}}))
-    # K4 (card [internal ticket]): cut() checks the figures' null set against the recorded one; the release_record keys this
+    # K4 (card t_829491f5): cut() checks the figures' null set against the recorded one; the release_record keys this
     # seam fills have none
     (root / "reference").mkdir()
     (root / "reference/figures_null_fields.json").write_text(json.dumps({"paths": []}))
@@ -93,8 +93,8 @@ def test_suite_command_is_single_process():
 
 
 def test_suite_command_is_the_proven_jS3_command():
-    """K7 (card [internal ticket]; critic finding 7): the gate must run the command the 0-failed suite was proved with (M4 job
-    [internal ticket]-jS3): single process, no disk cache, -q, the f/E/s report plus x and X (so an xfail or an xpass is
+    """K7 (card t_829491f5; critic finding 7): the gate must run the command the 0-failed suite was proved with (M4 job
+    t_68fa7aba-jS3): single process, no disk cache, -q, the f/E/s report plus x and X (so an xfail or an xpass is
     named in the kept log), and a junit file (added by the cut)."""
     assert rel.SUITE_COMMAND == ["python", "-m", "pytest", "-p", "no:xdist", "-p", "no:cacheprovider", "-q",
                                  "-rfEsxX"]
@@ -179,9 +179,9 @@ def t7_disclosed(monkeypatch):
 
 
 def test_live_disclosed_failures_name_only_tests_that_still_fail():
-    """Card [internal ticket] (sweep 5.11): DISCLOSED_FAILURES lets a named test fail at the gate. Test 7 (0111) has passed
+    """Card t_68fa7aba (sweep 5.11): DISCLOSED_FAILURES lets a named test fail at the gate. Test 7 (0111) has passed
     since RB v1.1 M6 (0163 R7 (a), feedback both ways; it asserts passed is True): 0 failures in the v4-s39 row and
-    PASSED in the v4-s40 cut suite (junit-cut.xml, M4 job [internal ticket]-jW, 23 Oct 2026). A passing test left on the list
+    PASSED in the v4-s40 cut suite (junit-cut.xml, M4 job t_bf341a65-jW, 23 Oct 2026). A passing test left on the list
     would let it go red again at a gate unnoticed, so the live list is empty; 0111's disclosure text stays in the
     paper's record of v4-s37."""
     assert rel.DISCLOSED_FAILURES == {}
@@ -233,14 +233,14 @@ def test_release_pending_test_is_checked_after_the_row_is_written(repo, t7_discl
     assert seen == [rel.SUITE_COMMAND, rel.POST_RELEASE_COMMAND]
     assert rel.RELEASE_PENDING == {PENDING} and rel.POST_RELEASE_COMMAND[-1] == "tests/test_releases.py"
     assert row["tests"]["release_pending"] == [PENDING]
-    # card [internal ticket] (sweep 5.2): the post-release check is a row field of its own, so the suite record stays equal
+    # card t_68fa7aba (sweep 5.2): the post-release check is a row field of its own, so the suite record stays equal
     # to the run file's meta.test_suite
     assert row["post_release_check"]["passed"] == 5 and row["post_release_check"]["failed"] == 0
     assert json.loads((repo / "releases.yaml").read_text())["releases"][-1] == row
 
 
 def test_post_release_check_runs_even_when_nothing_is_pending(repo):
-    """Card [internal ticket] (sweep 5.2): cut() runs tests/test_releases.py against the new row on EVERY cut, not only when
+    """Card t_68fa7aba (sweep 5.2): cut() runs tests/test_releases.py against the new row on EVERY cut, not only when
     a release-pending test failed. At v4-s40 nothing was pending, so the row's own CM case would have shipped red."""
     head = _git(repo, "rev-parse", "HEAD")
     seen = []
@@ -269,11 +269,11 @@ def _junit_runner(suite: str, post: str):
 
 
 def test_gate_keeps_its_full_suite_output_and_junit(repo):
-    """Card [internal ticket] (sweep 5.1): the gate kept only a REFUSED line and counts, so a skip or a wrong-file pass could
+    """Card t_68fa7aba (sweep 5.1): the gate kept only a REFUSED line and counts, so a skip or a wrong-file pass could
     not be audited. The cut now keeps the full output and the junit of both runs: under out/tests/ (release files,
     pinned by sha256 in the row, carried into the bundle) and, refused or not, under .release-logs/ (git-ignored)."""
     head = _git(repo, "rev-parse", "HEAD")
-    suite = ".....\n5 passed in 2.0s\n"   # K1 ([internal ticket]): a skip is now refused, so the kept output has none
+    suite = ".....\n5 passed in 2.0s\n"   # K1 (t_829491f5): a skip is now refused, so the kept output has none
     row = rel.cut("v4-s99", Path("out/v4/run.json"), "n", commit=head, root=repo,
                   runner=_junit_runner(suite, "6 passed in 0.5s\n"))
     files = row["suite_output"]
@@ -362,7 +362,7 @@ def test_figures_gate_refusal_leaves_the_tree_as_it_was(repo, monkeypatch):
     assert _git(repo, "status", "--porcelain") == ""
 
 
-# ---------------------------------------------------------------------------- K1, card [internal ticket] (critic finding 1)
+# ---------------------------------------------------------------------------- K1, card t_829491f5 (critic finding 1)
 # The CE's rule for the v4-s40 cut: the gate's saved junit must show 0 skipped and 0 failed, and the paper says the
 # suite "ran in full". So a skip refuses the cut, in the suite and in the post-release check, read from the summary
 # line AND the junit file pytest writes (which also counts an xfail as a skip). No person has to read the junit.

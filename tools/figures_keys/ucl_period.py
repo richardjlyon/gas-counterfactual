@@ -25,7 +25,7 @@ DECLARED = {
                  "this key is RB's gap on RB's method over UCL's period only."),
     },
     # R37 (a), decision 0164 (Richard Lyon, 21 Oct 2026, "Agree."): §3.3 compares RB and UCL over 2010-23, both in
-    # money of the day. Card [internal ticket].
+    # money of the day. Card t_a6fd25b7.
     "gap_ucl_period_cash": {
         "label": "Reliable Britain's gap on our method over UCL's period, 2010-23, in money of the day",
         "basis": "modelled", "provisional": False, "ticket": "t_a6fd25b7",

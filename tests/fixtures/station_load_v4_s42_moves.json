@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: tests/test_station_load_0059.py test 2, the fleet keys of b435 (pre_s37 B.build(V435), real register) that the seven input fixes of v4-s42 (decision 0195) move against the frozen v4-s35 run file, from work/[internal ticket]/repin_s42.py at commit 7b3cd2e09ea2; fix by year: the fixes whose single-fix candidate tree ([internal ticket]) fails this test on the M4 (A1, A2, A3, A4, A5; not C1 or D1), placed by their own years.",
+ "_comment": "Card t_4c8d4798: tests/test_station_load_0059.py test 2, the fleet keys of b435 (pre_s37 B.build(V435), real register) that the seven input fixes of v4-s42 (decision 0195) move against the frozen v4-s35 run file, from work/t_4c8d4798/repin_s42.py at commit 7b3cd2e09ea2; fix by year: the fixes whose single-fix candidate tree (t_9d806708) fails this test on the M4 (A1, A2, A3, A4, A5; not C1 or D1), placed by their own years.",
  "moves": {
   "2002": {
    "gas_burn_twh": {

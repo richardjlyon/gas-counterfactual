@@ -1,6 +1,6 @@
 """RB v1.1 M7 (decision 0163, R8 (a)): carbon out of the price at the marginal plant's intensity from 1 Jan 2009.
 
-A switch, OFF by default. The chief-executive (card [internal ticket], 21 Oct 2026) asked for both readings of
+A switch, OFF by default. The chief-executive (card t_dd53df12, 21 Oct 2026) asked for both readings of
 "the marginal plant" to be built and measured so that Richard can rule between them; until he does, the
 central case keeps gas intensity in every month. Set the environment variable GASCF_M7_CARBON_MARGINAL:
 
@@ -32,7 +32,7 @@ from gascf import carbon
 
 ENV = "GASCF_M7_CARBON_MARGINAL"
 METHODS = ("gas", "merit", "neso_regression")
-# v4-s39 central (card [internal ticket]; decision 0167, Richard Lyon 22 Oct 2026: "A", the merit order). "gas" = v4-s38.
+# v4-s39 central (card t_a6fd25b7; decision 0167, Richard Lyon 22 Oct 2026: "A", the merit order). "gas" = v4-s38.
 DEFAULT = "merit"
 MARGINAL_FROM = date(2009, 1, 1)
 YEARS_FROM = MARGINAL_FROM.year
@@ -152,23 +152,41 @@ def coal_share(y: int, m: int, meth: str) -> float:
     return _regression_year(y)
 
 
-def c_marg_monthly(eta_ccgt: dict[int, float], years: range, meth: str | None = None) -> dict:
-    """As `carbon.c_marg_monthly`, with carbon at the marginal plant's intensity from Jan 2009 under `meth`."""
+def c_marg_monthly(eta_ccgt: dict[int, float], years: range, meth: str | None = None,
+                   exclude_eu_ets: bool = False) -> dict:
+    """As `carbon.c_marg_monthly`, with carbon at the marginal plant's intensity from Jan 2009 under `meth`.
+    When `exclude_eu_ets=True` (v4-s48 Ruling D3 `uk_unilateral_policy`), EU ETS 2005-2020 is retained in both
+    worlds so only UK CPS (2013-2020) and UK ETS + CPS (2021+) enter the carbon gap."""
     from gascf import fossil_like_for_like as L
     meth = meth or method()
     base = carbon.c_marg_monthly(eta_ccgt, years)
-    if meth == "gas":
-        return base
     out = {}
     for k, row in base.items():
-        w = coal_share(k[0], k[1], meth)
-        if k < (MARGINAL_FROM.year, MARGINAL_FROM.month):
-            out[k] = {**row, "coal_marginal_share": 0.0, "m7_method": meth}
+        y, m = k
+        d = date(y, m, 1)
+        w = 0.0 if meth == "gas" or k < (MARGINAL_FROM.year, MARGINAL_FROM.month) else coal_share(y, m, meth)
+        alw = 0.0 if (exclude_eu_ets and y <= 2020) else row["allowance_gbp_t"]
+        eg = eta_ccgt[y] / 100
+        ec = L._eta_dukes("coal", y) if w else eg
+        if meth == "gas" and not exclude_eu_ets:
+            out[k] = row
             continue
-        v = blended_c_marg(row["allowance_gbp_t"], date(k[0], k[1], 1), L._eta_dukes("coal", k[0]),
-                           eta_ccgt[k[0]] / 100, w) if w else row["gbp_per_mwh"]
-        out[k] = {**row, "gbp_per_mwh": v, "coal_marginal_share": w, "m7_method": meth,
-                  "source_id": f"{row['source_id']}+{SRC[meth]}"}
+        v = blended_c_marg(alw, d, ec, eg, w)
+        alw_mwh = (w * (alw * carbon.co2_t_per_mwh_coal() / ec)
+                   + (1.0 - w) * (alw * carbon.CO2_T_PER_MWH_GAS_GCV / eg))
+        cps_mwh = (w * (carbon.cps_gbp_per_mwh_coal(d) / ec)
+                   + (1.0 - w) * (carbon.cps_gas_or_zero(d) / eg))
+        extra = {"coal_marginal_share": w, "m7_method": meth,
+                 "allowance_gbp_mwh": alw_mwh, "cps_gbp_mwh": cps_mwh,
+                 "eu_ets_gbp_mwh": alw_mwh if y <= 2020 else 0.0,
+                 "uk_ets_gbp_mwh": alw_mwh if y >= 2021 else 0.0}
+        if meth == "gas":
+            out[k] = {**row, "gbp_per_mwh": v, "allowance_gbp_t": alw, **extra}
+        elif k < (MARGINAL_FROM.year, MARGINAL_FROM.month):
+            out[k] = {**row, "gbp_per_mwh": v, "allowance_gbp_t": alw, **extra}
+        else:
+            out[k] = {**row, "gbp_per_mwh": v, "allowance_gbp_t": alw, **extra,
+                      "source_id": f"{row['source_id']}+{SRC[meth]}"}
     return out
 
 

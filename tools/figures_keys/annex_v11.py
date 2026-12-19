@@ -1,4 +1,4 @@
-"""Decision 0162 (Richard Lyon, 21 Oct 2026) in the release's annex generator; card [internal ticket] item 8.
+"""Decision 0162 (Richard Lyon, 21 Oct 2026) in the release's annex generator; card t_6c0411d4 item 8.
 
 - The new Annex E, "Version and change log" (0162 items 3-4):
   * annex_e_before_after: every headline figure and range end (and the two labelled estimates beside the gap), v4-s37
@@ -163,7 +163,7 @@ def _change_log(run: dict, this: dict) -> dict:
     base = reg["baseline"]["headline_2002_24_gbp_bn"]
     return {"baseline": reg["baseline"], "steps": steps, "sum_of_measured_steps_gbp_bn": sum(measured),
             "pending": pending,
-            # what the measured steps leave unexplained; the release card's stop rule ([internal ticket]: > £0.5bn) reads it
+            # what the measured steps leave unexplained; the release card's stop rule (t_ffce69b3: > £0.5bn) reads it
             "unexplained_gbp_bn": (None if total is None else total - base - sum(measured))}
 
 

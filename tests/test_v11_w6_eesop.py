@@ -1,4 +1,4 @@
-"""RB v1.1 W6 (card [internal ticket] item 7; option-a-sourcing.md section 6): sourced.eesop_fy2001_02_level_gbp_m is a
+"""RB v1.1 W6 (card t_6c0411d4 item 7; option-a-sourcing.md section 6): sourced.eesop_fy2001_02_level_gbp_m is a
 two-year average, April 2000 to March 2002, not a figure for 2001/02. Its label says so, and its locator cites Ofgem's
 March 2000 EESoP 3 final decision for the dates (PDF p.2 and Schedule 1(1)); Figure 3.1 of the 2003 review carries
 only "2000 - 2002". Label and locator only: the value stays 55 (£110m over two years, halved)."""

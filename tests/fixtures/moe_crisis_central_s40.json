@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: the central gap of B.build() on the conftest fixture register at the v4-s40 central, by work/[internal ticket]/repin_s40.py; parts: the v4-s39 pin's parts plus 's40' (v4-s40 items 1 and 2, decision 0175; the legacy reading reproduces the v4-s39 pin exactly).",
+ "_comment": "Card t_4f5c4803: the central gap of B.build() on the conftest fixture register at the v4-s40 central, by work/t_4f5c4803/repin_s40.py; parts: the v4-s39 pin's parts plus 's40' (v4-s40 items 1 and 2, decision 0175; the legacy reading reproduces the v4-s39 pin exactly).",
  "commit": "c48c477c2e4268d68421553743b764275a690f69",
  "gap_gbp_m": {
   "2002": 122.44944917190696,

@@ -1,7 +1,7 @@
 """Ticket 18: figures keys for the UCL crisis-year sensitivity (figures-keys.md rows 93-99), read from the
 run file's `moe_crisis` block. Gap keys in 2024 £ (CPIH), £bn; ratio keys the low and high over 2021-23.
 
-v4-s39 (card [internal ticket]; decision 0164 and its addendum, Richard Lyon 21 Oct 2026): the central 2021-23 gap
+v4-s39 (card t_a6fd25b7; decision 0164 and its addendum, Richard Lyon 21 Oct 2026): the central 2021-23 gap
 uses the re-estimated price effect May 2021-Dec 2023 (M9 B), so the block carries a `central` column beside
 `shao` (Shao's uplift in every month, the v4-s38 central). The UCL methods-page row is measured against the
 central (0164 addendum housekeeping: "re-based on the new central")."""
@@ -62,7 +62,7 @@ def test_labels_say_which_rule_is_central():
 
 def test_a_block_without_a_central_column_is_refused():
     """A block with no `central` column, in a run whose central rule is M9 B, must not be read as if Shao were still
-    central (card [internal ticket]). A pre-v4-s39 run (central rule 'shao') reads Shao as its own central: see
+    central (card t_a6fd25b7). A pre-v4-s39 run (central rule 'shao') reads Shao as its own central: see
     tests/test_shao_relabel_v4_s39.py."""
     from tools.figures_keys import moe_crisis as K
     old = {"meta": {**RUN["meta"], "central_settings": {"moe_crisis": "m9_direct_mayon"}},

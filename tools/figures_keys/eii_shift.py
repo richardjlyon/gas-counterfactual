@@ -86,7 +86,7 @@ def _m(label):
 DECLARED = {
     "eii_shift_2018_24_low": _m("EII exemptions' cost shifted onto households, 2018-24, reading A (estimate)"),
     "eii_shift_2018_24_high": _m("EII exemptions' cost shifted onto households, 2018-24, reading B (estimate)"),
-    # RB v1.1 A1 (decision 0160, card [internal ticket]): Annex D's working for the two keys above, year by year
+    # RB v1.1 A1 (decision 0160, card t_bf883717): Annex D's working for the two keys above, year by year
     "table_eii_shift_working": {**_m("Annex D working: the EII shift year by year, 2018-24, both readings, with every "
                                      "input (S, GB share, domestic share, exempt volume, x, the calendar ratios, the "
                                      "lines); the shifts add to eii_shift_2018_24_low and _high"),

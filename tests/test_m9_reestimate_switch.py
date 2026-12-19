@@ -1,7 +1,7 @@
-"""Card [internal ticket] (MEASURE ONLY): the 2021-23 wind/solar price effect from the M9 re-estimate, as a
+"""Card t_99299395 (MEASURE ONLY): the 2021-23 wind/solar price effect from the M9 re-estimate, as a
 switch, default OFF. Richard Lyon, 21 Oct 2026 (live, relayed on the card): "The number has to be accurate."
 Two ways of applying it are measured; Richard chooses. Expected values are literals from the back-test's
-own run log (branch modeller/[internal ticket]-m9-backtest at 4182bf7, run-20261021T160841Z.log, sha256 ed6ec398...f943e).
+own run log (branch modeller/t_17e0518a-m9-backtest at 4182bf7, run-20261021T160841Z.log, sha256 ed6ec398...f943e).
 
 Rules (Settings.moe_crisis):
   'm9_ratio'        (A) the engine's 2021-23 Shao uplift x R, every month of 2021-23
@@ -24,7 +24,7 @@ def test_window_figures_are_read_from_the_backtest_run_log():
 
 
 def test_switch_is_m9_b_in_the_v4_s39_central_and_shao_is_an_explicit_setting():
-    """v4-s39 (0164 addendum, "b"; card [internal ticket]): the central is M9 B; 'shao' (v4-s38) stays an explicit setting."""
+    """v4-s39 (0164 addendum, "b"; card t_a6fd25b7): the central is M9 B; 'shao' (v4-s38) stays an explicit setting."""
     from gascf import bills as B
     assert B.CENTRAL.moe_crisis == "m9_direct_mayon"
     assert all(MC.k_months("shao", y, 15.0, 8.0, 1.5) == {m: 1.0 for m in range(1, 13)} for y in (2021, 2022, 2023))

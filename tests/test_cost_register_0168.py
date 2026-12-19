@@ -1,5 +1,5 @@
 """Decision 0168 (one number, one source), point 6: the engine reads every covered subsidy and system-cost series
-from the shared cost register, and from nowhere else (card [internal ticket]).
+from the shared cost register, and from nowhere else (card t_af5fbf06).
 
 How it is proved: each test points the engine at a copy of the register with ONE row moved by GBP 1m and checks
 that the accessor the bills use moves by exactly that (or by its calendar-year weight). An accessor that reads
@@ -14,6 +14,7 @@ import ast
 import csv
 import hashlib
 import io
+import os
 from pathlib import Path
 
 import pytest
@@ -21,7 +22,9 @@ import pytest
 from gascf import balancing, bridge, carbon, cost_register as CR, grid, register_pin as RP, schemes, subsidies
 
 SRC = Path(__file__).resolve().parents[1] / "src/gascf"
-HOME = Path("<internal path>")
+# The register's home, the report series' folder (the old Hermes path is gone). SHARED_COST_REGISTER_HOME points at it on
+# a machine where it sits elsewhere; it is not a GASCF_* name (those are model switches that must stay unset).
+HOME = Path(os.environ.get("SHARED_COST_REGISTER_HOME", "/srv/aios/projects/report-series/shared-cost-register"))
 
 
 def _moved_copy(tmp_path: Path, line: str, year: int, item: str | None = None, by: float = 1.0) -> Path:
@@ -115,7 +118,7 @@ def test_register_is_pinned_and_refuses_other_bytes(tmp_path):
 def test_vendored_register_is_the_register_homes_file():
     home = HOME / RP.REGISTER.name
     if not home.is_file():
-        pytest.skip(f"register home not reachable from here: {home}")
+        pytest.skip(f"register home not reachable from here: {home} (set SHARED_COST_REGISTER_HOME to the folder that holds it)")
     assert hashlib.sha256(home.read_bytes()).hexdigest() == RP.REGISTER_SHA256
 
 

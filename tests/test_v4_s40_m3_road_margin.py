@@ -1,5 +1,5 @@
 """v4-s40 item 2 (step-3 sheet item 2 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC to the
-chief-executive's point 1, the reviewer's first-choice fix on every item; verified first-hand on card [internal ticket]).
+chief-executive's point 1, the reviewer's first-choice fix on every item; verified first-hand on card t_3fa29312).
 
 The sheet's (a): "Have the margin use the road's own revenue consistently, including its timing and charges." Wording
 after: "Kept coal receives only the fixed cost not covered by the market margin assigned to its output on the road,
@@ -7,7 +7,7 @@ never less than nil."
 
 To v4-s39 M3 (decision 0163 R4 (a)) took kept coal's margin at annual means of the observed price less carbon, and
 left out the road's merit-order uplift and gas-price feedback, which the road charges on that same market-priced
-output (review [internal ticket] item 2). v4-s40 reads the margin from the road itself: kept coal's share (kept coal MW over
+output (review t_3773b61e item 2). v4-s40 reads the margin from the road itself: kept coal's share (kept coal MW over
 the coal block's MW, the share v4-s39 already used) of the coal block's own output in each half-hour, paid what the
 road pays every market-priced MWh in that half-hour: the month's price (MID-shaped under M8) less the month's carbon,
 plus the half-hour's uplift on the M9/Shao scale, plus the month's gas-price feedback per MWh, less the generators'
@@ -112,7 +112,9 @@ def _road_year(s):
     """lfl_year exactly as bills.fleet_lfl calls it for settings `s` (so it is the same cached year)."""
     a = B._lfl_args(s, Y)
     return L.lfl_year(Y, a[1], a[0], a[2], a[5], a[6], str(L.closures_path()), a[8], a[9],
-                      closure_test=a[12], real_date_class=a[16], cost_case=a[17])
+                      closure_test=a[12], real_date_class=a[16], cost_case=a[17],
+                      ccgt_seasonal_maint=a[18], ccgt_tranches=a[19], moe_biomass=a[20],
+                      moe_shao_cpih_index=a[21])
 
 
 def test_observed_reading_reproduces_v4_s39(monkeypatch):

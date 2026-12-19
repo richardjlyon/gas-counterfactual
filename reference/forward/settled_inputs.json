@@ -1,0 +1,26 @@
+{
+ "about": "The forward model's five fixed inputs: each is one input of every run, held here and read like any other input, so an export needs nothing set by hand. They were settled on 24 November 2026. The other values of each input are built and tested, so that a reader can see what each choice does, but no released run uses them. A change to any value here is a new version of this file and of the model.",
+ "settled": "24 November 2026",
+ "inputs": {
+  "sizewell_b_close": {
+   "value": 2035,
+   "what": "Sizewell B's closing year: 2035, its closing date without the subsidy contract that would extend it, since nothing that exists only through a subsidy contract is in the normal system; the other value built is 2055, the date with that contract."
+  },
+  "order": {
+   "value": "cheapest_first",
+   "what": "The order the stations run in each hour: every station, existing or new, cheapest running cost first; the other value built is existing_first, the plant Britain already has before any new plant."
+  },
+  "things_start": {
+   "value": "as_written",
+   "what": "Where the electricity of the things counted starts: each case is grown from its own 2025 demand, so every case starts from 2025 as it was and the things are only what is added after 2025; the other value built is whole_2025, each case grown from the route's whole 2025 demand."
+  },
+  "heat_plan": {
+   "value": "off",
+   "what": "Whether the heat part is scaled to the government's plan: off, the heat part is the Climate Change Committee's own in every year, the plan's figures printed beside; the other value built is on, the heat part scaled to the plan's count of heat pumps."
+  },
+  "route_demand": {
+   "value": "route_at_pathway",
+   "what": "The route's demand: the Committee's Balanced Pathway's own, with the things counted in full and the system without them keeping the pathway's decreases; the other values built are increases_only, the Committee's baseline plus the increases only, and net, the things taken as the increases less the decreases."
+  }
+ }
+}

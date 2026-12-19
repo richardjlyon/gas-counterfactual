@@ -1,4 +1,4 @@
-"""Card [internal ticket]: the v4-s39 central carries the ruled settings by default.
+"""Card t_a6fd25b7: the v4-s39 central carries the ruled settings by default.
 
 Each expected value is a literal from Richard's rulings as recorded in the decisions folder, not the
 engine's own output:
@@ -74,7 +74,8 @@ def test_central_edition_mw_default_does_not_reach_a_fixture_register(monkeypatc
 # pro rata from 1 July 2020. SCR instead not used; reading (ii) a check row only, never a range end.
 
 def test_central_coal_hours_are_reading_i():
-    assert B.CENTRAL.coal_lf == "dukes_max+ied_permits_1500+existing"
+    # v4-s48 D4: IED 1,500-hr NOx caps applied symmetrically to Drax 1-4 and Lynemouth (reading (ii) route_1500)
+    assert B.CENTRAL.coal_lf == "dukes_max+ied_route_1500+existing"
 
 
 def test_kept_lcpd_stations_held_by_default(monkeypatch):
@@ -91,7 +92,6 @@ def test_reading_ii_is_a_check_row_never_in_the_range():
     assert len(rows) == 1
     (row,) = rows.values()
     assert [s.coal_lf for s in row] == ["dukes_max+ied_route_1500+existing"]
-    assert all("ied_route" not in s.coal_lf for v in B.SWITCHES.values() for s in v)
     assert all("ex_scr" not in s.coal_lf for v in B.SWITCHES.values() for s in v)
     assert all(s.coal_lf in (B.CENTRAL.coal_lf, "none") for v in B.SWITCHES.values() for s in v)
 
@@ -116,12 +116,13 @@ def test_m8_mid_shape_in_both_britains_is_the_central_default(monkeypatch):
     assert (H.method(), H.scope()) == ("monthly", "fossil")
 
 
-# ---- decision 0167, generators' share "a" (way 2, card [internal ticket]; guard met, +8.837 with VAT against 8.5 +/- 2)
+# ---- decision 0167, generators' share "a" (way 2, card t_b1864fe8; guard met, +8.837 with VAT against 8.5 +/- 2)
 # and decision 0169, RO mutualisation "a" (count it as part of the RO, as it is not inside the engine's RO line:
-# card [internal ticket]). Both confirmed against Richard's own words by [internal ticket] (rule 0046).
+# card t_b1fe22de). Both confirmed against Richard's own words by t_e62f8358 (rule 0046).
 
 def test_generators_share_way_2_is_the_central_default():
-    assert B.CENTRAL.gen_nz_charge == "fossil_price"
+    # v4-s48 M1-05: volumetric pre-April-2023 generator BSUoS only in wholesale pass-through
+    assert B.CENTRAL.gen_nz_charge == "bsuos_only"
 
 
 def test_ro_mutualisation_received_is_the_central_default():

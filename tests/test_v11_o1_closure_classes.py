@@ -1,4 +1,4 @@
-"""RB v1.1 O1 tests (card [internal ticket]; decision 0163 R17 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree to all.
+"""RB v1.1 O1 tests (card t_fa6c8885; decision 0163 R17 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree to all.
 Yep. Next."): closures by class, printed on the methods page, not in the range.
 
 How the 8 'net_zero_policy' rows are classed waits on ruling R34 (rulings-sheet-2.md). The rows carry the

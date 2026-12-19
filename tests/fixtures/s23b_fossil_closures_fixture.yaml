@@ -10,7 +10,7 @@
   "source_id": "FIXTURE", "url": "https://example.invalid/fixture", "quote": "FIXTURE: not evidence", "note": "test fixture only",
   "closure_test": {"margin_name": "Cottam", "if_kept_rule": "ied_tnp", "if_kept_close": "2020-06-30",
                    "if_kept_source": "FIXTURE: not evidence (v4-s39 central runs M2 on every register; Cottam's stored margin stands in)",
-                   "decision": "test fixture only (card [internal ticket])"}},
+                   "decision": "test fixture only (card t_a6fd25b7)"}},
  {"station": "FIXTURE Coal D (biomass conversion)", "unit": "1", "fuel": "coal", "capacity_mw": 600,
   "actual_close": "2013-04-01", "reason": "net_zero_policy", "fossil_britain_close": null, "abatement_needed": null,
   "source_id": "FIXTURE", "url": "https://example.invalid/fixture", "quote": "FIXTURE: not evidence", "note": "test fixture only"},

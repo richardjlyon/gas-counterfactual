@@ -22,7 +22,7 @@ from gascf import waterfall as W
 ROOT = Path(__file__).parents[2]
 OUT = ROOT / "out/v4"
 RAW = ROOT / "data/raw"
-ENGINE_VERSION = "v4-s43"    # card [internal ticket]: point release, decision 0197 (Richard Lyon, 24 Oct 2026, msg 8982, "each year's own list"): the 2002-05 NI station lists, each year's own DUKES list (DUKES 2002 and 2003 Table 5.10 entered from the archived editions; DUKES 2004 and 2005 sheets read by station name), plus text-only fixes from the v4-s42 closure check; v4-s42: card [internal ticket]: point release, decision 0195 (Richard Lyon, 24 Oct 2026, msgs 8539 and 8676, "yes to all three"): the seven input-audit fixes (A1 Kilroot 2010-11, A2 NI CCGT 2006, A3 gas transport 2021-25, A4 2025 on EGC 2023, A5 2011 on PB 2011, C1 ETS 2016, D1 balancing FY2010/11 basis (i)); v4-s41: card [internal ticket]: point release, decision 0184 (Richard Lyon, 23 Oct 2026, msg 7888, "Do it."): table_results_by_year gains the two bills per MWh billed; no value moves; v4-s40: card [internal ticket]: step-3 items 1, 2 and 9 as ruled in decision 0175 (Richard Lyon, 23 Oct 2026, "Yes." 06:13:51 UTC, verified [internal ticket]): coal capped at its permit-derived energy limit, kept coal's M3 margin on the road's own revenue, the method checks exported outside the range; v4-s39: card [internal ticket]: Reliable Britain corrected, as ruled in decisions 0159-0170 (M2-M4, M6, M7 merit order, M8 MID shape both Britains, M9 B, coal permit hours (i), generators' share way 2, RO mutualisation, C-005/C-007/C-008/C-009/C-011); v4-s38: decision 0159 (Richard Lyon, 21 Oct 2026, "A we have to fix it."): Rugeley 1,006 MW (DUKES 2004-16 editions); otherwise as v4-s37, decision 0144 (Richard Lyon, 20 Oct 2026): the review findings on v4-s36 as ruled; s36 Route A before (rulings 0108, 0110, 0111, 0112)
+ENGINE_VERSION = "v4-s48"    # v4-s48 (Pre-Crisis Remediation, Rulings D1-D4 & M1-01..M1-13): signed HH MID shaping for GO1k/station_load (M1-04); LEC GB double-scaling fixed (M1-13); NZ5 kept-coal CM alignment when GO1 pays £0 (M1-06); balancing.py Jan-Mar 2026 date fix (M1-09); _firm total de-rated CCGT & NZ CM-only disclosure (M1-07); gen_nz_charge='bsuos_only' excluding locational wind TNUoS (M1-05); D1 biomass MOE + CPIH-indexed Shao + 3-tranche CCGT; D2 non_power_gas fixes, LNG bottleneck sensitivity & whole GB energy bill headline; D3 GO1k EU import carbon kept + UK-unilateral scenario + EU/UK ETS/CPS split + HMRC EGL in welfare reconciliation; D4 symmetric IED 1,500h on Drax 1-4/Lynemouth, seasonal CCGT maintenance 80%/88%, Krichene 1974-2004 + closures='actual' + gen_nz_charge='none' in SWITCHES, combined scenario range, dup_c own-bill per-household key, Ofgem GB RO share. Preserves all v4-s44..v4-s47 forward-model keys.
 # s33: central GO4 = ibc + FY2018/19 share (spec §15.1 item 8); clock-export/2 per-year grid/balancing
 # s32: NZ5 rule (spec §5.4 rewritten: notional CM only on firm capacity GO1 does not pay)
 SCHEMA_VERSION = "4.0"
@@ -62,7 +62,7 @@ def _closures_meta() -> dict:
     rel = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
     meta = {"path": rel, "sha256": _sha(p)}
     sw = lfl.edition_mw_switches()
-    if sw:      # card [internal ticket]: recorded only when a switch is on, so a default run file is unchanged
+    if sw:      # card t_f9f9bb65: recorded only when a switch is on, so a default run file is unchanged
         meta["edition_mw_switches"] = list(sw)
     return meta
 
@@ -95,20 +95,17 @@ def _counterfactual_text() -> str:
     """One plain description of the central counterfactual, for the run file's meta (v4-s39 rulings named)."""
     if B.CENTRAL.fleet != "like_for_like":
         return "fossil Britain (coal and gas, built new); coal forced to actual GB capacity"
-    return ("fossil Britain, like for like (s22): the actual system with net zero taken out; renewables' output "
-            "replaced by extra running of existing fossil plant, then new CCGT/OCGT; merit-order uplift from "
-            "Shao et al. 2022 (spec §15.5 item 1) in 2002-20, Jan-Apr 2021 and 2024-25p, and re-estimated on "
-            "outturn with direct coefficients from May 2021 to Dec 2023 (0164, M9 B); extra running of the plant "
-            "Britain had at the market price (0144 item 1A); gas-price feedback dQ / ((e_s + e_d) Q), "
-            "e = 0.06 + 0.169 (Albrizio et al. 2022's pair, 0144 item 2A); 'mixed' closures by the margin test at "
-            "the road's own coal load factor, kept coal paid its fixed cost less its margin, filter running cost "
-            "in the price (0163 M2-M4); every coal station on its real permit hours, the 2011-14 LCPD opt-outs "
-            "included and the kept LCPD stations held (0166, reading (i)); carbon in real Britain's price at the "
-            "marginal plant from 1 Jan 2009 (0167, M7 merit order); half-hourly prices by Ofgem's month with "
-            "Elexon MID's half-hour shape in both Britains from 12 Sep 2016 (0167, M8); the net-zero part of the "
-            "generators' share of BSUoS and TNUoS taken out of fossil Britain's market price (0167, way 2); "
-            "RO mutualisation payments received counted in the RO (0169); the five closures at their DUKES "
-            "edition MW (C-009)")
+    return ("fossil Britain, like for like (s22, updated v4-s48): the actual system with net zero taken out; "
+            "renewables' output (wind, solar, biomass) replaced by extra running of existing fossil plant (with "
+            "seasonal CCGT maintenance 80% Apr-Sep / 88% Oct-Mar and 3 vintage CCGT heat-rate tranches), then new "
+            "CCGT/OCGT; merit-order uplift includes removed baseload biomass GW, uses CPIH-indexed Shao et al. 2022 "
+            "slopes outside 2009-20, and M9 direct outturn coefficients May 2021-Dec 2023; extra running at market "
+            "price; gas-price feedback e = 0.06 + 0.169 (Albrizio et al. 2022); symmetric EU IED 1,500-hr NOx caps "
+            "including Drax 1-4 and Lynemouth; kept coal included in notional CM when GO1 pays £0 fixed cost; "
+            "carbon at marginal plant from 2009 with EU carbon kept inside net EU interconnector imports; symmetric "
+            "half-hourly MID shaping on NZ1, GO1, GO1k and station load from 12 Sep 2016; volumetric pre-April-2023 "
+            "generator BSUoS only deducted from fossil market price; Ofgem GB share of UK ROC obligations and RO "
+            "mutualisation included; co-equal UK-unilateral and whole GB energy bill baselines exported alongside")
 
 
 def _meta(run_date: str) -> dict:
@@ -236,7 +233,7 @@ def _fleet(built: dict) -> dict:
            "firm_requirement_gw", "margin_on_gross_extra_gw", "nuclear_at_peak_gw", "ps_at_peak_gw",
            "imports_metered_at_peak_gw", "imports_contracted_gw", "imports_counted_gw",
            "ic_peak_dy", "ic_peak_dy_contracted_mw",
-           # card [internal ticket] (sweep-flags row 6; 0175 item 2): kept coal's pay by year (fixed cost, road margin after
+           # card t_68fa7aba (sweep-flags row 6; 0175 item 2): kept coal's pay by year (fixed cost, road margin after
            # the generators' charge, life-extension cost, paid), so the run file shows item 2's result
            "kept_coal_pay")
     return {str(y): {k: built[y]["fleet"][k] for k in keys + lfl if k in built[y]["fleet"]} for y in B.YEARS}
@@ -258,14 +255,23 @@ def _firm(built: dict) -> dict:
     out = {}
     for y in B.YEARS:
         f, cm = built[y]["fleet"], built[y]["cm"]
+        ex_gw = f.get("existing_gw") or {}
+        ccgt_ex_der = ex_gw.get("ccgt", 0.0) * der["ccgt"]
+        ccgt_new_der = f["ccgt_gw"] * der["ccgt"]
+        other_der = (ex_gw.get("other_gas", 0.0) + ex_gw.get("oil", 0.0)) * der["ocgt"]
         out[str(y)] = {
             "gasonly_gw": cm["fossil_firm_gw"],
             "gasonly_cm_split_gw": cm.get("split_gw"),
-            "gasonly_by_type_derated_gw": {"coal": f["coal_gw"] * der["ccgt"], "ccgt": f["ccgt_gw"] * der["ccgt"],
+            "gasonly_by_type_derated_gw": {"coal": f["coal_gw"] * der["ccgt"],
+                                           "ccgt": ccgt_ex_der + ccgt_new_der,
+                                           "ccgt_existing": ccgt_ex_der,
+                                           "ccgt_new": ccgt_new_der,
+                                           "other_gas_and_oil": other_der,
                                            "ocgt_and_spare": (f["ocgt_gw"] + f["spare_gw"]) * der["ocgt"],
                                            "kept_at_peak": B.kept_at_peak_gw(y)},
             "netzero_gw": cm["obligation_mw"] / 1e3 if cm["obligation_mw"] else None,
-            "netzero_note": "mean monthly Capacity Market obligation (LCCC), de-rated; by type UNSOURCED"
+            "netzero_note": "mean monthly Capacity Market obligation ONLY (LCCC), de-rated; legally excludes "
+                            "CM-ineligible de-rated CfD and RO capacity (~8-10 GW); by type UNSOURCED"
             if cm["obligation_mw"] else "no Capacity Market before Oct 2016",
             "basis": "modelled",
         }
@@ -442,7 +448,8 @@ def provenance(built: dict) -> dict:
 _BLOCKS: dict = {}
 BLOCK_MODULES: list[str] = ["gascf.one_at_a_time", "gascf.grid_blocks", "gascf.carbon_blocks", "gascf.moe_crisis_block",
                              "gascf.otr_blocks", "gascf.pricing_block", "gascf.balancing_factors_block",
-                             "gascf.pos_cm_block", "gascf.case_b", "gascf.non_power_gas", "gascf.release_step_effects"]   # dotted module names, imported by build_payload so their blocks register
+                             "gascf.pos_cm_block", "gascf.case_b", "gascf.non_power_gas", "gascf.release_step_effects",
+                             "gascf.forward.block", "gascf.onshore_share_block", "gascf.pre_crisis_v48_block"]   # dotted module names, imported by build_payload so their blocks register
 
 
 def register_block(name: str, fn) -> None:

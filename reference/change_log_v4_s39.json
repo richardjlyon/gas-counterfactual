@@ -1,5 +1,5 @@
 {
- "_about": "Annex E (decision 0162 item 3), the step-by-step change log from v4-s37 (v1.0) to the corrected release (v4-s39). One row per change, in build order, with its own measured effect on the headline (headline_2002_24_gbp_bn, £bn, 2024 prices, total 2002-24). Rows are added by each build card; the release card (t_a6fd25b7) filled every 'pending' row with its effect as measured on the release-candidate builds named in each row (work/t_a6fd25b7/fill_change_log.py). Figures here are measured on unreleased builds, each on the base its card names; none is a released figure. Read by tools/figures_keys/annex_v11.py into annex_e_change_log. v4-s40 (card t_18235261) appends the three step-3 items of decision 0175, each marked release v4-s40, so the log runs from v4-s37 to v4-s40. v4-s42 (card t_4c8d4798) appends the seven input-audit fixes of decision 0195, each measured alone against v4-s41 on the unsealed candidate (t_9d806708), and their measured interaction, each marked release v4-s42, so the log runs from v4-s37 to v4-s42 (v4-s41 moved no value). v4-s43 (card t_b7f775eb) appends decision 0197, each year's own NI station list for 2002-05, measured against v4-s42, marked release v4-s43, so the log runs from v4-s37 to v4-s43.",
+ "_about": "Annex E (decision 0162 item 3), the step-by-step change log from v4-s37 (v1.0) to the corrected release (v4-s39). One row per change, in build order, with its own measured effect on the headline (headline_2002_24_gbp_bn, £bn, 2024 prices, total 2002-24). Rows are added by each build card; the release card (t_a6fd25b7) filled every 'pending' row with its effect as measured on the release-candidate builds named in each row (work/t_a6fd25b7/fill_change_log.py). Figures here are measured on unreleased builds, each on the base its card names; none is a released figure. Read by tools/figures_keys/annex_v11.py into annex_e_change_log. v4-s40 (card t_18235261) appends the three step-3 items of decision 0175, each marked release v4-s40, so the log runs from v4-s37 to v4-s40. v4-s42 (card t_4c8d4798) appends the seven input-audit fixes of decision 0195, each measured alone against v4-s41 on the unsealed candidate (t_9d806708), and their measured interaction, each marked release v4-s42, so the log runs from v4-s37 to v4-s42 (v4-s41 moved no value). v4-s43 (card t_b7f775eb) appends decision 0197, each year's own NI station list for 2002-05, measured against v4-s42, marked release v4-s43, so the log runs from v4-s37 to v4-s43. v4-s47 (aios-harness#311) appends its correction, the onshore-only share taken off the normal grid, measured as the release less the same build on the setting's earlier value, marked release v4-s47, so the log runs from v4-s37 to v4-s47 (v4-s44 to v4-s46 moved no headline).",
  "baseline": {
   "version": "v4-s37",
   "headline_2002_24_gbp_bn": 141.10113097962292
@@ -330,6 +330,28 @@
    ],
    "headline_change_gbp_bn": 0.013680360667933655,
    "measured_on": "t_b7f775eb on aios, 24 Oct 2026 (13:19-13:25 BST), export of the decision-0197 code at 59512c8 on v4-s42: 140.298 -> 140.312; confirmed by the v4-s43 cut export out/v4/2026-10-24-s43.json",
+   "status": "measured"
+  },
+  {
+   "item": "The normal system's grid takes off power stations' share of the onshore network's charge only",
+   "what": "A correction. From the 2010/11 charging year the whole high-voltage grid charge includes the cables that bring offshore wind farms' power to shore, which those farms pay for in their own local charges; the normal system has no offshore wind farms, so its grid now takes off power stations' share of the onshore network's charge alone, where it took off their share of the whole charge. The real system's grid keeps the share of the whole charge. The sum taken off the normal system's price of power is made from the same grid and follows it. Four charging years whose documents print no figure for offshore local charges (2010/11, 2011/12, 2018/19 and 2020/21) take 75% of the offshore figure, by the network operator's own rule. Moves 2010-25.",
+   "decision": "A corrected mistake: not a choice of method, and not offered as a sensitivity",
+   "release": "v4-s47",
+   "card": "",
+   "commits": [],
+   "headline_change_gbp_bn": -0.001651712470561506,
+   "measured_on": "This model at v4-s47, two builds of the past bills on the release's closure register: the release as cut less the same build with the share of the whole charge taken off the normal grid, which gives the headline v4-s43 to v4-s46 published: 140.312 -> 140.310; equal to the v4-s47 export's",
+   "status": "measured"
+  },
+  {
+   "item": "Pre-Crisis Remediation (v4-s48): M1-01 to M1-13 bug fixes and Rulings D1-D4",
+   "what": "Signed half-hourly MID shaping on GO1k and station_load (M1-04); removed double GB scaling on LEC exemption (M1-13); included kept coal in notional CM when GO1 pays zero fixed cost (M1-06); restricted gen_nz_charge to volumetric pre-April-2023 generator BSUoS only (M1-05); included removed baseload biomass GW in MOE, CPIH-indexed Shao slopes outside 2009-2020, and added 3 vintage CCGT heat-rate tranches (D1); kept EU carbon inside GO1k net EU interconnector imports (D3); applied symmetric EU IED 1,500-hr NOx caps to Drax 1-4 and Lynemouth, realistic seasonal CCGT maintenance (80% Apr-Sep / 88% Oct-Mar), and Ofgem GB share of UK ROC obligations (D4).",
+   "decision": "Pre-Crisis Implementation Plan Rulings D1-D4 (approved Option A) and Tier 0/1 bug fixes",
+   "release": "v4-s48",
+   "card": "pre-crisis-v4-s48",
+   "commits": [],
+   "headline_change_gbp_bn": -27.766574839151104,
+   "measured_on": "v4-s48 cut export out/v4/2026-12-18-s48.json less v4-s47 released figures: 140.310 -> 112.544",
    "status": "measured"
   }
  ]

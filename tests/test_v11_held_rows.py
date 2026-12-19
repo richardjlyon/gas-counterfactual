@@ -1,4 +1,4 @@
-"""RB v1.1 (decision 0160, card [internal ticket]): switches built OFF by default, each run as a named row in the run file so
+"""RB v1.1 (decision 0160, card t_bf883717): switches built OFF by default, each run as a named row in the run file so
 its value is measured, but never in the range, the methods page or the headline. Where each row is printed is a
 ruling for Richard (R10 M10, R13 O2, R18 O3; O5a is the 0044 "note run only"), so the rows sit in their own
 `one_at_a_time.held` block, which no range or table key reads.
@@ -29,7 +29,7 @@ def _all_settings(reg):
 
 def test_central_settings_are_v4_s37s_for_every_v11_switch():
     """The central case keeps v4-s37's values for each held-row switch this card touches; the 2021-23 uplift is
-    M9 B from v4-s39 (0164 addendum, card [internal ticket]), so 'shao' is now an explicit setting."""
+    M9 B from v4-s39 (0164 addendum, card t_a6fd25b7), so 'shao' is now an explicit setting."""
     c = B.CENTRAL
     assert c.nuclear_cm_column == "post_trade_less_suspended"     # 0089 variant D
     assert c.ccl_lec_cap is True                                   # 0044 cap ruling
@@ -95,7 +95,7 @@ def test_m10_scale_reaches_the_fleet_uplift_in_crisis_years_only():
 
 # A5 (J3): Krichene (2005) IMF WP/05/32 Table 2 'Long-Run Elasticities', panel 1 'Vector error correction method',
 # period 1974-2004 (PDF p.13): natural gas supply 0.21 (t 6.51), demand -0.06 (t -1.67); sum 0.27. Confirmed by the
-# analyst (card [internal ticket]) and read here from the stored text. The cointegration panel is a different estimator.
+# analyst (card t_d418f1ce) and read here from the stored text. The cointegration panel is a different estimator.
 def _krichene_t2_vecm_1974_2004() -> tuple[float, float]:
     import re
     t = (ROOT / "data/raw/s36/s36-krichene2005_IMF_WP0532.txt").read_text()
@@ -121,7 +121,9 @@ def test_a5_row_is_held_and_the_range_feedback_row_is_unchanged():
     row = B.HELD_A5
     assert [s.gas_feedback for s in B.HELD_SWITCHES[row]] == ["krichene_lr_1974"]
     assert row not in B.SWITCHES and row not in B.METHOD_SWITCHES
-    assert [s.gas_feedback for s in B.SWITCHES[B.FEEDBACK_KRICHENE]] == ["krichene_lr"]      # 0.61 stays the row
+    # v4-s48 D4: 1974-2004 pair (0.27) replaced 1918-2004 (0.61) in SWITCHES; 0.61 moved to METHOD_SWITCHES
+    assert [s.gas_feedback for s in B.SWITCHES[B.FEEDBACK_KRICHENE_1974]] == ["krichene_lr_1974"]
+    assert [s.gas_feedback for s in B.METHOD_SWITCHES[B.FEEDBACK_KRICHENE]] == ["krichene_lr"]
     from tools.figures_keys import range as R
     assert R.option_name("x", {"gas_feedback": "krichene_lr_1974"}) == \
         "gas-price feedback, elasticity 0.27 (supply 0.21 + demand 0.06)"
@@ -204,23 +206,23 @@ def test_held_keys_change_no_released_v4_s37_key():
     named."""
     from tools import figures as F
     moved_by_0159 = {"rugeley_margin_ex_carbon_last_year_gbp_m"}
-    # card [internal ticket] item 5: lost value with the same-in-both block counted once (tests/test_v11_lost_value_once.py)
+    # card t_6c0411d4 item 5: lost value with the same-in-both block counted once (tests/test_v11_lost_value_once.py)
     moved_by_item5 = ({f"lost_value_{p}_{c}_gbp_bn" for p in ("2002_24", "2025p") for c in ("low", "central", "high")}
                       | {f"rb.lost_value.straight_line.{c}.{p}" for c in ("low", "central", "high")
                          for p in ("2002-2024", "2025")}
                       | {"rb.lost_value.by_year", "lost_value_straight_line_over_quoted_pct"})
-    # card [internal ticket]: a text key relabelled on purpose, because 0164 (M9 B) supersedes its claim for 2021-23
+    # card t_a6fd25b7: a text key relabelled on purpose, because 0164 (M9 B) supersedes its claim for 2021-23
     # (tests/test_shao_relabel_v4_s39.py); its figures are unchanged
     relabelled_by_0164 = {"note_uplift_2021_23_probably_low"}
     out = F.generate(json.loads(S37_RUN.read_text()))["keys"]
     rel = json.loads(S37_FIGS.read_text())["keys"]
 
-    # v4-s41 (decision 0184, card [internal ticket]) adds two columns to table_results_by_year; they are additions, checked in
+    # v4-s41 (decision 0184, card t_ad7dadc5) adds two columns to table_results_by_year; they are additions, checked in
     # tests/test_v4_s41_bill_per_mwh.py, and every value the row already had is still compared here
     added_v4_s41 = ("nz_bill_gbp_per_mwh", "rb_bill_gbp_per_mwh")
 
     def no_labels(v):          # W1 (0160) renames rows inside table keys (tests/test_v11_w1_wording.py); numbers stay
-        if isinstance(v, dict):  # F1/F2 ([internal ticket]) add each Annex B line's tag and cash figure and each year's basis
+        if isinstance(v, dict):  # F1/F2 (t_6c0411d4) add each Annex B line's tag and cash figure and each year's basis
             return {a: no_labels(b) for a, b in v.items()
                     if a not in ("label", "tag", "cash_gbp_m", "data_basis", *added_v4_s41)}
         if isinstance(v, list):

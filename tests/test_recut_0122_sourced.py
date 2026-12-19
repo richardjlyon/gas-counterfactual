@@ -77,7 +77,7 @@ DECISION_0133_KEYS = {"2.5": ["ecr2026_t1_derated_margin_low_gw", "ecr2026_t1_de
 # Decision 0144 item 2A (Richard Lyon, 20 Oct 2026; v4-s37): the gas-feedback pairs' sources, engine-checked.
 DECISION_0144_KEYS = {"9": ["albrizio_eu_weighted_gas_demand_elasticity", "krichene_sr_gas_supply_table5",
                             "krichene_lr_gas_demand_table2"]}
-# Decision 0175 item 22 (b) (card [internal ticket], sweep-flags row 5): the UCL cells, 47 keys, all section 3, claims IDs
+# Decision 0175 item 22 (b) (card t_68fa7aba, sweep-flags row 5): the UCL cells, 47 keys, all section 3, claims IDs
 # not yet numbered; checked cell by cell in tests/test_ucl_cells_0175_item22.py.
 ITEM22_KEYS = {k.removeprefix("sourced.") for k in json.loads(SOURCED.read_text())["keys"]
                if k.startswith(("sourced.ucl_t1_", "sourced.ucl_t9_", "sourced.ucl_t10_", "sourced.ucl_discrepancies_"))}

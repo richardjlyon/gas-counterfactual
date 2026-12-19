@@ -1,4 +1,4 @@
-"""RB v1.1 F5 (decision 0160, card [internal ticket]): the waterfall year by year, 2002-25 (2025 provisional), the same 11
+"""RB v1.1 F5 (decision 0160, card t_bf883717): the waterfall year by year, 2002-25 (2025 provisional), the same 11
 printed steps as table_waterfall_2002_24 in the same order, each year's steps adding to that year's gap. Read from the
 run file's waterfall[y] and bills[y] (the RO, FiT and CfD steps from their lines, as tools.figures_keys.core does).
 No number moves: Σ2002-24 of each step is the released wf_ key. 2024 prices (CPIH, gascf.figures.to_2024)."""

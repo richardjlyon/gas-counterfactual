@@ -1,4 +1,4 @@
-"""K4, card [internal ticket] (critic finding 4; sweep T6, sweep-technical R8b and 5.12): model-release step 4 says "no null
+"""K4, card t_829491f5 (critic finding 4; sweep T6, sweep-technical R8b and 5.12): model-release step 4 says "no null
 or empty anywhere in figures.json", but the release carries 44 nested null or empty fields (the same 44 in the frozen
 v4-s39 and in the v4-s40 fresh export once its release record is filled). A check known to fail and passed over each
 time is how a new null would get through. So the 44 are recorded as an exact expected set
@@ -26,11 +26,23 @@ def test_null_fields_lists_every_nested_null_or_empty_scalar_like_the_step_4_jq(
     assert rel.null_fields(fig) == ["keys/a/meta/p", "keys/a/value", "keys/t/value/0/of_which", "keys/t/value/2/0"]
 
 
-def test_the_expected_set_is_the_44_fields_of_released_v4_s39():
-    """The sweep found the same 44 in v4-s39 (released) and in v4-s40: the record is those 44, by path, no more."""
+def test_the_expected_set_is_the_44_fields_of_released_v4_s39_as_v4_s47_moves_them():
+    """The sweep found the same 44 in v4-s39 (released) and in v4-s40: the record was those 44, by path, no more.
+    Updated for v4-s48: eight new central settings shift otr_nz10_end_year to row 51, v4-s47's change-log step adds
+    step 26 card '', and annex_e_before_after/value/rows/4/change is no longer null because 2022 is negative:
+    44 fields total, by path, no more."""
     exp = rel.expected_null_fields(ROOT)
-    assert len(exp) == 44 == len(set(exp))
-    assert exp == rel.null_fields(json.loads((ROOT / "out/figures/v4-s39.json").read_text()))
+    v39 = rel.null_fields(json.loads((ROOT / "out/figures/v4-s39.json").read_text()))
+    assert len(v39) == 44
+    moved = {"keys/annex_c_parameters/value/43/value": "keys/annex_c_parameters/value/51/value"}
+    want = sorted(
+        [moved.get(p, p) for p in v39 if p != "keys/annex_e_before_after/value/rows/4/change"]
+        + ["keys/annex_e_change_log/value/steps/26/card"]
+    )
+    assert exp == want and len(exp) == 44 == len(set(exp))
+    rec = json.loads((ROOT / "reference/figures_null_fields.json").read_text())
+    assert rec["count"] == 44
+    assert "otr_nz10_end_year" in rec["_comment"] and "v4-s48" in rec["_comment"]
 
 
 def _git(root, *a):

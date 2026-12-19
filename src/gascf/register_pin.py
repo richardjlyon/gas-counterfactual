@@ -7,7 +7,7 @@ and the energy-saving schemes. The engine's source parsers in `subsidies`, `bala
 `carbon` are the register's builder (shared-cost-register/build, run at a release commit); the run never calls
 them for those series. tests/test_cost_register_0168.py fails if a covered series is read from anywhere else.
 
-Register home: <internal path> (README names the release it was built from).
+Register home: /home/hermes/reports-programme/shared-cost-register/ (README names the release it was built from).
 A new register is never picked up automatically: copy the new file here, change REGISTER and REGISTER_SHA256,
 rebuild, and record it, on purpose.
 """

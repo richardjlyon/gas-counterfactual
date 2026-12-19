@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part C find 1 (C1): UK EU ETS auction revenue, calendar 2016 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part C find 1 (C1): UK EU ETS auction revenue, calendar 2016 (card t_9d806708; v4-s42, decision 0195).
 
 The engine's 2016 figure (£311.0m) is built from EC UK Auction Platform Report no. 58, section 5, whose row "Q4' 16"
 prints revenue EUR 55,622,630 for 17,447,500 allowances at EUR 4.52 (sold x price is EUR 78.9m, so the row is wrong).

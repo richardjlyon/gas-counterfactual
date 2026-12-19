@@ -91,3 +91,41 @@ def test_recorded_entries_have_size_and_unit():
     for r in rows:
         assert r["name"] in fb.DECLARED and isinstance(r["year"], int) and r["unit"]
         assert r["size"] == r["size"]                     # not NaN
+
+
+def test_an_isolated_registry_gives_back_every_record_made_before_it():
+    """v4-s47 (aios-harness#311): a test that needs an empty registry gets one inside `fallbacks.isolated()`, and every
+    record made before it is there again afterwards. Recorders are cached (`lru_cache`) and record on their first call
+    only, so a record wiped by a test is never made again in that process: at the release gate a new test's
+    `fb.clear()` wiped the coal efficiency record of 2025 and a later test that looks for it failed."""
+    fb.record("coal_efficiency_mean_2015_2023", 1990, 1.0, "% GCV", "isolation probe")
+    try:
+        before = fb.recorded()
+        with fb.isolated():
+            assert fb.recorded() == []
+            fb.record("cpf-receipts-2013", 1990, 2.0, "£m nominal")
+        assert fb.recorded() == before
+    finally:
+        fb._REG.pop(("coal_efficiency_mean_2015_2023", 1990), None)
+
+
+def test_the_registry_has_no_bare_clear_and_no_test_empties_it_outside_isolated():
+    """The guard that the v4-s47 gate's cause cannot recur: the bare `clear()` is gone, and no test file empties the
+    registry by hand (`_REG.clear()`, `.clear()` on the fallbacks module under any name)."""
+    assert not hasattr(fb, "clear")
+    tests = Path(__file__).parent
+    bad = []
+    for p in sorted(tests.glob("*.py")):
+        tree = ast.parse(p.read_text())
+        aliases = {"fallbacks", "fb", "FB", "_FB"}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom) and n.module in ("gascf", "gascf.fallbacks"):
+                for a in n.names:
+                    if a.name == "fallbacks" and a.asname:
+                        aliases.add(a.asname)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "clear":
+                v = n.func.value
+                if (isinstance(v, ast.Name) and v.id in aliases) or (isinstance(v, ast.Attribute) and v.attr == "_REG"):
+                    bad.append(f"{p.name}:{n.lineno}")
+    assert not bad, "the fallback registry emptied outside fallbacks.isolated(): " + ", ".join(bad)

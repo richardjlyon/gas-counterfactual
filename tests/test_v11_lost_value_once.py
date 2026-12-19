@@ -1,4 +1,4 @@
-"""§12.6 lost value, card [internal ticket] item 5: the same-in-both block was counted twice in the whole bill.
+"""§12.6 lost value, card t_6c0411d4 item 5: the same-in-both block was counted twice in the whole bill.
 
 bills.py builds totals.go_gbp_m as the Reliable Britain lines plus the same-in-both block (s1_tot), so the old
 denominator go_gbp_m + s1_gbp_m counted that block twice. 0082 measures the price rise "against the whole bill

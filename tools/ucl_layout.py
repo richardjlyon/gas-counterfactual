@@ -1,6 +1,6 @@
 """Read cells of Tables 1, 9 and 10 of the UCL preprint (O'Shea, Horne and Maslin 2025, preprint 290 v1) from its
 committed text layer (pdftotext -layout). Columns are taken from the character positions of the table's units line
-("£ bn" / "£bn"), so a blank cell (Table 1's CFD column before 2017) reads as "". Card [internal ticket] (0175 item 22)."""
+("£ bn" / "£bn"), so a blank cell (Table 1's CFD column before 2017) reads as "". Card t_68fa7aba (0175 item 22)."""
 from __future__ import annotations
 
 import re

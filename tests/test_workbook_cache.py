@@ -1,4 +1,4 @@
-"""[internal ticket]: each Excel workbook the fossil fleet and the capacity margin read is opened once per
+"""t_bf43d1db: each Excel workbook the fossil fleet and the capacity margin read is opened once per
 process, not once per call (the EGC cost workbooks were opened 598 times in one export, the ECR
 capacity workbook 1,351 times). No figure may move.
 

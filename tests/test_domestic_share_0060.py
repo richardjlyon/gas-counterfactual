@@ -13,11 +13,8 @@ SENTINEL = ("domestic-share-2025-carried", 1999)   # s36 B-merge fix 3: proves t
 def fb_isolated():
     """s36 B-merge fix 3: an empty fallback registry for the test, the earlier records put back after it
     (FB.clear() alone wiped records that lru_cached recorders never make again, e.g. coal efficiency 2025)."""
-    saved = dict(FB._REG)
-    FB._REG.clear()
-    yield
-    FB._REG.clear()
-    FB._REG.update(saved)
+    with FB.isolated():          # v4-s47: the saving and putting back now lives in fallbacks.isolated()
+        yield
 
 
 def test_00_a_record_made_before_this_module():

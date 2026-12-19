@@ -1,4 +1,4 @@
-"""Card [internal ticket]: figures-key text that named Shao as the 2021-23 central uplift follows decision 0164 (M9 B:
+"""Card t_a6fd25b7: figures-key text that named Shao as the 2021-23 central uplift follows decision 0164 (M9 B:
 re-estimated on outturn with direct coefficients, May 2021-Dec 2023; Shao in 2002-20, Jan-Apr 2021, 2024-25p)."""
 from __future__ import annotations
 

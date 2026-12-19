@@ -1,4 +1,4 @@
-"""Decision 0167 (generators' share, "a"; card [internal ticket]): the net-zero part of the generators' share of BSUoS
+"""Decision 0167 (generators' share, "a"; card t_b1864fe8): the net-zero part of the generators' share of BSUoS
 and TNUoS (with their half of constraints and turn-up) counted as a cost of real Britain, WAY 2: both bills stay
 as they are (NZ6/NZ7 and GO4/GO5 with the generators' share removed, decision 0024), and the generators' net-zero
 charge is taken out of fossil Britain's market price (fossil Britain is priced at the actual market price, which
@@ -12,7 +12,7 @@ The charge per MWh in year y is the net-zero part D(y) spread over the power rea
   output and the extra running (0144 1A), the kept nuclear, imports and storage (GO1k), less the station load
   not billed (0059). New plant priced at its cost is not touched.
 
-Expected values: literals from the shared cost register ([internal ticket], rows engine.*_generators_share, read from
+Expected values: literals from the shared cost register (t_2e9b92c0, rows engine.*_generators_share, read from
 the v4-s37 release run file 2026-10-20-s37.json), hand-worked toy numbers, and the billing identity
 fleet + kept - station load = V (0059 D3).
 """
@@ -30,12 +30,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # ------------------------------------------------------------------ the switch
 
 def test_module_default_is_off_and_the_v4_s39_central_is_way_2():
-    """The module's own default stays 'none' (v4-s38); the v4-s39 central sets way 2 (0167, card [internal ticket])."""
+    """The module's own default stays 'none' (v4-s38); v4-s48 M1-05 central restricts wholesale pass-through to
+    volumetric generator BSUoS only ('bsuos_only'), keeping 'fossil_price' and 'none' as named options."""
     from gascf import bills as B
     from gascf import gen_nz_charge as G
     assert G.DEFAULT == "none"
-    assert B.Settings().gen_nz_charge == "fossil_price"
-    assert set(G.OPTIONS) == {"none", "fossil_price"}
+    assert B.Settings().gen_nz_charge == "bsuos_only"
+    assert set(G.OPTIONS) == {"none", "bsuos_only", "fossil_price"}
 
 
 def test_unknown_option_is_refused():
@@ -70,7 +71,7 @@ def test_series_refuses_a_year_with_no_billed_power():
 
 
 # ------------------------------------------------------------------ the engine's parts against the register
-# The register's engine.*_generators_share rows ([internal ticket]) were derived as line x s / (1 - s) with the CALENDAR
+# The register's engine.*_generators_share rows (t_2e9b92c0) were derived as line x s / (1 - s) with the CALENDAR
 # share s. That is exact only where both charging years in the calendar year carry the same share (BSUoS 50% to
 # FY2012/13 and 0 from FY2023/24; TNUoS 27% to FY2014/15); elsewhere it is line arithmetic, not the engine's own
 # charging-year sum (e.g. BSUoS 2023: register 370.4, engine 490.4). Only the flat-share years are literals here.
@@ -93,9 +94,15 @@ def test_real_britains_tnuos_generators_part_equals_the_register(year, want):
     assert whole[year]["gbp_m"] - rem[year]["gbp_m"] == pytest.approx(want, abs=1e-4)
 
 
-@pytest.mark.parametrize("year, want", [(2005, 277.821038), (2010, 341.276801)])
+# v4-s47 (aios-harness#311; report-series ADR 0296): GO5 takes off the onshore network's share from charging year
+# 2010/11, so 2010's part is the register row's grid (341.276801 / 0.27, the share-included GO5) times calendar 2010's
+# onshore-only share, 0.25 x 0.27 + 0.75 x 0.26534583063994827 (FY2010/11 by NESO's 75% rule, tests/test_onshore_share.py);
+# 2005 (nothing offshore) is the register row unchanged. Until v4-s46 2010 was the register row itself, 341.276801.
+@pytest.mark.parametrize("year, want", [(2005, 277.821038),
+                                        (2010, 341.276801 / 0.27 * (0.25 * 0.27 + 0.75 * 0.26534583063994827))])
 def test_fossil_britains_tnuos_generators_part_equals_the_register(year, want):
-    """Register rows engine.GO5_generators_share (cash £m, v4-s37 run file; GO5 does not depend on the fleet)."""
+    """Register rows engine.GO5_generators_share (cash £m, v4-s37 run file; GO5 does not depend on the fleet), 2010 on
+    the onshore-only share from v4-s47."""
     from gascf import bills as B, grid
     whole = grid.go5(B.PRICE_BASE, B.YEARS, "rpi", "included")
     rem = grid.go5(B.PRICE_BASE, B.YEARS, "rpi", "removed")
@@ -112,7 +119,7 @@ def both():
     from gascf import fossil_like_for_like as L
     from _pre_0133 import s39_caches
     # build caches are keyed on settings, not on the register: clear them either side so these real-register builds
-    # are neither read from nor left for the fixture-register tests (card [internal ticket])
+    # are neither read from nor left for the fixture-register tests (card t_a6fd25b7)
     for f in s39_caches():
         f.cache_clear()
     with pytest.MonkeyPatch.context() as mp:
@@ -159,7 +166,7 @@ def test_the_charge_is_the_net_zero_part_of_both_charges(both, monkeypatch, requ
     from gascf import fossil_like_for_like as L
     from _pre_0133 import s39_caches
     B, off, on = both
-    # GO4 reads the fleet's gas feedback, so read it on the register the builds used (card [internal ticket])
+    # GO4 reads the fleet's gas feedback, so read it on the register the builds used (card t_a6fd25b7)
     monkeypatch.setenv(L.CLOSURES_ENV, str(Path(__file__).resolve().parents[1] / "reference/fossil_closures.yaml"))
     for f in s39_caches():
         f.cache_clear()
@@ -175,8 +182,14 @@ def test_the_charge_is_the_net_zero_part_of_both_charges(both, monkeypatch, requ
         b = (nz6w[y]["gbp_m"] - nz6r[y]["gbp_m"]) - (go4w[y]["gbp_m"] - go4r[y]["gbp_m"])
         t = (nz7w[y]["gbp_m"] - nz7r[y]["gbp_m"]) - (go5w[y]["gbp_m"] - go5r[y]["gbp_m"])
         assert g["bsuos_gbp_m"] == pytest.approx(b, abs=1e-9), y
-        assert g["tnuos_gbp_m"] == pytest.approx(t, abs=1e-9), y
-        assert g["gbp_per_mwh"] == pytest.approx((b + t) / on[y]["volume"]["v_twh"], rel=1e-12), y
+        # v4-s48 M1-05 central is bsuos_only: TNUoS excluded from wholesale pass-through (t == 0);
+        # fossil_price retains both BSUoS and TNUoS.
+        if s.gen_nz_charge == "bsuos_only":
+            assert g["tnuos_gbp_m"] == 0.0, y
+            assert g["gbp_per_mwh"] == pytest.approx(b / on[y]["volume"]["v_twh"], rel=1e-12), y
+        else:
+            assert g["tnuos_gbp_m"] == pytest.approx(t, abs=1e-9), y
+            assert g["gbp_per_mwh"] == pytest.approx((b + t) / on[y]["volume"]["v_twh"], rel=1e-12), y
 
 
 def test_gap_rises_by_the_cut_and_its_vat(both):

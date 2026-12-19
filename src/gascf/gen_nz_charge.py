@@ -1,4 +1,4 @@
-"""Decision 0167 (Richard Lyon, 22 Oct 2026, "a"; card [internal ticket]): the generators' net-zero charge out of fossil
+"""Decision 0167 (Richard Lyon, 22 Oct 2026, "a"; card t_b1864fe8): the generators' net-zero charge out of fossil
 Britain's market price (WAY 2). Switch `bills.Settings.gen_nz_charge`, OFF by default.
 
 The rule. Decision 0024 takes the generators' share of BSUoS and TNUoS out of both bills (NZ6/NZ7, GO4/GO5): in
@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 
-OPTIONS = ("none", "fossil_price")
+OPTIONS = ("none", "bsuos_only", "fossil_price")
 DEFAULT = "none"
 
 

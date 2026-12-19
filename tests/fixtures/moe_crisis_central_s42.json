@@ -1,5 +1,5 @@
 {
- "_comment": "Card [internal ticket]: the central gap of B.build() on the conftest fixture register at v4-s42, by work/[internal ticket]/repin_s42.py; parts: the v4-s40 pin's parts plus 's42' (the seven input fixes of decision 0195; attributed by year in tests/test_moe_crisis_0069.py).",
+ "_comment": "Card t_4c8d4798: the central gap of B.build() on the conftest fixture register at v4-s42, by work/t_4c8d4798/repin_s42.py; parts: the v4-s40 pin's parts plus 's42' (the seven input fixes of decision 0195; attributed by year in tests/test_moe_crisis_0069.py).",
  "commit": "7b3cd2e09ea255c969b7ea760a4992526ee51b50",
  "gap_gbp_m": {
   "2002": 128.65892084019106,

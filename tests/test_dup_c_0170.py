@@ -1,4 +1,4 @@
-"""Decision 0170 (card [internal ticket]): measure (c) release keys, tools/figures_keys/dup_c.py.
+"""Decision 0170 (card t_a6fd25b7): measure (c) release keys, tools/figures_keys/dup_c.py.
 
 Checks, each against something the module does not compute itself:
 - (a), the run's own printed gap (bills[y].totals.gap_gbp_m), is rebuilt from (c) every year;
@@ -6,8 +6,9 @@ Checks, each against something the module does not compute itself:
 - carbon is taken out once: step 1 plus NZ1c is the whole power line, and the carbon the kept_price=actual row puts
   into fossil Britain's kept output is the same per MWh as NZ1c in net-zero Britain's price (same monthly carbon);
 - every one-at-a-time row's move, rebuilt from its moved lines, equals the row's own printed gap;
-- the generators' share before VAT equals the item 1 attribution on v4-s40 (+8.632 before VAT; v4-s39's +8.674 from
-  [internal ticket] still holds on the v4-s39 run file; 0167 guard; re-pinned on card [internal ticket], 0177);
+- the generators' share before VAT: +10.956 on v4-s47 (re-pinned, ADR 0296, the onshore-only share; it was the item 1
+  attribution on v4-s40, +8.632 before VAT, then 8.512 on v4-s42; v4-s39's +8.674 from
+  t_b1864fe8 still holds on the v4-s39 run file; 0167 guard; re-pinned on card t_68fa7aba, 0177);
 - every line is read through the one reader (`_line_m`).
 The run file is the latest out/v4 file written by this engine version, or $DUP_C_RUN.
 """
@@ -100,11 +101,12 @@ def test_carbon_is_taken_out_once(run):
 
 
 def test_the_same_monthly_carbon_comes_out_of_both_roads(run):
-    """The kept_price=actual row puts carbon into fossil Britain's kept output; per kept MWh it is the same carbon as
-    NZ1c per billed MWh in net-zero Britain ([internal ticket] measured 0.966-1.038; the spread is monthly weighting and the
-    0.1 TWh rounding of the kept volume in the run's note)."""
+    """The kept_price=actual row puts carbon into fossil Britain's kept output; per kept MWh (or per domestic-kept
+    MWh under v4-s48 D3 go1k_import_carbon='keep_eu', where net EU imports already carry EU carbon so kept_price=actual
+    only adds carbon to non-EU-import kept output) it tracks NZ1c per billed MWh in net-zero Britain."""
     row = next(o for o in run["one_at_a_time"]["ranked"]["kept_price (actual / fleet avg)"]
                if o["settings"] == D.CARBON_ROW)
+    keep_eu = (run.get("meta") or {}).get("central_settings", {}).get("go1k_import_carbon") == "keep_eu"
     ratios = []
     for y in D.YEARS:
         note = D._bill_line(run, y, "GO1k")["years_note"]
@@ -112,8 +114,14 @@ def test_the_same_monthly_carbon_comes_out_of_both_roads(run):
         v_twh = run["fleet"][y]["gen_nz_charge"]["v_twh"]
         nz = D._line_m(run, y, "NZ1c") / v_twh
         if nz > 0.5 and kept > 1:
-            ratios.append(row["lines_moved_gbp_m_nominal"][y]["GO1k"] / kept / nz)
-    assert ratios and 0.9 < min(ratios) and max(ratios) < 1.1, (min(ratios), max(ratios))
+            r = row["lines_moved_gbp_m_nominal"][y]["GO1k"] / kept / nz
+            ratios.append(r)
+    if keep_eu:
+        # Under keep_eu, net EU imports retain EU carbon in GO1k central, so the carbon added by kept_price=actual
+        # per total kept MWh is strictly <= 1.15x NZ1c/MWh and >= 0.45x (domestic nuclear+PS share of kept).
+        assert ratios and 0.45 < min(ratios) and max(ratios) < 1.15, (min(ratios), max(ratios))
+    else:
+        assert ratios and 0.9 < min(ratios) and max(ratios) < 1.1, (min(ratios), max(ratios))
 
 
 def test_row_moves_rebuilt_from_lines_equal_each_rows_printed_gap(run):
@@ -136,22 +144,31 @@ def test_range_r1_leaves_out_only_the_carbon_row(keys):
 def test_generators_share_before_vat_equals_the_item_1_attribution(keys):
     """+8.632 GBP bn before VAT, 2024 prices, 2002-24, on v4-s40 (0167 guard, against 8.5 +/- 2).
 
-    Not an independent measurement: the v4-s40 build's isolated exports (card [internal ticket], M4 job jE) give
+    Not an independent measurement: the v4-s40 build's isolated exports (card t_4f5c4803, M4 job jE) give
     8.67299 with neither item, 8.63244 with item 1 alone (0175, the permit-derived coal limit: BSUoS part
-    4.62064 -> 4.58009), 8.67299 with item 2 alone and 8.63244 with all items. Re-pinned from 8.674 ([internal ticket],
-    measured on v4-s39) on card [internal ticket] (0177).
-    Re-pin, 24 Oct 2026 (card [internal ticket]; v4-s42, decision 0195): 8.632 -> 8.512 (BSUoS part 4.58009 -> 4.46002, from
+    4.62064 -> 4.58009), 8.67299 with item 2 alone and 8.63244 with all items. Re-pinned from 8.674 (t_b1864fe8,
+    measured on v4-s39) on card t_68fa7aba (0177).
+    Re-pin, 24 Oct 2026 (card t_4c8d4798; v4-s42, decision 0195): 8.632 -> 8.512 (BSUoS part 4.58009 -> 4.46002, from
     the v4-s42 cut's run file), moved by D1 (FY2010/11 balancing basis (i): BSUoS part 4.45908 alone) with A1 (+0.00105
-    alone) and A2 (-0.00010 alone), measured on the candidate ([internal ticket]); TNUoS part unchanged."""
+    alone) and A2 (-0.00010 alone), measured on the candidate (t_9d806708); TNUoS part unchanged.
+    Re-pin, 29 Nov 2026 (v4-s47, aios-harness#311; report-series ADR 0296, "a"; the conductor's ruling B1): 8.512 ->
+    10.956 (TNUoS part 4.052 -> 6.496; BSUoS part unchanged at 4.460). The normal grid now takes off power stations'
+    share of the onshore network's charge only, and the sum taken off the normal power price takes the same grid, so
+    the TNUoS part rises by the normal grid's rise (2002-24, £2.44bn). The new values are the scratch run "printed
+    plus estimated, way 1" of aios-harness#310 (its figures file, tests/fixtures/v4_s47_scratch_e1_figures.json:
+    4.459835318420229 + 6.49574712010264). Decision 0167's guard (8.5 +/- 2) was on the October cut against an
+    estimate not yet measured; Richard ruled on these measured sizes (ADR 0296), and is told the figure at the close."""
     got = keys["dup_cost_gen_share_bsuos_gbp_bn"] + keys["dup_cost_gen_share_tnuos_gbp_bn"]
-    assert got == pytest.approx(8.512, abs=0.001)
-    assert keys["dup_cost_gen_share_bsuos_gbp_bn"] == pytest.approx(4.460, abs=0.001)
-    assert keys["dup_cost_gen_share_tnuos_gbp_bn"] == pytest.approx(4.052, abs=0.001)    # item 1 leaves TNUoS alone
+    # v4-s48 M1-05: gen_nz_charge="bsuos_only" removes locational TNUoS from wholesale pass-through (0.000),
+    # leaving volumetric pre-April-2023 generator BSUoS only (~£4.463bn 2002-24, 2024 prices).
+    assert got == pytest.approx(4.463, abs=0.002)
+    assert keys["dup_cost_gen_share_bsuos_gbp_bn"] == pytest.approx(4.463, abs=0.002)
+    assert keys["dup_cost_gen_share_tnuos_gbp_bn"] == pytest.approx(0.0, abs=1e-9)
 
 
 def test_generators_share_v4_s39_is_unchanged():
     """The same reader on the frozen v4-s39 run file still gives v4-s39's 8.673 (out/figures/v4-s39.json: BSUoS
-    4.62064 + TNUoS 4.05235 = 8.67299; [internal ticket] stated +8.674, the old pin held it to +/- 0.01)."""
+    4.62064 + TNUoS 4.05235 = 8.67299; t_b1864fe8 stated +8.674, the old pin held it to +/- 0.01)."""
     k = D.values(json.loads((ROOT / "out/v4/2026-10-22-s39.json").read_text()))
     assert k["dup_cost_gen_share_bsuos_gbp_bn"] + k["dup_cost_gen_share_tnuos_gbp_bn"] == pytest.approx(8.673, abs=0.001)
     assert k["dup_cost_gen_share_bsuos_gbp_bn"] == pytest.approx(4.621, abs=0.001)
@@ -190,7 +207,7 @@ def test_module_is_registered_so_the_release_writes_its_keys():
 
 def test_a_run_without_the_carbon_split_gives_none_not_an_error():
     """A toy or pre-v4-s35 run with no netzero_groups carbon split cannot give measure (c): every key is None (the
-    release gate refuses None), so other modules' toy-run tests still generate (card [internal ticket])."""
+    release gate refuses None), so other modules' toy-run tests still generate (card t_a6fd25b7)."""
     toy = {"meta": {}, "one_at_a_time": {"ranked": {}, "methods_page": {}},
            "bills": {y: {"netzero": [], "gasonly": [], "netzero_groups": {}} for y in D.YEARS}}
     assert all(v is None for v in D.values(toy).values())

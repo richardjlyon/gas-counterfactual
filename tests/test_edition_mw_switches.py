@@ -1,4 +1,4 @@
-"""Card [internal ticket]: one switch per station for the Rugeley rule on five closures (measure only).
+"""Card t_f9f9bb65: one switch per station for the Rugeley rule on five closures (measure only).
 
 The Rugeley rule (decision 0159 for Rugeley alone): use the capacity in the DUKES 5.11 edition sheet
 listing last before closure. For Barry, Fawley, Ironbridge, Deeside and Uskmouth the register follows

@@ -1,4 +1,4 @@
-"""RB v1.1 F3 (decision 0160, card [internal ticket]): Annex B at the low and high ends of the printed range. For the option
+"""RB v1.1 F3 (decision 0160, card t_bf883717): Annex B at the low and high ends of the printed range. For the option
 that sets each end (the same option the range keys name), every bill line every year 2002-25: the central Annex B
 value plus the change that option makes to the line (one_at_a_time.ranked[..].lines_moved_gbp_m_nominal, cash, put
 into the run's money by CPIH and then 2024 prices). No number moves: each end's lines add to the released range end.

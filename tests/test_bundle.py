@@ -1,5 +1,5 @@
 """Release bundle in the layout the fact-checker's review-report script reads (research-director, 19 Oct 2026; checked
-against the reviewer's review-report script): <releases>/<model>/<version>/ holding source/ (git
+against ~/.hermes/profiles/fact-checker/scripts/review-report): <releases>/<model>/<version>/ holding source/ (git
 archive of the release ref), uv-cache/, figures.json, the run file, RERUN.md, an executable rerun.sh, and
 SHA256SUMS (every file but itself, paths relative to the bundle, made last; review-report runs `sha256sum --quiet -c`
 in the bundle). Light: a throwaway git repo."""
@@ -74,7 +74,7 @@ def test_refuses_a_source_commit_that_does_not_contain_the_cut(repo, tmp_path):
 
 
 def test_bundle_carries_the_gates_suite_output(repo, tmp_path):
-    """Card [internal ticket] (sweep 5.1): the suite output files the row pins (row.suite_output) go into the bundle under
+    """Card t_68fa7aba (sweep 5.1): the suite output files the row pins (row.suite_output) go into the bundle under
     tests/, and committing them after the cut is a release-files-only change."""
     root, cache = repo
     reg = json.loads((root / "releases.yaml").read_text())

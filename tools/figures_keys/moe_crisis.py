@@ -2,7 +2,7 @@
 UCL's short-run merit-order effect (methods-page sensitivity, preprint), and UCL's uplift over Shao's. Read from
 the run file's `moe_crisis` block (gascf.moe_crisis_block). Gap keys: £bn, 2024 prices (CPIH).
 
-v4-s39 (card [internal ticket]): decision 0164 and its addendum (Richard Lyon, 21 Oct 2026: "The number has to be
+v4-s39 (card t_a6fd25b7): decision 0164 and its addendum (Richard Lyon, 21 Oct 2026: "The number has to be
 accurate."; "b") make the central 2021-23 uplift the re-estimate on outturn, May 2021-Dec 2023 (M9 B); Jan-Apr
 2021 keeps Shao. The block's `central` column is that; `shao` is Shao in every month (the v4-s38 central). The UCL
 row is measured against the central (0164 addendum: the UCL row "is re-based on the new central")."""
@@ -46,7 +46,7 @@ def values(run: dict) -> dict:
     def gap(case: str) -> float:
         # A pre-v4-s39 block has no `central` column: its run's central WAS Shao (central_settings.moe_crisis 'shao'),
         # so Shao is that run's central. A run whose central is not Shao must carry `central` (KeyError otherwise):
-        # never read Shao as the central of an M9 run (card [internal ticket]).
+        # never read Shao as the central of an M9 run (card t_a6fd25b7).
         if case == "central" and any("central" not in b["years"][y] for y in YEARS):
             if run_rule != "shao":
                 raise KeyError(f"moe_crisis block has no 'central' column but the run's central rule is {run_rule!r}")

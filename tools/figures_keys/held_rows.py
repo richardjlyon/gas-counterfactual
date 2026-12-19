@@ -1,8 +1,8 @@
-"""RB v1.1 (decision 0160, card [internal ticket]): one key per held row (`bills.HELD_SWITCHES`, run-file block
+"""RB v1.1 (decision 0160, card t_bf883717): one key per held row (`bills.HELD_SWITCHES`, run-file block
 `one_at_a_time.held`): the 2002-24 headline under that row alone, in 2024 prices, and its change from central.
 
 The rows sit in their own block, which no range key reads, so none can ever set an end of the printed range. Richard
-ruled where four of them print (decision 0163, 21 Oct 2026; card [internal ticket] item 3):
+ruled where four of them print (decision 0163, 21 Oct 2026; card t_6c0411d4 item 3):
 - O2, R13 (a): "DESNZ's published high case as it stands (capital and hurdle rate), as a methods-page row";
 - O3, R18 (a): nuclear in the Capacity Market at its auction obligation, on the methods page;
 - M10, R10 (a): UCL's long-term values for 2021-23, a sensitivity row (the M9 re-estimate is central for May 2021-Dec 2023, decision 0164);

@@ -8,7 +8,7 @@ from gascf import carbon
 from gascf import ets_auctions as E
 
 # Option (b) shares measured for 0110 by the never-merged prototype (SIZES-2026-10-19.md, measure log
-# 20261019T095203Z, prototype/[internal ticket]-size-options), a separate code path, 4 dp.
+# 20261019T095203Z, prototype/t_a0df11f6-size-options), a separate code path, 4 dp.
 SIZES_B = {2013: 0.9085, 2014: 0.9047, 2015: 0.8616, 2016: 0.8211, 2017: 0.7768, 2018: 0.7785, 2019: 0.7529,
            2020: 0.7687}
 

@@ -36,15 +36,15 @@ def require_sourced(path: Path | None = None) -> dict:
 
 
 CRISIS_YEARS = (2021, 2022, 2023)
-# RB v1.1 M10 (decision 0160, card [internal ticket]): 'ucl_ltmoe' is the long-run rule beside the short-run one, built off by
+# RB v1.1 M10 (decision 0160, card t_bf883717): 'ucl_ltmoe' is the long-run rule beside the short-run one, built off by
 # default and held for ruling R10 (bills.HELD_SWITCHES). It reads Table 5, which 0087 carried "for the record, not
 # read by the build"; it is read only under this held rule, never by the central case or the range.
 SCALED_RULES = {"ucl_stmoe": "stmoe_total_gbp_mwh",      # Table 4, printed p.22 (PDF p.24), 0086 target B
                 "ucl_ltmoe": "ltmoe_gbp_mwh"}            # Table 5, printed p.25 (PDF p.27), M10
-# Card [internal ticket] (MEASURE ONLY, default OFF): the M9 re-estimate (back-test [internal ticket], 4182bf7) as a switch.
+# Card t_99299395 (MEASURE ONLY, default OFF): the M9 re-estimate (back-test t_17e0518a, 4182bf7) as a switch.
 # Richard Lyon, 21 Oct 2026, relayed on the card: "The number has to be accurate." He chooses A or B and Jan-Apr 2021.
 M9_RULES = ("m9_ratio", "m9_ratio_mayon", "m9_direct", "m9_direct_mayon")
-RULES = ("shao", "ucl_stmoe", "ucl_ltmoe") + M9_RULES   # rb-v4-s39-rc: M10 (rb-v1.1) and M9 ([internal ticket])
+RULES = ("shao", "ucl_stmoe", "ucl_ltmoe") + M9_RULES   # rb-v4-s39-rc: M10 (rb-v1.1) and M9 (t_99299395)
 M9_LOG = ROOT / "data/derived/m9/run-20261021T160841Z.log"
 
 
@@ -61,10 +61,11 @@ def m9_window(path: Path | None = None) -> dict:
             "log_sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
 
 
-def k_months(rule: str, year: int, shao_mean: float, wind_gw: float, solar_gw: float) -> dict[int, float]:
+def k_months(rule: str, year: int, shao_mean: float, wind_gw: float, solar_gw: float,
+             biomass_gw: float = 0.0) -> dict[int, float]:
     """Monthly scale on the hourly Shao uplift for the M9 rules ('shao' gives 1 everywhere).
-    A ('m9_ratio'): x R. B ('m9_direct'): time-mean = -wind_coef x wind GW - solar_coef x solar GW, over the
-    engine's own Shao mean (the year's means; for the '_mayon' variant the same annual k on May-Dec only).
+    A ('m9_ratio'): x R. B ('m9_direct'): time-mean = -wind_coef x (wind + biomass GW) - solar_coef x solar GW,
+    over the engine's own Shao mean (the year's means; for the '_mayon' variant the same annual k on May-Dec only).
     '_mayon': Jan-Apr 2021, outside the May 2021-Dec 2023 test window, keeps Shao."""
     if rule not in RULES:
         raise ValueError(f"moe_crisis {rule!r}: one of {RULES}")
@@ -75,7 +76,7 @@ def k_months(rule: str, year: int, shao_mean: float, wind_gw: float, solar_gw: f
     if rule.startswith("m9_ratio"):
         k = w["R"]
     else:
-        k = (-w["wind"] * wind_gw - w["solar"] * solar_gw) / shao_mean
+        k = (-w["wind"] * (wind_gw + biomass_gw) - w["solar"] * solar_gw) / shao_mean
     out = {m: k for m in range(1, 13)}
     if rule.endswith("_mayon") and year == 2021:
         out.update({m: 1.0 for m in (1, 2, 3, 4)})

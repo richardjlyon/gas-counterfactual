@@ -100,7 +100,7 @@ def test_clock_export_reads_a_negative_rise_from_the_run_file():
 
 
 def test_v4_s38_floored_reading_is_an_explicit_setting(monkeypatch):
-    """Card [internal ticket]: M6 both ways is the default (0163); the floored dQ of v4-s37/v4-s38 stays reachable as an
+    """Card t_a6fd25b7: M6 both ways is the default (0163); the floored dQ of v4-s37/v4-s38 stays reachable as an
     explicit setting ($GASCF_M6_FEEDBACK=floored), for the guards that reproduce frozen releases before v4-s39."""
     assert L.M6_DEFAULT == "both" and L.M6_OPTIONS == ("both", "floored")
     y = L.lfl_year(2016)

@@ -1,4 +1,4 @@
-"""RB v1.1 M5 tests (card [internal ticket]; decision 0163 R6 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree. Next."):
+"""RB v1.1 M5 tests (card t_fa6c8885; decision 0163 R6 (a), Richard Lyon, 21 Oct 2026, as relayed: "Agree. Next."):
 a life-extension cost for coal kept open past its real closing date, in the central case if a published cost is
 found, a sensitivity row if the figure is only an assumption. The analyst found no published coal figure
 (outside-data-survey.md, M5), so this is a sensitivity row only, using CEPA and GHD for DESNZ (May 2025), Table 2.2
@@ -23,7 +23,7 @@ from gascf import life_extension as LE
 from gascf.deflator_cpih import cpih
 
 ROOT = Path(__file__).resolve().parents[1]
-# v4-s39 (card [internal ticket]): CENTRAL now carries the ruled coal settings; the v4-s37/v4-s38 kept-coal settings these
+# v4-s39 (card t_a6fd25b7): CENTRAL now carries the ruled coal settings; the v4-s37/v4-s38 kept-coal settings these
 # tests reproduce are an explicit setting.
 V38 = replace(B.CENTRAL, closure_test="register", kept_coal_pay="full", kept_filter_vom="added", coal_lf="dukes_max",
               gen_nz_charge="none", ro_mutualisation="off", moe_crisis="shao")
@@ -74,7 +74,7 @@ def test_under_r4_a_it_is_netted_against_the_margin():
 
 @pytest.fixture(autouse=True)
 def _v4_s38_price_settings(monkeypatch):
-    """v4-s39 (card [internal ticket]): M7 and M8 are central by default (0167); these tests reproduce v4-s37, so they set the
+    """v4-s39 (card t_a6fd25b7): M7 and M8 are central by default (0167); these tests reproduce v4-s37, so they set the
     v4-s38 readings explicitly and clear the carbon-price cache either side."""
     monkeypatch.setenv("GASCF_M7_CARBON_MARGINAL", "gas")
     monkeypatch.setenv("GASCF_M8_HH_PRICE", "monthly")

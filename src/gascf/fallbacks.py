@@ -15,6 +15,7 @@ Rules:
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 
 DECLARED: dict[str, str] = {
@@ -65,7 +66,13 @@ DECLARED: dict[str, str] = {
     "domestic-share-2025-carried": (
         "Domestic share of UK electricity sales (DUKES 5.2 / 5.5.D) for 2025 equal to (or missing and "
         "taken from) 2024: the 2024 value carried. Not used while DUKES 2026 prints 2025."),
-    # decision 0169 (cards [internal ticket], [internal ticket]): recorded only when bills.Settings.ro_mutualisation is not 'off'
+    # v4-s47 (aios-harness#311): recorded only when bills.Settings.tnuos_gen is 'removed' (`onshore_share`)
+    "tnuos-onshore-share-offshore-local-75pct": (
+        "Charging years whose saved NESO documents print no revenue from offshore local tariffs (2010/11, 2011/12, "
+        "2018/19, 2020/21), for power stations' share of the onshore network's grid charge (GO5): 75% of that "
+        "year's printed offshore revenue, by NESO's 'Typically 75% of offshore revenues are recovered from offshore "
+        "local tariffs' (Final TNUoS tariffs for 2016/17)."),
+    # decision 0169 (cards t_c1510b8d, t_b1fe22de): recorded only when bills.Settings.ro_mutualisation is not 'off'
     "ro-mutualisation-sy24-zero": (
         "RO mutualisation for scheme year 24 (2025-26), whose compliance closes after the SY23 report: "
         "taken as 0 (no shortfall known), for the 2025 calendar year's 3/4 share only (never 2002-24)."),
@@ -108,6 +115,22 @@ def recorded() -> list[dict]:
     return [{**asdict(f), "description": DECLARED[f.name]} for _, f in sorted(_REG.items())]
 
 
-def clear() -> None:
-    """Tests only: forget what was recorded (cached callers will not re-record)."""
+@contextmanager
+def isolated():
+    """Tests only: an empty registry inside the block, and every record made before it put back after it. There is no
+    bare clear: cached recorders record on their first call only, so a record wiped is never made again in the process
+    (v4-s47, aios-harness#311: a test's clear wiped the 2025 coal efficiency record a later test reads).
+
+    What it does not do: a record made inside the block is dropped on the way out, whoever made it, so a cached
+    recorder first called inside the block records into the empty registry and never again in the process. Use it
+    only around calls that record on every call (as `onshore_share.record_fallbacks` and
+    `bills.record_netzero_fallbacks` do), or warm the cached recorder before the block. Records made inside are not
+    kept on purpose: tests plant records inside it (`test_domestic_share_0060`'s "fixture" carry-forward) that must
+    not reach any later build."""
+    saved = dict(_REG)
     _REG.clear()
+    try:
+        yield
+    finally:
+        _REG.clear()
+        _REG.update(saved)

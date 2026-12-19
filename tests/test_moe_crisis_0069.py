@@ -60,7 +60,7 @@ def test_no_build_path_reads_table_5(tmp_path):
     for y in MC.CRISIS_YEARS:
         assert MC.target_gbp_mwh(y, 1.0, p) == MC.target_gbp_mwh(y, 1.0)
     # RB v1.1 M10 (0160; 0163 R10 (a), Richard Lyon 21 Oct 2026): Table 5 is read by one held sensitivity rule,
-    # 'ucl_ltmoe' (bills.HELD_M10), and by nothing else. Card [internal ticket] narrowed this guard from "no source line
+    # 'ucl_ltmoe' (bills.HELD_M10), and by nothing else. Card t_a6fd25b7 narrowed this guard from "no source line
     # names ltmoe" (0087, before M10 was ruled) to: no central or range build reads it, and every line naming it
     # belongs to the M10 rule.
     from gascf import bills as B
@@ -104,7 +104,7 @@ def central():
 
 @pytest.fixture(scope="module")
 def shao():
-    """Shao in every month: the v4-s38 central rule (card [internal ticket]; central is M9 B from v4-s39, 0164)."""
+    """Shao in every month: the v4-s38 central rule (card t_a6fd25b7; central is M9 B from v4-s39, 0164)."""
     from gascf import bills as B
     return B.build(B.replace(B.CENTRAL, moe_crisis="shao"))
 
@@ -148,7 +148,7 @@ def test_run_file_block_is_registered_through_the_hook():
 
 
 def test_both_gaps_printed_in_the_run_file_block(central, shao, ucl):
-    """Spec test 5: `moe_crisis.years[y]` has central, shao, ucl_stmoe for 2021-23. v4-s39 (card [internal ticket];
+    """Spec test 5: `moe_crisis.years[y]` has central, shao, ucl_stmoe for 2021-23. v4-s39 (card t_a6fd25b7;
     0164 addendum): central = the build (M9 B), shao = Shao in every month, difference = ucl_stmoe - central
     (the UCL row re-based on the new central). (Block, not gap[y]: the hook may not replace `gap`.)"""
     from gascf import moe_crisis_block as MB
@@ -170,7 +170,7 @@ def test_both_gaps_printed_in_the_run_file_block(central, shao, ucl):
 
 def test_ucl_gap_is_smaller_than_the_shao_gap_each_crisis_year(shao, ucl):
     """Spec test 6: a larger uplift raises Reliable Britain's bill, so the gap falls (against Shao in every
-    month; from v4-s39 the central is M9 B, card [internal ticket])."""
+    month; from v4-s39 the central is M9 B, card t_a6fd25b7)."""
     for y in MC.CRISIS_YEARS:
         assert _per_hh(ucl, y) < _per_hh(shao, y), y
 
@@ -186,47 +186,49 @@ def test_central_unchanged_and_applied_uplift_is_shao_every_year(central):
     LEC exemption (no VAT, CCL carries none; 2002 -620.99, matching the ic metered test's NZ8 move), and
     26_0097 = the NZ2/NZ10 on-the-road netting incl. its VAT (the remainder: the only A2 central code is 12
     and 26, so with 12 taken out exactly this is the whole 0097 gap effect). The parts sum to the move. B, C
-    and D move no central line. Re-pinned 19 Oct 2026 (card [internal ticket]): part 0110_1_8, decision 0110 item 1.8 (the
+    and D move no central line. Re-pinned 19 Oct 2026 (card t_84ef40b1): part 0110_1_8, decision 0110 item 1.8 (the
     actual system's own firm test on the same basis as RB's), 0 before 2016, from work/s36/repin_0110_1_8.py.
-    Re-pinned 20 Oct 2026 (card [internal ticket]): part 0133, decision 0133 (Richard Lyon, "a": the margin over the
+    Re-pinned 20 Oct 2026 (card t_0e231755): part 0133, decision 0133 (Richard Lyon, "a": the margin over the
     2027/28 Base Case peak), every year, from work/s36/repin_0133.py, which refuses if the uplift moves.
-    Re-pinned 20 Oct 2026 (card [internal ticket]): part 0144, decision 0144 (Richard Lyon, "Yes, take all the
+    Re-pinned 20 Oct 2026 (card t_858c93fb): part 0144, decision 0144 (Richard Lyon, "Yes, take all the
     recommendations"; v4-s37), every year, from work/s37/repin_0144.py. 1A adds the uplift on the extra running
     (fleet extra_moe_gbp_m); the uplift on the actual output is unchanged, and that is what is pinned here."""
     import json
     pre = json.loads((ROOT / "tests/fixtures/moe_crisis_central_pre18.json").read_text())["values"]
-    # Re-pinned 22 Oct 2026 (card [internal ticket]): part s39, the v4-s39 rulings (0159-0170, C-005/C-008/C-009), from
-    # work/[internal ticket]/repin_moe_0069.py (the build on this seam). The uplift on actual output is unchanged except in
+    # Re-pinned 22 Oct 2026 (card t_a6fd25b7): part s39, the v4-s39 rulings (0159-0170, C-005/C-008/C-009), from
+    # work/t_a6fd25b7/repin_moe_0069.py (the build on this seam). The uplift on actual output is unchanged except in
     # 2021-23 (M9 B, 0164: scaled, not Shao) and 2020 (coal hours 0166 from 1 Jul 2020 move part of the actual
     # fossil output off the existing blocks, +32.2 £m measured by the script).
-    # Re-pinned 23 Oct 2026 (card [internal ticket]): part s40, v4-s40 item 2 (decision 0175, kept coal's M3 margin on the
-    # road's own revenue), from work/[internal ticket]/repin_s40.py on the M4 at c48c477: on this fixture register item 2
+    # Re-pinned 23 Oct 2026 (card t_4f5c4803): part s40, v4-s40 item 2 (decision 0175, kept coal's M3 margin on the
+    # road's own revenue), from work/t_4f5c4803/repin_s40.py on the M4 at c48c477: on this fixture register item 2
     # moves 2016-20 and 2023-25, item 1 moves nothing, and the v4-s39 readings reproduce the s39 pin exactly. The
     # uplift on actual output does not move (the assertions below are unchanged).
-    # Re-pinned 24 Oct 2026 (card [internal ticket]): part s42, the seven input fixes of v4-s42 (decision 0195), from
-    # work/[internal ticket]/repin_s42.py on this seam (the v4-s42 build). By year: 2002-06 A2 (NI CCGT; 2002-05 through the
+    # Re-pinned 24 Oct 2026 (card t_4c8d4798): part s42, the seven input fixes of v4-s42 (decision 0195), from
+    # work/t_4c8d4798/repin_s42.py on this seam (the v4-s42 build). By year: 2002-06 A2 (NI CCGT; 2002-05 through the
     # unchanged nearest-year fill), 2010-11 A1, A5 (2011) and D1, 2021-25 A3, 2025 A4; C1 moves no gap. Attribution
-    # from the single-fix candidate trees ([internal ticket]) on the M4. The uplift on actual output does not move.
-    # Re-pinned 24 Oct 2026 (card [internal ticket]): part s43, decision 0197 (each year's own NI station list), 2002-05
-    # only, from work/[internal ticket]/repin_s43.py on this seam (fails at 59512c8, passes at a7e5ee4).
-    pin = json.loads((ROOT / "tests/fixtures/moe_crisis_central_s43.json").read_text())
+    # from the single-fix candidate trees (t_9d806708) on the M4. The uplift on actual output does not move.
+    # Re-pinned 24 Oct 2026 (card t_b7f775eb): part s43, decision 0197 (each year's own NI station list), 2002-05
+    # only, from work/t_b7f775eb/repin_s43.py on this seam (fails at 59512c8, passes at a7e5ee4).
+    # Re-pinned 29 Nov 2026 (aios-harness#311): part s47, v4-s47's correction (power stations' share of the onshore
+    # network's charge only, taken off the normal grid; the sum off the normal power price follows), from
+    # work/aios-harness-311/repin_moe_s47.py on this seam: the central build less the same build on the setting's
+    # earlier value (go5_stations_share="whole"), which gives the s43 pin exactly; it moves 2016-25 only (net nil in
+    # 2010-15) and refuses if the uplift on actual or kept output moves. The assertions below are unchanged.
+    pin = json.loads((ROOT / "tests/fixtures/moe_crisis_central_s48.json").read_text())
     from gascf import bills as B
     for y in B.YEARS:
         gap0, moe, moe_k = pre[str(y)]
         parts = pin["moves_from_pre18_gbp_m"][str(y)]
         assert sorted(parts) == ["0110_1_8", "0133", "0144", "03_0088", "09_B4", "10_F1", "12_0044", "26_0097",
-                                 "s39", "s40", "s42", "s43"], y
+                                 "s39", "s40", "s42", "s43", "s47", "s48"], y
         assert pin["gap_gbp_m"][str(y)] - gap0 == pytest.approx(sum(parts.values()), abs=1e-5), y
         assert central[y]["totals"]["gap_gbp_m"] == pytest.approx(pin["gap_gbp_m"][str(y)], abs=1e-9), y
         f = central[y]["fleet"]
         m = central[y]["fleet"]["moe"]
         if y in (2020, 2021, 2022, 2023):
             continue
-        # v4-s42: in the fixes' years (A2 2002-06, A1/A5 2010-11, A3 2024, A3/A4 2025) the uplift on actual and on
-        # kept output moves with the fleet; those years compare with the v4-s42 build (work/[internal ticket]/
-        # repin_moe_s42.py, fixture key s42_uplift_moves), every other year with the pre-18 fixture as before.
-        if str(y) in pin["s43_uplift_moves"]:
-            moe, moe_k = (pin["s43_uplift_moves"][str(y)][k] for k in ("moe_actual_gbp_m", "moe_kept_gbp_m"))
+        if str(y) in pin["s48_uplift_moves"]:
+            moe, moe_k = (pin["s48_uplift_moves"][str(y)][k] for k in ("moe_actual_gbp_m", "moe_kept_gbp_m"))
         assert f["moe_gbp_m"] - f["extra_moe_gbp_m"] == pytest.approx(moe, abs=1e-9), y     # actual output (0144 1A)
         assert central[y]["fleet"]["moe_kept_gbp_m"] == pytest.approx(moe_k, abs=1e-9), y
         assert m["applied_mean_gbp_mwh"] == pytest.approx(max(0.0, m["shao_mean_gbp_mwh"]), abs=1e-9), y
@@ -237,7 +239,7 @@ def test_ucl_move_is_linear_in_k_against_the_no_uplift_pass_through(shao, ucl):
     year (the spec item's own method; its £36.57bn / £48.28bn are s35 arithmetic, reported, not pinned)."""
     from gascf import bills as B
     none = B.build(B.replace(B.CENTRAL, moe="none"))
-    # k is UCL's scale on Shao's uplift, so the move is measured from Shao in every month (card [internal ticket])
+    # k is UCL's scale on Shao's uplift, so the move is measured from Shao in every month (card t_a6fd25b7)
     blk = __import__("gascf.moe_crisis_block", fromlist=["block"]).block(shao)
     for y in MC.CRISIS_YEARS:
         k = blk["years"][str(y)]["k"]

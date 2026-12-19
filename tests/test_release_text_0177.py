@@ -1,4 +1,4 @@
-"""Decision 0177 (card [internal ticket]; sweep-flags.md rows 3 and 4): release text that is false about the run is fixed at
+"""Decision 0177 (card t_68fa7aba; sweep-flags.md rows 3 and 4): release text that is false about the run is fixed at
 source. Richard, 23 Oct 2026 (0177): "We cannot put a report out that's not that that is known to be not true."
 
 - Row 3: Annex C's gas-feedback equation must describe the feedback as the engine runs it: both ways (M6 "both", dq

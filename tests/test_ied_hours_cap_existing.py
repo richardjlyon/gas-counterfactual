@@ -1,7 +1,7 @@
-"""Card [internal ticket] (measure only; Richard has not ruled): existing coal obeys each station's real hours cap too.
+"""Card t_3b9e5ce5 (measure only; Richard has not ruled): existing coal obeys each station's real hours cap too.
 
 Switch: coal_lf rule "dukes_max+ied_<reading>_<hours>+existing" (OFF by default: "dukes_max" = v4-s38). On top of the
-kept-coal reading of card [internal ticket], existing coal (in the engine's coal block on its DUKES end-year capacity basis)
+kept-coal reading of card t_90ef8976, existing coal (in the engine's coal block on its DUKES end-year capacity basis)
 is held to:
   - the LCPD opt-out: 20,000 operating hours in total from 1 Jan 2008 (Directive 2001/80/EC Art. 4(4)(a)) for
     Didcot A, Cockenzie, Kingsnorth, Ironbridge, Ferrybridge C units 1-2 and Tilbury B. Hours used each year =
@@ -36,7 +36,7 @@ def test_rules_named_off_by_default():
     for r in (P_X, C_X, "dukes_max+ied_permits_2250+existing", "dukes_max+ied_route_2250+existing"):
         assert r in L.COAL_LF_RULES
         assert L.coal_lf_cap(r) == L.coal_lf_cap("dukes_max")
-    # the kept-only rules of [internal ticket] cap no existing coal
+    # the kept-only rules of t_90ef8976 cap no existing coal
     assert L.ied_existing_units(2021, "dukes_max+ied_permits_1500", REG) == []
     assert L.ied_existing_units(2011, "dukes_max", REG, lcpd_used_h=19000.0) == []
 

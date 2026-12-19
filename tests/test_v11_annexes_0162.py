@@ -1,4 +1,4 @@
-"""Decision 0162 in the release's annex generator (card [internal ticket] item 8).
+"""Decision 0162 in the release's annex generator (card t_6c0411d4 item 8).
 
 - Annex E (Reconciliation) is cut: no annex_e_bridge key.
 - The new Annex E, "Version and change log": annex_e_before_after (every headline figure and range end, v4-s37 as
@@ -77,7 +77,7 @@ def test_change_log_steps_from_the_register(keys):
     assert [s["order"] for s in steps] == list(range(1, len(steps) + 1))
     for s in steps:
         assert {"item", "what", "decision", "card", "commits", "headline_change_gbp_bn", "status"} <= set(s), s
-        assert s["status"] in ("measured", "no number moves", "pending: measured at the cut ([internal ticket])")
+        assert s["status"] in ("measured", "no number moves", "pending: measured at the cut (t_ffce69b3)")
     rug = [s for s in steps if s["item"] == "0159 + C-007"][0]
     assert rug["headline_change_gbp_bn"] == pytest.approx(141.693 - 141.101, abs=1e-3)
 

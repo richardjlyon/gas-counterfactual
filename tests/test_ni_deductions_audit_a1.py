@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part A find 1 (A1): Kilroot coal deduction, 2010 and 2011 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part A find 1 (A1): Kilroot coal deduction, 2010 and 2011 (card t_9d806708; v4-s42, decision 0195).
 
 The 'DUKES 2010' and 'DUKES 2011' sheets of DUKES 2026 Table 5.11 print one row 'AES | Kilroot | coal/oil | 662'.
 The 'DUKES 2012' sheet splits the same station into 'Kilroot | coal/oil | 520' and 'Kilroot OCGT | gas oil | 142'.

@@ -1,9 +1,9 @@
 """v4-s40 item 1 (step-3 sheet item 1 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC to the
 chief-executive's point 3: "The coal fix caps coal at its legal energy limit, without building a station-by-station
-timetable."; verified first-hand on card [internal ticket]).
+timetable."; verified first-hand on card t_3fa29312).
 
 To v4-s39 the coal block's yearly output limit was max(permit-derived energy limit, actual coal supplied): the s29
-actual-output floor overrode the permit ceiling (C-011, 0166 reading (i)). Review [internal ticket] item 1: in 2012 the road
+actual-output floor overrode the permit ceiling (C-011, 0166 reading (i)). Review t_3773b61e item 1: in 2012 the road
 ran 132.694 TWh of coal against a 92.616 TWh limit, in 2013 123.494 against 110.836. The fix: where a permit-derived
 energy limit is supplied, it is absolute; the floor stays only under the DUKES load-factor cap (no permit limit), which
 is not a legal limit. `$GASCF_COAL_CEILING`: "absolute" (v4-s40 central, unset) or "floored" (v4-s39, explicit only).
@@ -18,7 +18,7 @@ from gascf import fossil_like_for_like as L
 
 P_X = "dukes_max+ied_permits_1500+existing"
 REG = str(L.CLOSURES_FILE)
-LIMIT = {2012: 92.616, 2013: 110.836}          # review [internal ticket] item 1, TWh
+LIMIT = {2012: 92.616, 2013: 110.836}          # review t_3773b61e item 1, TWh
 COAL_V4S39 = {2012: 132.694, 2013: 123.494}    # the same review: the road's coal under the floor, TWh
 ENV = getattr(L, "COAL_CEILING_ENV", "GASCF_COAL_CEILING")   # getattr: the red run on v4-s39 fails on behaviour
 

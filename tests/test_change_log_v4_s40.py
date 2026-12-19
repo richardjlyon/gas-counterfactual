@@ -1,4 +1,4 @@
-"""Card [internal ticket]: the Annex E change log (reference/change_log_v4_s39.json, read into annex_e_change_log) carries the
+"""Card t_18235261: the Annex E change log (reference/change_log_v4_s39.json, read into annex_e_change_log) carries the
 v4-s40 steps (decision 0175, step-3 items 1, 2 and 9), each measured and saying where, and the steps add up to the
 v4-s40 cut run file's headline less v4-s37's, to £0.01bn: Annex E prints nothing unexplained for the release it ships
 with."""

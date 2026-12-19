@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part A find 5 (A5): the cost edition in force for 2011 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part A find 5 (A5): the cost edition in force for 2011 (card t_9d806708; v4-s42, decision 0195).
 
 Under fossil_fleet.edition's stated rule ('the latest official cost set published by the end of `year`') 2011 takes
 the PB 2011 update (Parsons Brinckerhoff for DECC, August 2011), not Mott MacDonald 2010. The spec §4.3 table gives

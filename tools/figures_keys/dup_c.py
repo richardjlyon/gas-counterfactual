@@ -1,4 +1,4 @@
-"""Decision 0170 (card [internal ticket]; measure from card [internal ticket]): measure (c), the steelman frame. The cost of the
+"""Decision 0170 (card t_a6fd25b7; measure from card t_975b115b): measure (c), the steelman frame. The cost of the
 second system less the power it saved, with carbon pricing (EU ETS, UK ETS, Carbon Price Support) out of both roads.
 
     (c) = cost of the second system before VAT                  dup_cost_2002_24_gbp_bn
@@ -22,7 +22,7 @@ P6 the engine's power saving at the market rule (0144). Each alternative is its 
 
 One reader (0168): every line comes from the run file through `_line_m` / `_nz1c_m` (the run's own bills lines, the
 lines the shared cost register's engine.* rows are copied from) and every row move through `_moves`. The register
-itself is not read here: wiring the engine to the shared register is card [internal ticket].
+itself is not read here: wiring the engine to the shared register is card t_8962720c.
 
 Carbon is taken out statically (no re-dispatch), the only measurable way (P4). The same monthly carbon price is taken
 out of both roads: NZ1c from net-zero Britain's price, and fossil Britain's market price carries no carbon in the
@@ -220,7 +220,19 @@ def _opt(name: str, settings: dict) -> str:
     return f"{name}: " + ", ".join(f"{k}={v}" for k, v in settings.items())
 
 
+_OWN_BILL_META = _m(
+    "Measure (c) on households' own electricity bills per household (domestic share of supply/subsidy/grid/saving "
+    "plus domestic VAT), 2002-24 (v4-s48 D4)",
+    "Σ (domestic_share[y] x (cost[y] - saving[y]) + vat[y]) / households[y]",
+    units="£ per household, 2024 prices")
+
+
 def values(run: dict) -> dict:
+    v48 = "pre_crisis_v48" in run
+    if v48:
+        DECLARED["dup_c_own_bills_per_household_gbp"] = _OWN_BILL_META
+    else:
+        DECLARED.pop("dup_c_own_bills_per_household_gbp", None)
     if "one_at_a_time" not in run or "bills" not in run:
         return {k: None for k in DECLARED}
     if any("carbon_price_receipts" not in (run["bills"].get(y) or {}).get("netzero_groups", {}) for y in YEARS):
@@ -239,12 +251,15 @@ def values(run: dict) -> dict:
     hh = {y: run["bills"][y]["totals"]["gap_real_bn"] * 1e9 / run["bills"][y]["totals"]["gap_per_hh_real"]
           for y in YEARS}
     cost, vat, saving = T("cost"), T("vat"), T("saving")
+    d_share = {y: _bill_line(run, y, "GO7")["domestic_share"] for y in YEARS}
+    c_own = {y: d_share[y] * (P[y]["cost"] - P[y]["saving"]) + P[y]["vat"] for y in YEARS}
     by_year = [{"year": int(y), "c_gbp_bn": P[y]["c"], "cost_gbp_bn": P[y]["cost"], "vat_gbp_bn": P[y]["vat"],
                 "saving_gbp_bn": P[y]["saving"],
                 **{k.removeprefix("dup_cost_").removesuffix("_gbp_bn") + "_gbp_bn": P[y][k[9:-7]] for k in PARTS},
                 **{k.removeprefix("dup_").removesuffix("_gbp_bn") + "_gbp_bn": P[y][k[4:-7]] for k in SAVING_PARTS},
                 "carbon_gbp_bn": P[y]["carbon"], "a_gbp_bn": P[y]["a"],
-                "c_per_household_gbp": P[y]["c"] * 1e9 / hh[y]} for y in YEARS]
+                "c_per_household_gbp": P[y]["c"] * 1e9 / hh[y],
+                **({"c_own_bills_per_household_gbp": c_own[y] * 1e9 / hh[y]} if v48 else {})} for y in YEARS]
     out = {
         "dup_c_2002_24_gbp_bn": c,
         "dup_c_low_gbp_bn": lo_r1[0], "dup_c_low_option": lo_r1[1],
@@ -260,6 +275,7 @@ def values(run: dict) -> dict:
         "dup_c_2021_23_gbp_bn": T("c", CRISIS),
         "dup_c_by_year": by_year,
         "dup_c_per_household_gbp": sum(P[y]["c"] * 1e9 / hh[y] for y in YEARS),
+        **({"dup_c_own_bills_per_household_gbp": sum(c_own[y] * 1e9 / hh[y] for y in YEARS)} if v48 else {}),
         "dup_a_minus_c_gbp_bn": T("a") - c,
         "dup_carbon_in_gap_gbp_bn": T("carbon") + T("vat_carbon"),
         "dup_carbon_tax_collected_gbp_bn": T("carbon_tax"),

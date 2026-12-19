@@ -1,4 +1,4 @@
-"""RB v1.1 W2 (ruling R23 (a), decision 0163: "modelled" in both the release and the paper; card [internal ticket] item 1).
+"""RB v1.1 W2 (ruling R23 (a), decision 0163: "modelled" in both the release and the paper; card t_6c0411d4 item 1).
 
 The gap is a model output, so the release calls it "modelled", never "estimated": the run file's gap[y].basis and the
 basis of every figures key that is the gap, a part of it, a bill total, a range end, a one-at-a-time or sensitivity row,

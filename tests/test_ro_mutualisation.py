@@ -1,5 +1,5 @@
-"""RO mutualisation as a switch (cards [internal ticket], [internal ticket]). Richard ruled to count it (decision 0169, "a");
-the switch stays OFF by default here because the release card [internal ticket] sets central defaults.
+"""RO mutualisation as a switch (cards t_c1510b8d, t_b1fe22de). Richard ruled to count it (decision 0169, "a");
+the switch stays OFF by default here because the release card t_a6fd25b7 sets central defaults.
 
 When suppliers fail and leave part of their RO obligation unpaid, Ofgem bills the shortfall to the
 solvent suppliers in quarterly "mutualisation" payments and recycles it to the suppliers that presented
@@ -42,7 +42,7 @@ def test_reader_gives_ofgem_received_totals_by_scheme_year():
     assert sum(v["gbp_m"] for v in m.values()) == pytest.approx(525.53754183, abs=1e-6)
 
 
-# sha256 of each report as saved by the analyst's source check (card [internal ticket], 22 Oct 2026; SHA256SUMS in
+# sha256 of each report as saved by the analyst's source check (card t_2eed4f2e, 22 Oct 2026; SHA256SUMS in
 # reports-programme-sources/reliable-britain/solr-ro-mutualisation/), typed here: the reader must use those files.
 SAVED_SHA256 = {
     "2020-21": "aca93531796bafa72372d82ebcdaf2a7a7b5fd1d14281f1301f4d4191108be54",
@@ -78,7 +78,7 @@ def test_calendar_years_by_the_nz2_rule():
 
 
 def test_switch_is_received_in_the_v4_s39_central():
-    """0169 "a", set central by the release card [internal ticket]; 'off' (v4-s38) stays an explicit setting."""
+    """0169 "a", set central by the release card t_a6fd25b7; 'off' (v4-s38) stays an explicit setting."""
     assert B.Settings().ro_mutualisation == "received"
     assert B.CENTRAL.ro_mutualisation == "received"
 
@@ -89,7 +89,7 @@ def test_switch_on_adds_the_payments_to_nz2_in_full_and_vat_on_the_domestic_shar
     # the v4-s39 central (M2 closure test) needs the real register's closure_test data
     monkeypatch.setenv(L.CLOSURES_ENV, str(Path(__file__).resolve().parents[1] / "reference/fossil_closures.yaml"))
     # build/fleet_lfl caches are keyed on settings, not on the register: in the full suite B.build(CENTRAL) was
-    # already cached on the fixture register, so clear them either side (card [internal ticket])
+    # already cached on the fixture register, so clear them either side (card t_a6fd25b7)
     from _pre_0133 import s39_caches
     for f in s39_caches():
         f.cache_clear()

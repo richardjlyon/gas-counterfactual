@@ -1,0 +1,13 @@
+{
+ "about": "Forward model, stage 2 (aios-harness#289; forward-spec.md P7; ruling C2): for each coal station the closure register keeps open on the road (reference/fossil_closures.yaml, fossil_britain_close null), the last DUKES Table 5.11 edition that lists it as coal, inside data/raw/DUKES_5.11.xlsx (which carries every edition as its own sheet). The model reads the year commissioned from that sheet's row, found by the site name and the fuel as printed; nothing here is a year. From items-1-16.md item 5 and stations.tsv.",
+ "stations": [
+  {"station": "Drax", "unit": "unit 1 (first biomass conversion)", "sheet": "DUKES 2015", "site": "Drax", "fuel": "Coal / biomass"},
+  {"station": "Drax", "unit": "unit 2 (second biomass conversion)", "sheet": "DUKES 2015", "site": "Drax", "fuel": "Coal / biomass"},
+  {"station": "Drax", "unit": "unit 3 (third biomass conversion)", "sheet": "DUKES 2015", "site": "Drax", "fuel": "Coal / biomass"},
+  {"station": "Drax", "unit": "unit 4 (fourth biomass conversion)", "sheet": "DUKES 2018", "site": "Drax - coal units", "fuel": "Coal"},
+  {"station": "Drax", "unit": "units 5-6 (last coal units)", "sheet": "DUKES 2022", "site": "Drax Power Station Coal Units", "fuel": "Coal"},
+  {"station": "Lynemouth", "unit": "all", "sheet": "DUKES 2015", "site": "Lynemouth", "fuel": "Coal"},
+  {"station": "West Burton A", "unit": "all", "sheet": "DUKES 2022", "site": "West Burton", "fuel": "Coal"},
+  {"station": "Ratcliffe-on-Soar", "unit": "all", "sheet": "DUKES 2024", "site": "Ratcliffe (Steam)", "fuel": "Coal"}
+ ]
+}

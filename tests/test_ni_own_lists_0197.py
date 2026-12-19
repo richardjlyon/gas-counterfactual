@@ -1,4 +1,4 @@
-"""Decision 0197 (Richard Lyon, 24 Oct 2026, msg 8982: "each year's own list"; card [internal ticket], v4-s43).
+"""Decision 0197 (Richard Lyon, 24 Oct 2026, msg 8982: "each year's own list"; card t_b7f775eb, v4-s43).
 
 For 2002-05 the Northern Ireland stations taken off UK capacity are each year's own DUKES list, classed as each
 list prints them (Kilroot's coal/oil row is NI coal, already out of GB coal; a CCGT label is NI CCGT; anything

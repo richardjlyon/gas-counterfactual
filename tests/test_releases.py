@@ -44,7 +44,7 @@ def test_clock_export_meta_matches_registry(r):
     assert e["meta"]["schema"] in ce.KNOWN_SCHEMAS
 
 
-# Recorded known faults in frozen releases (decision 0177, card [internal ticket]). A released file never changes
+# Recorded known faults in frozen releases (decision 0177, card t_68fa7aba). A released file never changes
 # (0028, 0045), so a fault found after the cut is recorded here, dated, with the release that fixes it, and the
 # test checks the frozen file holds EXACTLY the recorded wrong values: any other difference, or a change to the
 # recorded ones, still fails. Nothing is skipped and nothing is hidden: the entry is the disclosure.
@@ -52,12 +52,12 @@ KNOWN_FAULTS: dict[str, dict] = {
     "v4-s39": {
         "decision": "0177",
         "recorded": "2026-10-23",
-        "card": "[internal ticket]",
+        "card": "t_68fa7aba",
         "fixed_in": "v4-s40",
         "what": "Clock export cm_paid_gbp 2017-25 holds the Clock's displayed CM line (since Clock 35132e73 only the "
                 "net-zero part), not CM paid (the LCCC levy; register CM_PAID). NZ5 low, NZ5, NZ5 high, the run "
                 "file and figures.json are right; only this export field is wrong. Analyst note cm-sources.md "
-                "([internal ticket]). Fixed in src/gascf/clock_export.py at c69d8d5.",
+                "(t_98dc74dc). Fixed in src/gascf/clock_export.py at c69d8d5.",
         "cm_paid_gbp": {"wrong_values": {   # £ cash, as frozen in out/clock/v4-s39.json (sha256 dffbfb18...480c5e)
             "2017": 31270034.88, "2018": 45467658.97, "2019": 126825663.01, "2020": 177635697.11,
             "2021": 200557514.36, "2022": 145618431.36, "2023": 236669665.63, "2024": 343819210.62,

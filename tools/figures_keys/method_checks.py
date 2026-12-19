@@ -1,5 +1,5 @@
 """v4-s40 item 9 (step-3 sheet item 9 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC to the
-chief-executive's five-point question, verified on card [internal ticket]): one key per method check (`bills.METHOD_CHECKS`,
+chief-executive's five-point question, verified on card t_3fa29312): one key per method check (`bills.METHOD_CHECKS`,
 run-file block `one_at_a_time.method_checks`): the 2002-24 headline under that row alone, in 2024 prices, and its
 change from central.
 

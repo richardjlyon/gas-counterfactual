@@ -101,14 +101,18 @@ CHOICE_RANKED = {
     "2001 CCL rate held cash-frozen": 8,
     "2001 on-the-road levels held cash-flat": 8,
     "£85.5m NFFO payments estimate as the 2001 Fossil Fuel Levy level": 8,
+    # v4-s48 (M1-05, D4): gen_nz_charge='none' and closures='actual' in SWITCHES
+    "generators' net-zero charge": 6,
+    "closures as they actually happened": 1,
 }
 CHOICE_METHODS = {
     "no merit-order uplift (§15.3 rule)": 3,                        # M1
     "merit-order uplift (s22 rule: larger of model / Shao)": 3,     # M2
     "merit-order uplift (smaller of model / Shao)": 3,              # M3
     "no gas-price feedback": 4,                                     # M4
+    "gas-price feedback (Krichene world long-run pair, 0.16 + 0.45 = 0.61)": 4,  # v4-s48 D4 (moved from ranked)
     "no coal load-factor cap (s23b rule)": 1,                       # M5
-    "closures as they actually happened": 1,                        # M6
+    "closures as they actually happened": 1,                        # M6 (kept for pre-v4-s48 run files)
     "new build gas only (no new coal, s22 rule)": 2,                # M7
     "merit-order uplift 2021-23: UCL short-run (preprint)": 3,      # M8 (ticket 18's label; R-A6 row M8, §8.4; 0112)
     # 0144 (v4-s37): the stack row keeps its R-A6 choice (R10, 3) on the methods page; the extra-running row C is
@@ -165,8 +169,8 @@ def _bal_plain(settings: dict) -> str:
 PLAIN = {
     ("route", "lower"): "Wholesale price before mid-2010: the lower published series instead of Ofgem's chart",
     ("route", "model"): "Wholesale price before mid-2010: the engine's own modelled price instead of Ofgem's chart",
-    ("kept_price", "actual"): "Power from plant Britain had, priced at the actual market price with carbon left in",
-    ("kept_price", "fleet_avg"): "Power from plant Britain had, priced at the fossil fleet's average cost",
+    ("kept_price", "actual"): "Kept output (nuclear, imports and pumped storage), priced at the actual market price with carbon left in",
+    ("kept_price", "fleet_avg"): "Kept output (nuclear, imports and pumped storage), priced at the fossil fleet's average cost",
     ("margin", "low"): "Spare plant margin of 6.6% (central 7.4%)",
     ("margin", "high"): "Spare plant margin of 8.2% (central 7.4%)",
     ("residual", "fuelhh"): "Demand left for fossil plant from 2016 measured from Elexon's half-hourly generation "
@@ -186,6 +190,9 @@ PLAIN = {
     ("moe_crisis", "ucl_stmoe"): "Merit-order uplift in 2021-23 scaled to UCL's short-run estimate (preprint)",
     ("gas_feedback", "krichene_lr"): "Gas-price feedback at Krichene's world long-run pair, supply 0.16 plus demand "
                                      "0.45 (smaller feedback)",
+    ("gas_feedback", "krichene_lr_1974"): "Gas-price feedback at Krichene's 1974-2004 long-run pair, supply 0.21 plus "
+                                          "demand 0.06 (smaller feedback)",
+    ("gen_nz_charge", "none"): "No generators' net-zero charge deducted from Reliable Britain's market price",
     ("gas_feedback", "high"): "Gas-price feedback at a supply elasticity of 0.06 with no demand side (case B only)",
     ("extra_running", "cost"): "Extra running of the plant Britain had charged its fuel, running and transport cost, "
                                "not the market price (the v4-s36 mix)",
@@ -202,11 +209,19 @@ PLAIN = {
 }
 
 
-def plain_option(settings: dict) -> str:
+_PLAIN_PRE_V48 = {
+    ("kept_price", "actual"): "Power from plant Britain had, priced at the actual market price with carbon left in",
+    ("kept_price", "fleet_avg"): "Power from plant Britain had, priced at the fossil fleet's average cost",
+}
+
+
+def plain_option(settings: dict, *, legacy_kept_label: bool = False) -> str:
     if set(settings) == {"bal_share", "bal_option"}:
         return _bal_plain(settings)
     if len(settings) == 1:
         (k, v), = settings.items()
+        if legacy_kept_label and (k, v) in _PLAIN_PRE_V48:
+            return _PLAIN_PRE_V48[(k, v)]
         if (k, v) in PLAIN:
             return PLAIN[(k, v)]
     return "Option " + ", ".join(f"{k} {v}" for k, v in settings.items())   # unmapped: a test flags it
@@ -228,6 +243,7 @@ def check_carbon_ccl_apart(rows: list[dict]) -> None:
 
 def table(run: dict, choices: dict | None = None) -> list[dict]:
     central = to_2024(sum(run["gap"][y]["national_gbp_bn_real"] for y in Y02_24), run)
+    legacy = "pre_crisis_v48" not in run
     rows = []
     for blk in ("ranked", "methods_page"):
         for switch, opts in run["one_at_a_time"][blk].items():
@@ -237,19 +253,32 @@ def table(run: dict, choices: dict | None = None) -> list[dict]:
                 rows.append({"block": blk, "switch": switch, "choice": choice(blk, switch, choices),
                              "lines_moved": moved,
                              "option": option_name(switch, o["settings"]),
-                             "plain_option": plain_option(o["settings"]),
+                             "plain_option": plain_option(o["settings"], legacy_kept_label=legacy),
                              "settings": o["settings"], "headline_2002_24_gbp_bn": h, "change_gbp_bn": h - central})
     return rows
 
 
 def values(run: dict) -> dict:
+    is_v48 = "pre_crisis_v48" in run
+    if is_v48:
+        DECLARED["sens_closures_actual_2002_24_gbp_bn"] = _m(
+            "Headline 2002-24 with closures as they actually happened",
+            "one_at_a_time.ranked[closures as they actually happened]",
+        )
+    else:
+        DECLARED["sens_closures_actual_2002_24_gbp_bn"] = _m(
+            "Headline 2002-24 with closures as they actually happened (methods page)",
+            "one_at_a_time.methods_page[closures as they actually happened]",
+        )
     if "one_at_a_time" not in run:
         return {k: None for k in DECLARED}
     from gascf import bills as B
-    for blk, reg in (("ranked", B.SWITCHES), ("methods_page", B.METHOD_SWITCHES)):
-        missing = [k for k in reg if k not in run["one_at_a_time"][blk]]
-        if missing:
-            raise KeyError(f"one_at_a_time.{blk}: no row for registry switch(es) {missing}")
+    from gascf import export_v4 as X
+    if (run.get("meta") or {}).get("engine_version") == X.ENGINE_VERSION:
+        for blk, reg in (("ranked", B.SWITCHES), ("methods_page", B.METHOD_SWITCHES)):
+            missing = [k for k in reg if k not in run["one_at_a_time"][blk]]
+            if missing:
+                raise KeyError(f"one_at_a_time.{blk}: no row for registry switch(es) {missing}")
     t = table(run)
     check_carbon_ccl_apart(t)
     ranked = [r for r in t if r["block"] == "ranked"]
@@ -262,10 +291,12 @@ def values(run: dict) -> dict:
             raise KeyError(f"one_at_a_time.ranked: expected one row for {attr}, found {len(hit)}")
         named[key] = hit[0]
     for key, (blk, sw, st, _) in SENS_ROWS.items():
+        eff_blk = (("ranked" if sw in run["one_at_a_time"].get("ranked", {}) else "methods_page")
+                   if key == "sens_closures_actual_2002_24_gbp_bn" else blk)
         hit = [r["headline_2002_24_gbp_bn"] for r in t
-               if r["block"] == blk and r["switch"] == sw and (st is None or r["settings"] == st)]
+               if r["block"] == eff_blk and r["switch"] == sw and (st is None or r["settings"] == st)]
         if len(hit) != 1:
-            raise KeyError(f"one_at_a_time.{blk}: expected one row for {sw!r} {st}, found {len(hit)}")
+            raise KeyError(f"one_at_a_time.{eff_blk}: expected one row for {sw!r} {st}, found {len(hit)}")
         named[key] = hit[0]
     return {"headline_2002_24_low_gbp_bn": lo["headline_2002_24_gbp_bn"],
             **named,

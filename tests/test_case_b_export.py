@@ -50,7 +50,7 @@ def test_cases_are_the_three_named_settings_replacements():
         "case_b_all_three": replace(B.CENTRAL, closures="actual", gas_feedback="high", kept_price="actual"),
     }
     from gascf.fossil_like_for_like import GAS_ELASTICITY
-    # v4-s37 (0144 item 2A): case B's code is left as it is (research-director, card [internal ticket]; what its "0.06"
+    # v4-s37 (0144 item 2A): case B's code is left as it is (research-director, card t_858c93fb; what its "0.06"
     # means under the paired formula is open, 0144 note 2). 'high' still holds 0.06 with no demand side; the
     # central is now 0.06 + 0.169 = 0.229 (was 0.16), so case_b.E_CENTRAL and the rise_at_e016 field follow it.
     assert GAS_ELASTICITY["high"] == 0.06 and GAS_ELASTICITY["central"] == pytest.approx(0.229)

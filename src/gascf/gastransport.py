@@ -71,7 +71,7 @@ def read_transport() -> dict[str, GasTransport]:
             for y, e, c in zip(GAS_YEARS, exit_, comm)}
 
 
-# Input audit v4-s41, part A find 3 (A3; card [internal ticket]; v4-s42, decision 0195): the uniform rates
+# Input audit v4-s41, part A find 3 (A3; card t_9d806708; v4-s42, decision 0195): the uniform rates
 # National Gas published for each gas year since the postage-stamp regime began on 1 Oct 2020 (UNC 0678A).
 HIST = RAW / "hist"
 PUBLISHED = {

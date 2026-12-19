@@ -1,4 +1,4 @@
-"""Input audit v4-s41, part A find 3 (A3): gas transport, calendar 2021-25 (card [internal ticket]; v4-s42, decision 0195).
+"""Input audit v4-s41, part A find 3 (A3): gas transport, calendar 2021-25 (card t_9d806708; v4-s42, decision 0195).
 
 Until v4-s41 every year took the 2026/27 charges restated back with CPIH. National Gas published one uniform rate for
 every gas year from 1 Oct 2020 (postage stamp, UNC 0678A). The candidate reads the published rate for each gas year

@@ -83,12 +83,23 @@ def pre_s37():
         yield
 
 
-# ----------------------------------------------------------------------------- v4-s39 (card [internal ticket])
+# ----------------------------------------------------------------------------- v4-s39 (card t_a6fd25b7)
 
 # The v4-s39 central's ruled settings, set back to v4-s38's, for guards that reproduce a frozen release cut before
 # v4-s39 (decisions 0163, 0164, 0166, 0167, 0169). The environment readings go with them.
+# v4-s47 (aios-harness#311, the closing fixes' ruling D1): and the share taken off the normal grid set back to the
+# whole charge's (`go5_stations_share="whole"`), which every release to v4-s46 took off; the guards' expected
+# figures are unchanged.
+# v4-s48: also reset the v4-s48 Pre-Crisis Remediation settings back to pre-v4-s48 values for frozen earlier-release guards.
+V4_S47 = dict(coal_lf="dukes_max+ied_permits_1500+existing", gen_nz_charge="fossil_price",
+              hh_shape_kept=False, go1k_import_carbon="strip", carbon_policy="all_climate",
+              moe_biomass=False, moe_shao_cpih_index=False, ccgt_seasonal_maint="flat",
+              ccgt_tranches="single", ro_gb_share="consumption")
 V4_S38 = dict(closure_test="register", kept_coal_pay="full", kept_filter_vom="added", coal_lf="dukes_max",
-              moe_crisis="shao", gen_nz_charge="none", ro_mutualisation="off")
+              moe_crisis="shao", gen_nz_charge="none", ro_mutualisation="off", go5_stations_share="whole",
+              hh_shape_kept=False, go1k_import_carbon="strip", carbon_policy="all_climate",
+              moe_biomass=False, moe_shao_cpih_index=False, ccgt_seasonal_maint="flat",
+              ccgt_tranches="single", ro_gb_share="consumption")
 V4_S38_ENV = {"GASCF_M7_CARBON_MARGINAL": "gas", "GASCF_M8_HH_PRICE": "monthly", "GASCF_M8_SCOPE": "fossil",
               "GASCF_EDITION_MW": "none", "GASCF_IED_LCPD_KEPT": "off", "GASCF_M6_FEEDBACK": "floored"}
 
@@ -133,7 +144,7 @@ def pre_s39():
         for k, v in V4_S38_ENV.items():
             mp.setenv(k, v)
         mp.setattr(S, "read_fit_levelisation", lev_pre_c008)
-        # card [internal ticket]: since the register-read (0168, part A 1509fd6) the run reads FiT through S.fit_fy from the
+        # card t_68fa7aba: since the register-read (0168, part A 1509fd6) the run reads FiT through S.fit_fy from the
         # shared cost register, which holds the C-008 reading; the pre-C-008 reading goes in at that seam too
         fit_fy_now = S.fit_fy
         mp.setattr(S, "fit_fy", lambda basis="levelisation": (dict(lev_pre_c008()) if basis == "levelisation"

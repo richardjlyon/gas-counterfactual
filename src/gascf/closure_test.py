@@ -1,6 +1,6 @@
-"""RB v1.1 M2: the closure test for the 'mixed' closures at the road's own load factor (card [internal ticket]).
+"""RB v1.1 M2: the closure test for the 'mixed' closures at the road's own load factor (card t_fa6c8885).
 
-Decision 0163 (Richard Lyon, 21 Oct 2026, as relayed by the chief-executive on card [internal ticket]; his words "Agree.
+Decision 0163 (Richard Lyon, 21 Oct 2026, as relayed by the chief-executive on card t_42f0e834; his words "Agree.
 Next." to R1, R2 and R3 (a)):
 - R1 (a): the closure test for Cottam and Fiddler's Ferry uses the road's load factor;
 - R2 (a): repeat the test until the list of closures stops changing;
@@ -31,7 +31,7 @@ What a station that earns its keep does next is the register's own rule, recorde
 - 'ied_lld' (IED limited-life derogation): the register finds no datable close (hours only), so the real date is
   kept (the register's conservative rule for Ferrybridge C), and the test result is reported.
 
-Carbon (cards [internal ticket], R12 (a)): the carbon rows put carbon into the same test as `extra_gbp_mwh`, £ per MWh of
+Carbon (cards t_bc895a69, R12 (a)): the carbon rows put carbon into the same test as `extra_gbp_mwh`, £ per MWh of
 the station's output (the carbon the price carries, less what is still deducted, less the station's own carbon), so
 both groups run one loop.
 """

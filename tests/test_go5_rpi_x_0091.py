@@ -41,16 +41,30 @@ def test_2012_13_reset_at_x0_and_flat_under_riio():
     assert all(m[fy] == m[2012] for fy in range(2013, 2026))
 
 
-def test_rpi_x_go5_effect_matches_b17_fit_a3():
+def test_rpi_x_go5_effect_matches_b17_fit_a3(monkeypatch):
     # b17_optb.json fit|A3 (A6.2_714_1999p|annual_rule): sum0225 = 4947.857, d2025 = 283.916,
     # £m 2025 money, RB basis (generators' share removed). The RB grid line falls by this much.
+    # v4-s47 (aios-harness#311; report-series ADR 0296), rewritten on purpose: b17 measured the effect with the whole
+    # charge's share off GO5, so its pins are held on that share (the planted whole share below, as v4-s46 built GO5);
+    # on the onshore-only share GO5 keeps more of every pound, so each year's effect is b17's scaled by
+    # (1 - onshore) / (1 - whole): 2025 by (1 - 0.095638) / (1 - 0.229652) (tests/test_fwd_stations_share.py), 333.3.
     from gascf import bills as B
-    rpi = g.go5(B.PRICE_BASE, B.YEARS, index="rpi", gen_share="removed")
-    rpx = g.go5(B.PRICE_BASE, B.YEARS, index="rpi_x", gen_share="removed")
-    d = {y: B.real(rpx[y]["gbp_m"] - rpi[y]["gbp_m"], y) for y in B.YEARS}
-    assert all(abs(d[y]) < 1e-9 for y in range(2002, 2006))          # base window untouched
-    assert sum(d.values()) == pytest.approx(4947.9, abs=5)
-    assert d[2025] == pytest.approx(283.9, abs=1)
+
+    def effect():
+        rpi = g.go5(B.PRICE_BASE, B.YEARS, index="rpi", gen_share="removed")
+        rpx = g.go5(B.PRICE_BASE, B.YEARS, index="rpi_x", gen_share="removed")
+        return rpx, {y: B.real(rpx[y]["gbp_m"] - rpi[y]["gbp_m"], y) for y in B.YEARS}
+    rpx, d = effect()
+    with monkeypatch.context() as m:
+        m.setattr(g, "tnuos_gen_share_normal_cy", g.tnuos_gen_share_cy)
+        _, d_whole = effect()
+    assert all(abs(d_whole[y]) < 1e-9 for y in range(2002, 2006))    # base window untouched
+    assert sum(d_whole.values()) == pytest.approx(4947.9, abs=5)
+    assert d_whole[2025] == pytest.approx(283.9, abs=1)
+    assert d[2025] == pytest.approx(283.916 * (1 - 0.095638) / (1 - 0.229652), abs=1)
+    whole, onshore = g.tnuos_gen_share_cy(), g.tnuos_gen_share_normal_cy()
+    for y in B.YEARS:
+        assert d[y] == pytest.approx(d_whole[y] * (1 - onshore[y]) / (1 - whole[y]), rel=1e-9, abs=1e-9), y
     assert all(rpx[y]["index"] == "rpi_x" for y in B.YEARS)
 
 

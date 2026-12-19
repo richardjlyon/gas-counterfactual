@@ -1,0 +1,4361 @@
+{
+ "about": "fossil_fleet.edition(year) for 2002-2025 (medium cost case) as the code at tag v4-s43 (commit d74ca421) gives it: made 23 Nov 2026 by 'git archive v4-s43 src reference data/raw/desnz_egc data/raw/dukes data/raw/ons' into a scratch folder and running there, with that folder's src first on the path, a script that writes for each year the Edition's fields, each plant's Plant fields (dataclasses.asdict) and fossil_fleet.fixed_gbp_kw_yr, vom_gbp_mwh and keep_open_gbp_kw_yr for ccgt, ocgt and coal. Forward model, stage 2 (aios-harness#289; forward-spec.md 1.3, R4): tests/test_fwd_kit.py checks today's edition() against it.",
+ "years": {
+  "2002": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 77.32219250832213,
+    "coal": 186.8033226228512,
+    "ocgt": 55.431319948141756
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 22.39135381114903,
+    "coal": 48.227531285551756,
+    "ocgt": 21.112414583333337
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 1.8946530147895337,
+    "coal": 1.7224118316268486,
+    "ocgt": 0.0
+   },
+   "year": 2002
+  },
+  "2003": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 78.34362173564475,
+    "coal": 189.27100191773692,
+    "ocgt": 56.16356988140651
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 22.687144482366325,
+    "coal": 48.8646188850967,
+    "ocgt": 21.39131041666667
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 1.9196814562002276,
+    "coal": 1.745164960182025,
+    "ocgt": 0.0
+   },
+   "year": 2003
+  },
+  "2004": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 79.46719388569961,
+    "coal": 191.98544914211124,
+    "ocgt": 56.96904480799773
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 23.012514220705345,
+    "coal": 49.56541524459613,
+    "ocgt": 21.69809583333333
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 1.9472127417519907,
+    "coal": 1.7701934015927188,
+    "ocgt": 0.0
+   },
+   "year": 2004
+  },
+  "2005": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 81.10148064941582,
+    "coal": 195.93373601392847,
+    "ocgt": 58.14064470122134
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 23.485779294653014,
+    "coal": 50.58475540386804,
+    "ocgt": 22.14432916666667
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 1.9872582480091014,
+    "coal": 1.806598407281001,
+    "ocgt": 0.0
+   },
+   "year": 2005
+  },
+  "2006": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 83.14433910406106,
+    "coal": 200.86909460369998,
+    "ocgt": 59.60514456775085
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 24.077360637087597,
+    "coal": 51.85893060295791,
+    "ocgt": 22.702120833333336
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.0373151308304895,
+    "coal": 1.852104664391354,
+    "ocgt": 0.0
+   },
+   "year": 2006
+  },
+  "2007": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 85.08505463597402,
+    "coal": 205.5576852639829,
+    "ocgt": 60.99641944095387
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 24.63936291240045,
+    "coal": 53.069397042093286,
+    "ocgt": 23.232022916666665
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.084869169510808,
+    "coal": 1.8953356086461888,
+    "ocgt": 0.0
+   },
+   "year": 2007
+  },
+  "2008": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 88.04719939520962,
+    "coal": 212.71395521915156,
+    "ocgt": 63.11994424742165
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 25.497155858930604,
+    "coal": 54.9169510807736,
+    "ocgt": 24.04082083333334
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.1574516496018203,
+    "coal": 1.9613196814562002,
+    "ocgt": 0.0
+   },
+   "year": 2008
+  },
+  "2009": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 89.78362908165806,
+    "coal": 216.90901002045734,
+    "ocgt": 64.36476913397173
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 26.0,
+    "coal": 56.0,
+    "ocgt": 24.51494375
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.2,
+    "coal": 2.0,
+    "ocgt": 0.0
+   },
+   "year": 2009
+  },
+  "2010": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "estimated"
+   },
+   "ccgt": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 656.3,
+     "low": 656.3,
+     "medium": 656.3
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5182047474747474,
+    "fixed_om_gbp_mw_yr": 15000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9960.0,
+     "low": 9960.0,
+     "medium": 9960.0
+    },
+    "insurance_gbp_mw_yr": 5000.0,
+    "life_years": 30,
+    "name": "mm2010_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 50.0,
+     "low": 50.0,
+     "medium": 50.0
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 830.0,
+    "variable_om_gbp_mwh": 2.2
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 92.03077338176782,
+    "coal": 222.33790446920597,
+    "ocgt": 65.97571898715418
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 26.65073947667804,
+    "coal": 57.401592718998856,
+    "ocgt": 25.12851458333333
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2009,
+    "coal": 2009,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "mm2010-tableA1",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.2550625711035264,
+    "coal": 2.0500568828213876,
+    "ocgt": 0.0
+   },
+   "year": 2010
+  },
+  "2011": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "measured",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2011,
+    "connection_uos_gbp_mw_yr": 1484.0,
+    "construction_gbp_kw": {
+     "high": 640.0,
+     "low": 640.0,
+     "medium": 640.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5227341772151899,
+    "fixed_om_gbp_mw_yr": 23182.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 14025.0,
+     "low": 14025.0,
+     "medium": 14025.0
+    },
+    "insurance_gbp_mw_yr": 2727.0,
+    "life_years": 30,
+    "name": "pb2011_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 12.4,
+     "low": 12.4,
+     "medium": 12.4
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 850.0,
+    "variable_om_gbp_mwh": 0.1
+   },
+   "coal": {
+    "commissioning": 2009,
+    "connection_uos_gbp_mw_yr": 6000.0,
+    "construction_gbp_kw": {
+     "high": 1687.5,
+     "low": 1687.5,
+     "medium": 1687.5
+    },
+    "construction_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "efficiency_gcv": 0.39971249999999997,
+    "fixed_om_gbp_mw_yr": 38000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 35040.0,
+     "low": 35040.0,
+     "medium": 35040.0
+    },
+    "insurance_gbp_mw_yr": 12000.0,
+    "life_years": 40,
+    "name": "mm2010_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 80.0,
+     "low": 80.0,
+     "medium": 80.0
+    },
+    "predev_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal_nox": null,
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 86.32298331927922,
+    "coal": 230.97478200130607,
+    "ocgt": 72.8736002489932
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 27.392999999999997,
+    "coal": 59.631399317406135,
+    "ocgt": 23.141
+   },
+   "ocgt": {
+    "commissioning": 2011,
+    "connection_uos_gbp_mw_yr": -2359.0,
+    "construction_gbp_kw": {
+     "high": 525.0,
+     "low": 525.0,
+     "medium": 525.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.36951898734177213,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 4000.0,
+     "low": 4000.0,
+     "medium": 4000.0
+    },
+    "insurance_gbp_mw_yr": 2500.0,
+    "life_years": 40,
+    "name": "pb2011_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 33.5,
+     "low": 33.5,
+     "medium": 33.5
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 100.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2011,
+    "coal": 2009,
+    "ocgt": 2011
+   },
+   "source_id": {
+    "ccgt": "pb2011-ccgt",
+    "coal": "mm2010-tableA3",
+    "ocgt": "pb2011-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 0.1,
+    "coal": 2.129692832764505,
+    "ocgt": 0.0
+   },
+   "year": 2011
+  },
+  "2012": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 3070.0,
+    "construction_gbp_kw": {
+     "high": 575.1,
+     "low": 575.1,
+     "medium": 575.1
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5292,
+    "fixed_om_gbp_mw_yr": 18884.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 14500.0,
+     "low": 14500.0,
+     "medium": 14500.0
+    },
+    "insurance_gbp_mw_yr": 2300.0,
+    "life_years": 30,
+    "name": "pb2012_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 12.4,
+     "low": 12.4,
+     "medium": 12.4
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 900.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 56.5,
+     "low": 56.5,
+     "medium": 56.5
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 0.30600000000000005,
+    "fixed_om_gbp_mw_yr": 240.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 5,
+    "name": "pb2012_scr",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 0.1,
+     "low": 0.1,
+     "medium": 0.1
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 988.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 77.44858900625644,
+    "coal": 199.23826689336934,
+    "ocgt": 70.29599359341623
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 24.254,
+    "coal": 41.913,
+    "ocgt": 26.774
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 1884.0,
+    "construction_gbp_kw": {
+     "high": 472.5,
+     "low": 472.5,
+     "medium": 472.5
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.315,
+    "fixed_om_gbp_mw_yr": 23000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 1890.0,
+    "life_years": 40,
+    "name": "pb2012_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 290.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "price_base": {
+    "ccgt": 2012,
+    "coal": 2012,
+    "coal_nox": 2012,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "pb2012-ccgt",
+    "coal": "pb2012-coal",
+    "coal_nox": "pb2012-scr",
+    "ocgt": "pb2012-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 0.0,
+    "coal": 1.0,
+    "ocgt": 0.0
+   },
+   "year": 2012
+  },
+  "2013": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 6842.0,
+    "construction_gbp_kw": {
+     "high": 569.0,
+     "low": 569.0,
+     "medium": 569.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5292,
+    "fixed_om_gbp_mw_yr": 21954.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17500.0,
+     "low": 17500.0,
+     "medium": 17500.0
+    },
+    "insurance_gbp_mw_yr": 1992.0,
+    "life_years": 25,
+    "name": "pb2013_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 12.42,
+     "low": 12.42,
+     "medium": 12.42
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 900.0,
+    "variable_om_gbp_mwh": 0.08
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 56.5,
+     "low": 56.5,
+     "medium": 56.5
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 0.30600000000000005,
+    "fixed_om_gbp_mw_yr": 240.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 5,
+    "name": "pb2012_scr",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 0.1,
+     "low": 0.1,
+     "medium": 0.1
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 988.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 88.88455563771241,
+    "coal": 203.80414384300906,
+    "ocgt": 44.56066915953402
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 31.493558333333336,
+    "coal": 42.87350625,
+    "ocgt": 14.605204166666667
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 3440.0,
+    "construction_gbp_kw": {
+     "high": 274.0,
+     "low": 274.0,
+     "medium": 274.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35100000000000003,
+    "fixed_om_gbp_mw_yr": 9879.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 959.0,
+    "life_years": 25,
+    "name": "pb2013_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 565.0,
+    "variable_om_gbp_mwh": 0.03
+   },
+   "price_base": {
+    "ccgt": 2012,
+    "coal": 2012,
+    "coal_nox": 2012,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "pb2013-ccgt",
+    "coal": "pb2012-coal",
+    "coal_nox": "pb2012-scr",
+    "ocgt": "pb2013-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 0.08183333333333334,
+    "coal": 1.0229166666666667,
+    "ocgt": 0.030687500000000003
+   },
+   "year": 2013
+  },
+  "2014": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 6842.0,
+    "construction_gbp_kw": {
+     "high": 569.0,
+     "low": 569.0,
+     "medium": 569.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5292,
+    "fixed_om_gbp_mw_yr": 21954.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17500.0,
+     "low": 17500.0,
+     "medium": 17500.0
+    },
+    "insurance_gbp_mw_yr": 1992.0,
+    "life_years": 25,
+    "name": "pb2013_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 12.42,
+     "low": 12.42,
+     "medium": 12.42
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 900.0,
+    "variable_om_gbp_mwh": 0.08
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 56.5,
+     "low": 56.5,
+     "medium": 56.5
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 0.30600000000000005,
+    "fixed_om_gbp_mw_yr": 240.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 5,
+    "name": "pb2012_scr",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 0.1,
+     "low": 0.1,
+     "medium": 0.1
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 988.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 90.15174889527653,
+    "coal": 206.7097019018707,
+    "ocgt": 45.19595364857014
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 31.942549999999997,
+    "coal": 43.484737499999994,
+    "ocgt": 14.813425
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 3440.0,
+    "construction_gbp_kw": {
+     "high": 274.0,
+     "low": 274.0,
+     "medium": 274.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35100000000000003,
+    "fixed_om_gbp_mw_yr": 9879.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 959.0,
+    "life_years": 25,
+    "name": "pb2013_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 565.0,
+    "variable_om_gbp_mwh": 0.03
+   },
+   "price_base": {
+    "ccgt": 2012,
+    "coal": 2012,
+    "coal_nox": 2012,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "pb2013-ccgt",
+    "coal": "pb2012-coal",
+    "coal_nox": "pb2012-scr",
+    "ocgt": "pb2013-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 0.083,
+    "coal": 1.0374999999999999,
+    "ocgt": 0.031124999999999996
+   },
+   "year": 2014
+  },
+  "2015": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 6842.0,
+    "construction_gbp_kw": {
+     "high": 569.0,
+     "low": 569.0,
+     "medium": 569.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.5292,
+    "fixed_om_gbp_mw_yr": 21954.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17500.0,
+     "low": 17500.0,
+     "medium": 17500.0
+    },
+    "insurance_gbp_mw_yr": 1992.0,
+    "life_years": 25,
+    "name": "pb2013_ccgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 12.42,
+     "low": 12.42,
+     "medium": 12.42
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 900.0,
+    "variable_om_gbp_mwh": 0.08
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 56.5,
+     "low": 56.5,
+     "medium": 56.5
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 0.30600000000000005,
+    "fixed_om_gbp_mw_yr": 240.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 5,
+    "name": "pb2012_scr",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 0.1,
+     "low": 0.1,
+     "medium": 0.1
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 988.0,
+    "variable_om_gbp_mwh": 0.0
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 90.51380411172342,
+    "coal": 207.5398613472597,
+    "ocgt": 45.37746350258047
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 32.07083333333333,
+    "coal": 43.65937499999999,
+    "ocgt": 14.872916666666667
+   },
+   "ocgt": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 3440.0,
+    "construction_gbp_kw": {
+     "high": 274.0,
+     "low": 274.0,
+     "medium": 274.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35100000000000003,
+    "fixed_om_gbp_mw_yr": 9879.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 9050.0,
+     "low": 9050.0,
+     "medium": 9050.0
+    },
+    "insurance_gbp_mw_yr": 959.0,
+    "life_years": 25,
+    "name": "pb2013_ocgt",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 21.299999999999997,
+     "low": 21.299999999999997,
+     "medium": 21.299999999999997
+    },
+    "predev_phasing": [
+     0.5,
+     0.5
+    ],
+    "size_mw": 565.0,
+    "variable_om_gbp_mwh": 0.03
+   },
+   "price_base": {
+    "ccgt": 2012,
+    "coal": 2012,
+    "coal_nox": 2012,
+    "ocgt": 2012
+   },
+   "source_id": {
+    "ccgt": "pb2013-ccgt",
+    "coal": "pb2012-coal",
+    "coal_nox": "pb2012-scr",
+    "ocgt": "pb2013-ocgt"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 0.08333333333333333,
+    "coal": 1.0416666666666667,
+    "ocgt": 0.03125
+   },
+   "year": 2015
+  },
+  "2016": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 3300.0,
+    "construction_gbp_kw": {
+     "high": 500.0,
+     "low": 500.0,
+     "medium": 500.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.5371235999999999,
+    "fixed_om_gbp_mw_yr": 12200.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 2100.0,
+    "life_years": 25,
+    "name": "EGC2016 CCGT H Class",
+    "net_load_factor": 0.9303999999999999,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.44,
+     0.44,
+     0.12
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 71.60125167101452,
+    "coal": 222.82084370628553,
+    "ocgt": 42.02914249101444
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 17.847389558232933,
+    "coal": 44.09596875,
+    "ocgt": 8.315261044176706
+   },
+   "ocgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 2400.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35182494,
+    "fixed_om_gbp_mw_yr": 4600.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "EGC2016 OCGT 600MW 500 hr",
+    "net_load_factor": 0.05503196347031965,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.556,
+     0.444
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "price_base": {
+    "ccgt": 2014,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2014
+   },
+   "source_id": {
+    "ccgt": "beis-egc2016-table19",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2016-table19"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 3.0421686746987953,
+    "coal": 1.863328313253012,
+    "ocgt": 3.0421686746987953
+   },
+   "year": 2016
+  },
+  "2017": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 3300.0,
+    "construction_gbp_kw": {
+     "high": 500.0,
+     "low": 500.0,
+     "medium": 500.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.5371235999999999,
+    "fixed_om_gbp_mw_yr": 12200.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 2100.0,
+    "life_years": 25,
+    "name": "EGC2016 CCGT H Class",
+    "net_load_factor": 0.9303999999999999,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.44,
+     0.44,
+     0.12
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 73.44445220908024,
+    "coal": 228.55682582149683,
+    "ocgt": 43.1110808125653
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 18.30682730923695,
+    "coal": 45.231112499999995,
+    "ocgt": 8.529317269076305
+   },
+   "ocgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 2400.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35182494,
+    "fixed_om_gbp_mw_yr": 4600.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "EGC2016 OCGT 600MW 500 hr",
+    "net_load_factor": 0.05503196347031965,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.556,
+     0.444
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "price_base": {
+    "ccgt": 2014,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2014
+   },
+   "source_id": {
+    "ccgt": "beis-egc2016-table19",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2016-table19"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 3.120481927710843,
+    "coal": 1.9112951807228915,
+    "ocgt": 3.120481927710843
+   },
+   "year": 2017
+  },
+  "2018": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 3300.0,
+    "construction_gbp_kw": {
+     "high": 500.0,
+     "low": 500.0,
+     "medium": 500.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.5371235999999999,
+    "fixed_om_gbp_mw_yr": 12200.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 2100.0,
+    "life_years": 25,
+    "name": "EGC2016 CCGT H Class",
+    "net_load_factor": 0.9303999999999999,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.44,
+     0.44,
+     0.12
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 75.14586809037168,
+    "coal": 233.85157854323035,
+    "ocgt": 44.109793109381485
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 18.73092369477912,
+    "coal": 46.27893749999999,
+    "ocgt": 8.726907630522089
+   },
+   "ocgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 2400.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35182494,
+    "fixed_om_gbp_mw_yr": 4600.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "EGC2016 OCGT 600MW 500 hr",
+    "net_load_factor": 0.05503196347031965,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.556,
+     0.444
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "price_base": {
+    "ccgt": 2014,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2014
+   },
+   "source_id": {
+    "ccgt": "beis-egc2016-table19",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2016-table19"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 3.1927710843373496,
+    "coal": 1.9555722891566267,
+    "ocgt": 3.1927710843373496
+   },
+   "year": 2018
+  },
+  "2019": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 3300.0,
+    "construction_gbp_kw": {
+     "high": 500.0,
+     "low": 500.0,
+     "medium": 500.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.5371235999999999,
+    "fixed_om_gbp_mw_yr": 12200.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 2100.0,
+    "life_years": 25,
+    "name": "EGC2016 CCGT H Class",
+    "net_load_factor": 0.9303999999999999,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.44,
+     0.44,
+     0.12
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 76.42193000134024,
+    "coal": 237.82264308453048,
+    "ocgt": 44.858827331993616
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 19.048995983935747,
+    "coal": 47.06480625,
+    "ocgt": 8.875100401606426
+   },
+   "ocgt": {
+    "commissioning": 2018,
+    "connection_uos_gbp_mw_yr": 2400.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35182494,
+    "fixed_om_gbp_mw_yr": 4600.0,
+    "hurdle": {
+     "high": 0.078,
+     "low": 0.078,
+     "medium": 0.078
+    },
+    "infrastructure_gbp_k": {
+     "high": 15100.0,
+     "low": 15100.0,
+     "medium": 15100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "EGC2016 OCGT 600MW 500 hr",
+    "net_load_factor": 0.05503196347031965,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.556,
+     0.444
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 3.0
+   },
+   "price_base": {
+    "ccgt": 2014,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2014
+   },
+   "source_id": {
+    "ccgt": "beis-egc2016-table19",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2016-table19"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 3.246987951807229,
+    "coal": 1.9887801204819278,
+    "ocgt": 3.246987951807229
+   },
+   "year": 2019
+  },
+  "2020": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3500.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 13100.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 2200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.4347826086956522,
+     0.5652173913043478
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 82.24760338887016,
+    "coal": 240.24940474865838,
+    "ocgt": 40.9627414098775
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 19.314339622641512,
+    "coal": 47.545059375,
+    "ocgt": 8.835283018867925
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2500.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 4900.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.5555555555555556,
+     0.4444444444444444
+    ],
+    "size_mw": 625.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "price_base": {
+    "ccgt": 2018,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2018
+   },
+   "source_id": {
+    "ccgt": "beis-egc2020-keydata",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2020-keydata"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 4.109433962264151,
+    "coal": 2.009073795180723,
+    "ocgt": 4.109433962264151
+   },
+   "year": 2020
+  },
+  "2021": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3500.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 13100.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 2200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.4347826086956522,
+     0.5652173913043478
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 84.28680016710662,
+    "coal": 246.20600156060854,
+    "ocgt": 41.978346568800085
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 19.79320754716981,
+    "coal": 48.723862499999996,
+    "ocgt": 9.054339622641509
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2500.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 4900.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.5555555555555556,
+     0.4444444444444444
+    ],
+    "size_mw": 625.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "price_base": {
+    "ccgt": 2018,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2018
+   },
+   "source_id": {
+    "ccgt": "beis-egc2020-keydata",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2020-keydata"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 4.211320754716981,
+    "coal": 2.0588855421686745,
+    "ocgt": 4.211320754716981
+   },
+   "year": 2021
+  },
+  "2022": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3500.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 13100.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 2200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.4347826086956522,
+     0.5652173913043478
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 91.00859695462678,
+    "coal": 265.84070957037034,
+    "ocgt": 45.32608209265601
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 21.371698113207547,
+    "coal": 52.609546875,
+    "ocgt": 9.776415094339622
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2500.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 4900.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 16100.0,
+     "low": 16100.0,
+     "medium": 16100.0
+    },
+    "insurance_gbp_mw_yr": 1200.0,
+    "life_years": 25,
+    "name": "s18d-BEIS_EGC2020_KeyData.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.5555555555555556,
+     0.4444444444444444
+    ],
+    "size_mw": 625.0,
+    "variable_om_gbp_mwh": 4.0
+   },
+   "price_base": {
+    "ccgt": 2018,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2018
+   },
+   "source_id": {
+    "ccgt": "beis-egc2020-keydata",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "beis-egc2020-keydata"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 4.547169811320755,
+    "coal": 2.2230798192771086,
+    "ocgt": 4.547169811320755
+   },
+   "year": 2022
+  },
+  "2023": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3800.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 14000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.43,
+     0.57
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 93.97818553266093,
+    "coal": 283.71050000622097,
+    "ocgt": 46.835589470628584
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 23.27706093189964,
+    "coal": 56.14595624999999,
+    "ocgt": 10.601433691756272
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2700.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 5200.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 1300.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.56,
+     0.44
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "price_base": {
+    "ccgt": 2021,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2021
+   },
+   "source_id": {
+    "ccgt": "desnz-egc2023-annexA",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "desnz-egc2023-annexA"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.304659498207885,
+    "coal": 2.372515060240964,
+    "ocgt": 1.1523297491039426
+   },
+   "year": 2023
+  },
+  "2024": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3800.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 14000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.43,
+     0.57
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 97.1205354377188,
+    "coal": 293.19693196599354,
+    "ocgt": 48.40163173131057
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 24.05537634408602,
+    "coal": 58.023309375,
+    "ocgt": 10.955913978494625
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2700.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 5200.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 1300.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.56,
+     0.44
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "price_base": {
+    "ccgt": 2021,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2021
+   },
+   "source_id": {
+    "ccgt": "desnz-egc2023-annexA",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "desnz-egc2023-annexA"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.381720430107527,
+    "coal": 2.4518448795180725,
+    "ocgt": 1.1908602150537635
+   },
+   "year": 2024
+  },
+  "2025": {
+   "basis": {
+    "ccgt": "measured",
+    "coal": "estimated",
+    "ocgt": "measured"
+   },
+   "ccgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 3800.0,
+    "construction_gbp_kw": {
+     "high": 600.0,
+     "low": 600.0,
+     "medium": 600.0
+    },
+    "construction_phasing": [
+     0.4,
+     0.4,
+     0.2
+    ],
+    "efficiency_gcv": 0.53,
+    "fixed_om_gbp_mw_yr": 14000.0,
+    "hurdle": {
+     "high": 0.075,
+     "low": 0.075,
+     "medium": 0.075
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx CCGT H Class",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 10.0,
+     "low": 10.0,
+     "medium": 10.0
+    },
+    "predev_phasing": [
+     0.43,
+     0.57
+    ],
+    "size_mw": 1200.0,
+    "variable_om_gbp_mwh": 2.0
+   },
+   "coal": {
+    "commissioning": 2012,
+    "connection_uos_gbp_mw_yr": 4513.0,
+    "construction_gbp_kw": {
+     "high": 1600.0,
+     "low": 1600.0,
+     "medium": 1600.0
+    },
+    "construction_phasing": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "efficiency_gcv": 0.418,
+    "fixed_om_gbp_mw_yr": 35000.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 7500.0,
+     "low": 7500.0,
+     "medium": 7500.0
+    },
+    "insurance_gbp_mw_yr": 2400.0,
+    "life_years": 35,
+    "name": "pb2012_coal",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 20.2,
+     "low": 20.2,
+     "medium": 20.2
+    },
+    "predev_phasing": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "size_mw": 1600.0,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "coal_nox": {
+    "commissioning": 2014,
+    "connection_uos_gbp_mw_yr": 0.0,
+    "construction_gbp_kw": {
+     "high": 125.0,
+     "low": 125.0,
+     "medium": 125.0
+    },
+    "construction_phasing": [
+     1.0
+    ],
+    "efficiency_gcv": 1.0,
+    "fixed_om_gbp_mw_yr": 0.0,
+    "hurdle": {
+     "high": 0.082,
+     "low": 0.082,
+     "medium": 0.082
+    },
+    "infrastructure_gbp_k": {
+     "high": 0.0,
+     "low": 0.0,
+     "medium": 0.0
+    },
+    "insurance_gbp_mw_yr": 0.0,
+    "life_years": 15,
+    "name": "lf2016_coal_nox",
+    "net_load_factor": 0.93,
+    "predev_gbp_kw": {
+     "high": 6.26,
+     "low": 6.26,
+     "medium": 6.26
+    },
+    "predev_phasing": [
+     1.0
+    ],
+    "size_mw": 1000.0,
+    "variable_om_gbp_mwh": 0.8
+   },
+   "cost_case": "medium",
+   "fixed_gbp_kw_yr": {
+    "ccgt": 100.84750858092697,
+    "coal": 304.44828149967725,
+    "ocgt": 50.25903069165432
+   },
+   "keep_open_gbp_kw_yr": {
+    "ccgt": 24.978494623655916,
+    "coal": 60.249937499999994,
+    "ocgt": 11.376344086021506
+   },
+   "ocgt": {
+    "commissioning": 2025,
+    "connection_uos_gbp_mw_yr": 2700.0,
+    "construction_gbp_kw": {
+     "high": 300.0,
+     "low": 300.0,
+     "medium": 300.0
+    },
+    "construction_phasing": [
+     0.5,
+     0.5
+    ],
+    "efficiency_gcv": 0.35,
+    "fixed_om_gbp_mw_yr": 5200.0,
+    "hurdle": {
+     "high": 0.071,
+     "low": 0.071,
+     "medium": 0.071
+    },
+    "infrastructure_gbp_k": {
+     "high": 17300.0,
+     "low": 17300.0,
+     "medium": 17300.0
+    },
+    "insurance_gbp_mw_yr": 1300.0,
+    "life_years": 25,
+    "name": "s18d-EGC2023_AnnexA.xlsx OCGT 600MW 500 hr",
+    "net_load_factor": 0.06,
+    "predev_gbp_kw": {
+     "high": 20.0,
+     "low": 20.0,
+     "medium": 20.0
+    },
+    "predev_phasing": [
+     0.56,
+     0.44
+    ],
+    "size_mw": 625.1053333333333,
+    "variable_om_gbp_mwh": 1.0
+   },
+   "price_base": {
+    "ccgt": 2021,
+    "coal": 2012,
+    "coal_nox": 2014,
+    "ocgt": 2021
+   },
+   "source_id": {
+    "ccgt": "desnz-egc2023-annexA",
+    "coal": "pb2012-coal",
+    "coal_nox": "lf2016-coal-nox",
+    "ocgt": "desnz-egc2023-annexA"
+   },
+   "vom_gbp_mwh": {
+    "ccgt": 2.4731182795698925,
+    "coal": 2.545933734939759,
+    "ocgt": 1.2365591397849462
+   },
+   "year": 2025
+  }
+ }
+}

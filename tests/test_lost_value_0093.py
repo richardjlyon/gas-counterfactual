@@ -1,7 +1,7 @@
 """Lost value in the release (0080-0085), quoted for 2002-24 with 2025 apart (0093), with 0081 re-ruled
 as option 2 (non-household central -0.520). Literals on v4-s35 inputs (2024 prices, £bn).
 
-Card [internal ticket] item 5 (21 Oct 2026): the literals first came from reports-programme
+Card t_6c0411d4 item 5 (21 Oct 2026): the literals first came from reports-programme
 b-items-calc/l0081_alternatives.json, whose price rise was GAP / (TOTAL_GO + S1_TOTAL); TOTAL_GO already holds the
 same-in-both block, so that counted it twice. The price rise is now the gap over the whole bill counted once (0082),
 and the literals are re-pinned from work/v1.1-lost-value/before_after.py, which sums the bill lines itself (old value

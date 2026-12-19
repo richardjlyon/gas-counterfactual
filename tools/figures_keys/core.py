@@ -229,7 +229,7 @@ DECLARED = {
                                     {"name": "gap_per_household_gbp", "source": "gap[y].per_household_real"},
                                     {"name": "carbon_gbp_bn", "source": "bills[y].nz1c"},
                                     {"name": "ccl_gbp_bn", "source": "NZ8"},
-                                    # v4-s41 (decision 0184, card [internal ticket]): per MWh billed, R19 (a) volume
+                                    # v4-s41 (decision 0184, card t_ad7dadc5): per MWh billed, R19 (a) volume
                                     {"name": "nz_bill_gbp_per_mwh",
                                      "source": "bills[y].totals.nz_real (2024 prices) x 1,000 / years[y].volume_twh",
                                      "units": "£/MWh, 2024 prices"},
@@ -242,6 +242,11 @@ DECLARED = {
 
 
 def values(run: dict) -> dict:
+    DECLARED["firm_capacity_nz_gw_2024"] = _m(
+        ("Net-zero Britain's Capacity Market obligation only, 2024 (excludes CM-ineligible CfD/RO capacity)"
+         if "pre_crisis_v48" in run else "Net-zero Britain's firm capacity, 2024"),
+        "firm_capacity[2024].netzero_gw", units="GW", basis="measured", **_Y24,
+    )
     gap = run["gap"]
     wf = {k: _bn(run, sum(_step_m(y, run, ls) for y in Y02_24)) for k, (_, ls) in WF_STEPS.items()}
     wf |= {k: _bn(run, sum(_line_m(y, run, i) for y in Y02_24 for i in ls)) for k, (_, ls) in WF_LINES.items()}
@@ -302,7 +307,7 @@ def values(run: dict) -> dict:
          "carbon_gbp_bn": _bn(run, b[y]["nz1c"]["national_gbp_m_real"]),
          "ccl_gbp_bn": _bn(run, _line_m(y, run, "NZ8"))}
         for y in Y02_24 + ["2025"]]
-    # v4-s41 (decision 0184, card [internal ticket]): the actual bill and the road's bill per MWh billed, from the same
+    # v4-s41 (decision 0184, card t_ad7dadc5): the actual bill and the road's bill per MWh billed, from the same
     # unrounded bills over the billed volume V (years[y].volume_twh; R19 (a), decision 0163). £bn x 1,000 / TWh.
     vol = {str(r["year"]): r["volume_twh"] for r in run["years"]}
     for r in wf["table_results_by_year"]:

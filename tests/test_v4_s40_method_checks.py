@@ -1,10 +1,10 @@
 """v4-s40 item 9 (step-3 sheet item 9 (a); decision 0175, Richard Lyon 23 Oct 2026, "Yes." at 06:13:51 UTC to the
-chief-executive's five-point question, verified first-hand on card [internal ticket]): wire and export the ruled checks
+chief-executive's five-point question, verified first-hand on card t_3fa29312): wire and export the ruled checks
 outside the range, with keys.
 
 The rows are `bills.V11_COAL_ROWS` (decision 0163 R4 (b), R6 (a), R17 (a); 0166 item 4): kept coal paid the Capacity
 Market rate from 2014, the £81/kW per five years life extension, the three closures-by-class rows and coal-hours
-reading (ii). To v4-s39 they were defined but no export traversed them (review [internal ticket] item 9). The run file gets a
+reading (ii). To v4-s39 they were defined but no export traversed them (review t_3773b61e item 9). The run file gets a
 fourth `one_at_a_time` group, `method_checks`; each row gets a printed key and a change key, and no range key reads
 the group, so none can set an end of the range.
 

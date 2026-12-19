@@ -1,0 +1,120 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.15/site-packages/pymupdf/__init__.py:470
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/pymupdf/__init__.py:470: DeprecationWarning: 'typing.ByteString' and 'collections.abc.ByteString' are deprecated and slated for removal in Python 3.17
+    ByteString = typing.ByteString
+
+tests/test_bills.py: 2 warnings
+tests/test_breakeven.py: 1 warning
+tests/test_carbon.py: 2 warnings
+tests/test_carbon_v4.py: 2 warnings
+tests/test_export.py: 3 warnings
+tests/test_export_v4.py: 1 warning
+tests/test_gen_nz_charge_0167.py: 4 warnings
+tests/test_hh_conservation.py: 1 warning
+tests/test_household_bill.py: 1 warning
+tests/test_ic_contracted_0057.py: 10 warnings
+tests/test_ied_existing_coal.py: 1 warning
+tests/test_moe_applied_mean_m9.py: 4 warnings
+tests/test_moe_crisis_0069.py: 1 warning
+tests/test_rb11_m7_marginal_carbon.py: 3 warnings
+tests/test_rb11_m8_hh_pricing.py: 1 warning
+tests/test_ro_mutualisation.py: 2 warnings
+tests/test_s30_household_basis.py: 2 warnings
+tests/test_s37_0144.py: 4 warnings
+tests/test_staircase.py: 1 warning
+tests/test_station_load_0059.py: 2 warnings
+tests/test_today.py: 2 warnings
+tests/test_v11_held_rows.py: 2 warnings
+tests/test_v11_m2_closure_test.py: 14 warnings
+tests/test_v11_m3_kept_coal_pay.py: 8 warnings
+tests/test_v11_m4_filter_vom.py: 3 warnings
+tests/test_v11_m5_life_extension.py: 3 warnings
+tests/test_v4_s40_coal_ceiling.py: 1 warning
+tests/test_v4_s40_m3_road_margin.py: 1 warning
+tests/test_validate.py: 2 warnings
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+    warn("Workbook contains no default style, apply openpyxl's default")
+
+tests/test_bills.py: 2 warnings
+tests/test_breakeven.py: 2 warnings
+tests/test_cost_register_0168.py: 1 warning
+tests/test_export.py: 9 warnings
+tests/test_sensitivity.py: 2 warnings
+tests/test_staircase.py: 14 warnings
+tests/test_system_costs.py: 3 warnings
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Sparkline Group extension is not supported and will be removed
+    warn(msg)
+
+tests/test_breakeven.py::test_fit_reproduced_by_independent_closed_form[False]
+tests/test_export.py::test_headline_is_actual_minus_step_1_for_every_gas_power_choice
+tests/test_ofgem_transcription.py::test_period_count
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Data Validation extension is not supported and will be removed
+    warn(msg)
+
+tests/test_export_v4.py::test_payload_has_every_spec13_block
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: Quarter!#REF!,Quarter!$A:$A,Quarter!#REF!.
+    warn(f"Print area cannot be set to Defined name: {defn.value}.")
+
+tests/test_export_v4.py::test_cli_runs_the_imported_module_so_run_file_blocks_register
+  <frozen runpy>:129: RuntimeWarning: 'gascf.export_v4' found in sys.modules after import of package 'gascf', but prior to execution of 'gascf.export_v4'; this may result in unpredictable behaviour
+
+tests/test_workbook_cache.py::test_a_changed_value_is_read_again
+tests/test_workbook_cache.py::test_a_broken_ecr_layout_fires_its_guard_after_a_good_read
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Slicer List extension is not supported and will be removed
+    warn(msg)
+
+tests/test_workbook_cache.py::test_a_changed_value_is_read_again
+tests/test_workbook_cache.py::test_a_broken_ecr_layout_fires_its_guard_after_a_good_read
+  /Users/rjl/.gemini/antigravity/scratch/pre-crisis-rebuild/model-gas-counterfactual/.venv/lib/python3.15/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+    warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2558 passed, 132 warnings in 2379.30s (0:39:39)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

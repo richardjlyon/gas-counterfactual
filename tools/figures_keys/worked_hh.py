@@ -73,7 +73,7 @@ DECLARED = {
         "outturn (decision 0164, M9 B)", "fleet[2022].moe.shao_mean_gbp_mwh (time mean; read only where moe.rule is 'shao')",
         "£/MWh, cash",
         period="2022", estimate_label="modelled (engine value), not sourced (E2)"),
-    # R26 / R123 (research-director, card [internal ticket]): the same for 2021 and 2023, beside the 2022 key, same basis.
+    # R26 / R123 (research-director, card t_6c0411d4): the same for 2021 and 2023, beside the 2022 key, same basis.
     **{f"shao_uplift_{y}_gbp_mwh": _m(
         f"Merit-order uplift in {y}, time-mean, modelled: this paper's estimate using the method of Shao and "
         "others (2022) (their coefficients, wind and solar), applied by the engine; not a figure published by "

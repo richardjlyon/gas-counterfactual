@@ -3,7 +3,7 @@
 2024 half-hours, named as what it is: "Elexon market index price", never "day-ahead".
 
 Expected values are the analyst's own reading of Elexon's API, saved separately (outside-data-survey.md, card
-[internal ticket]; files elexon-bmrs-mid-2024-01-15.json and -2024-08-15.json): 15 Jan 2024 SP 25 = 78.10 and
+t_725802a8; files elexon-bmrs-mid-2024-01-15.json and -2024-08-15.json): 15 Jan 2024 SP 25 = 78.10 and
 15 Aug 2024 SP 21 = 18.86 £/MWh, cash."""
 from __future__ import annotations
 

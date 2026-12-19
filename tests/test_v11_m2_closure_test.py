@@ -1,4 +1,4 @@
-"""RB v1.1 M2 tests (card [internal ticket]; decision 0163, R1 (a) + R2 (a) + R3 (a), Richard Lyon, 21 Oct 2026, as relayed:
+"""RB v1.1 M2 tests (card t_fa6c8885; decision 0163, R1 (a) + R2 (a) + R3 (a), Richard Lyon, 21 Oct 2026, as relayed:
 "Agree. Next."): the closure test for the 9 'mixed' closures at the road's own coal load factor, repeated until the
 closure list stops changing.
 
@@ -71,7 +71,7 @@ def test_cottam_2018_at_the_roads_load_factor_hand_worked():
 
 
 def test_carbon_hook_adds_its_charge_per_mwh_of_output():
-    """The carbon rows ([internal ticket], R12 (a)) use this same test: their carbon terms enter as £ per MWh of the
+    """The carbon rows (t_bc895a69, R12 (a)) use this same test: their carbon terms enter as £ per MWh of the
     station's output at the road's load factor."""
     a = CT.station_margin("Longannet", 2015, 0.6)
     b = CT.station_margin("Longannet", 2015, 0.6, extra_gbp_mwh=-5.0)
@@ -156,7 +156,7 @@ def test_in_the_engine_cottam_runs_to_the_tnp_end_on_the_road():
 
 @pytest.fixture(autouse=True)
 def _stored_test_basis(monkeypatch):
-    """v4-s39 (card [internal ticket]): the stored s24/s28/s37 margin tests were worked with carbon at gas intensity (M7
+    """v4-s39 (card t_a6fd25b7): the stored s24/s28/s37 margin tests were worked with carbon at gas intensity (M7
     'gas', v4-s38) on the register's MW; under the v4-s39 defaults (M7 merit order, 0167; edition MW, C-009) the
     margins move. These tests reproduce the stored files, so they set that basis explicitly."""
     from gascf import bills as B
