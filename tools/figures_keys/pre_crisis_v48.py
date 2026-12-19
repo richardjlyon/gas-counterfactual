@@ -39,11 +39,11 @@ _SPECS = {
         "Gross non-power gas bill increase under 2022-23 NW Europe LNG bottleneck (e_s = 0, e = 0.169 in 2022-23), 2002-24",
         "non_power_gas.lng_bottleneck_2022_23.gross_2002_24_gbp_bn_real", basis="estimated"),
     "whole_energy_bill_lng_bottleneck_2022_24_gbp_bn": _m(
-        "Whole GB energy bill gap with 2022-23 LNG bottleneck (e = 0.169 on non-power gas in 2022-23), 2002-24",
-        "headline - non_power_gas.lng_bottleneck_2022_23.gross_2002_24", basis="estimated"),
+        "Whole GB energy bill gap with 2022-23 LNG bottleneck (e = 0.169 applied consistently to power-station and non-power gas in 2022-23), 2002-24",
+        "pre_crisis_v49.lng_bottleneck_consistent.whole_energy_bill_2002_24_real_bn", basis="estimated"),
     "whole_energy_bill_lng_bottleneck_2022_gbp_bn": _m(
-        "Whole GB energy bill gap in 2022 with 2022-23 LNG bottleneck (e = 0.169 on non-power gas)",
-        "gap[2022] - non_power_gas.lng_bottleneck_2022_23.gross_2022", basis="estimated", period="2022"),
+        "Whole GB energy bill gap in 2022 with 2022-23 LNG bottleneck (e = 0.169 applied consistently to power-station and non-power gas)",
+        "pre_crisis_v49.lng_bottleneck_consistent.whole_energy_bill_2022_real_bn", basis="estimated", period="2022"),
     # Ruling D3: UK-unilateral scenario, EU ETS / UK ETS / CPS breakdown, and HMRC EGL / welfare reconciliation
     "uk_unilateral_policy_2002_24_gbp_bn": _m(
         "Co-equal UK-unilateral policy scenario (EU ETS 2005-2020 retained in both worlds; UK CPS + UK ETS removed), "
@@ -72,8 +72,8 @@ _SPECS = {
         "headline - NZ1c_tax - wf_vat - egl - npg_net", basis="estimated"),
     # Ruling D4: Multi-parameter Combined Scenario Range
     "headline_combined_low_gbp_bn": _m(
-        "Combined scenario low bound (coherent joint downside build: actual closures, no gen_nz_charge, RPI-X grid, "
-        "NAO max balancing, high margin), 2002-24", "pre_crisis_v48.combined_range.low.headline_2002_24_real_bn"),
+        "Combined scenario low bound (coherent joint downside build: actual closures, no gen_nz_charge, kept_price=actual, "
+        "RPI-X grid, NAO max balancing, high margin), 2002-24", "pre_crisis_v48.combined_range.low.headline_2002_24_real_bn"),
     "headline_combined_high_gbp_bn": _m(
         "Combined scenario high bound (coherent joint upside build: Krichene 1974-2004 feedback, full CM, low renewal, "
         "high balancing, cash-frozen 2001 CCL/OTR, low margin), 2002-24",
@@ -114,6 +114,10 @@ def values(run: dict) -> dict:
     npg_net = npg_keys.values(run)["npg_estimate_2002_24_central_gbp_bn"]
     welfare = elec_02_24 - cv["carbon_price_receipts_2002_24_gbp_bn"] - cv["wf_vat_gbp_bn"] - egl_23_24 - npg_net
 
+    lng49 = (run.get("pre_crisis_v49") or {}).get("lng_bottleneck_consistent")
+    web_lng_02_24 = bn(lng49["whole_energy_bill_2002_24_real_bn"]) if lng49 else elec_02_24 - lng_gross_02_24
+    web_lng_22 = bn(lng49["whole_energy_bill_2022_real_bn"]) if lng49 else gap_y["2022"] - lng_gross_22
+
     return {
         "whole_energy_bill_2002_24_gbp_bn": sum(web_y.values()),
         "whole_energy_bill_2022_gbp_bn": web_y["2022"],
@@ -121,8 +125,8 @@ def values(run: dict) -> dict:
         "whole_energy_bill_2025p_gbp_bn": gap_25 - npg_g_25,
         "whole_energy_bill_negative_years": [int(y) for y in Y02_24 if web_y[y] < 0],
         "npg_lng_bottleneck_2022_23_gross_2002_24_gbp_bn": lng_gross_02_24,
-        "whole_energy_bill_lng_bottleneck_2022_24_gbp_bn": elec_02_24 - lng_gross_02_24,
-        "whole_energy_bill_lng_bottleneck_2022_gbp_bn": gap_y["2022"] - lng_gross_22,
+        "whole_energy_bill_lng_bottleneck_2022_24_gbp_bn": web_lng_02_24,
+        "whole_energy_bill_lng_bottleneck_2022_gbp_bn": web_lng_22,
         "uk_unilateral_policy_2002_24_gbp_bn": bn(uk_u["headline_2002_24_real_bn"]),
         "uk_unilateral_policy_whole_energy_bill_2002_24_gbp_bn": bn(uk_u["whole_energy_bill_2002_24_real_bn"]),
         "uk_unilateral_policy_change_gbp_bn": bn(uk_u["change_vs_central_2002_24_real_bn"]),

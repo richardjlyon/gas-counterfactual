@@ -153,11 +153,15 @@ def coal_share(y: int, m: int, meth: str) -> float:
 
 
 def c_marg_monthly(eta_ccgt: dict[int, float], years: range, meth: str | None = None,
-                   exclude_eu_ets: bool = False) -> dict:
+                   exclude_eu_ets: bool = False, passthrough: float = 1.0) -> dict:
     """As `carbon.c_marg_monthly`, with carbon at the marginal plant's intensity from Jan 2009 under `meth`.
     When `exclude_eu_ets=True` (v4-s48 Ruling D3 `uk_unilateral_policy`), EU ETS 2005-2020 is retained in both
-    worlds so only UK CPS (2013-2020) and UK ETS + CPS (2021+) enter the carbon gap."""
+    worlds so only UK CPS (2013-2020) and UK ETS + CPS (2021+) enter the carbon gap.
+    `passthrough` (v4-s49 M-6; default 1.0) scales the carbon pass-through into wholesale electricity prices
+    (e.g. 0.80 for the 80% carbon pass-through sensitivity)."""
     from gascf import fossil_like_for_like as L
+    if not 0.0 <= passthrough <= 1.5:
+        raise ValueError(f"carbon passthrough {passthrough!r} out of range")
     meth = meth or method()
     base = carbon.c_marg_monthly(eta_ccgt, years)
     out = {}
@@ -168,15 +172,15 @@ def c_marg_monthly(eta_ccgt: dict[int, float], years: range, meth: str | None = 
         alw = 0.0 if (exclude_eu_ets and y <= 2020) else row["allowance_gbp_t"]
         eg = eta_ccgt[y] / 100
         ec = L._eta_dukes("coal", y) if w else eg
-        if meth == "gas" and not exclude_eu_ets:
+        if meth == "gas" and not exclude_eu_ets and passthrough == 1.0:
             out[k] = row
             continue
-        v = blended_c_marg(alw, d, ec, eg, w)
+        v = blended_c_marg(alw, d, ec, eg, w) * passthrough
         alw_mwh = (w * (alw * carbon.co2_t_per_mwh_coal() / ec)
-                   + (1.0 - w) * (alw * carbon.CO2_T_PER_MWH_GAS_GCV / eg))
+                   + (1.0 - w) * (alw * carbon.CO2_T_PER_MWH_GAS_GCV / eg)) * passthrough
         cps_mwh = (w * (carbon.cps_gbp_per_mwh_coal(d) / ec)
-                   + (1.0 - w) * (carbon.cps_gas_or_zero(d) / eg))
-        extra = {"coal_marginal_share": w, "m7_method": meth,
+                   + (1.0 - w) * (carbon.cps_gas_or_zero(d) / eg)) * passthrough
+        extra = {"coal_marginal_share": w, "m7_method": meth, "carbon_passthrough": passthrough,
                  "allowance_gbp_mwh": alw_mwh, "cps_gbp_mwh": cps_mwh,
                  "eu_ets_gbp_mwh": alw_mwh if y <= 2020 else 0.0,
                  "uk_ets_gbp_mwh": alw_mwh if y >= 2021 else 0.0}

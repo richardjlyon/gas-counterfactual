@@ -214,13 +214,13 @@ def test_central_unchanged_and_applied_uplift_is_shao_every_year(central):
     # work/aios-harness-311/repin_moe_s47.py on this seam: the central build less the same build on the setting's
     # earlier value (go5_stations_share="whole"), which gives the s43 pin exactly; it moves 2016-25 only (net nil in
     # 2010-15) and refuses if the uplift on actual or kept output moves. The assertions below are unchanged.
-    pin = json.loads((ROOT / "tests/fixtures/moe_crisis_central_s48.json").read_text())
+    pin = json.loads((ROOT / "tests/fixtures/moe_crisis_central_s49.json").read_text())
     from gascf import bills as B
     for y in B.YEARS:
         gap0, moe, moe_k = pre[str(y)]
         parts = pin["moves_from_pre18_gbp_m"][str(y)]
         assert sorted(parts) == ["0110_1_8", "0133", "0144", "03_0088", "09_B4", "10_F1", "12_0044", "26_0097",
-                                 "s39", "s40", "s42", "s43", "s47", "s48"], y
+                                 "s39", "s40", "s42", "s43", "s47", "s48", "s49"], y
         assert pin["gap_gbp_m"][str(y)] - gap0 == pytest.approx(sum(parts.values()), abs=1e-5), y
         assert central[y]["totals"]["gap_gbp_m"] == pytest.approx(pin["gap_gbp_m"][str(y)], abs=1e-9), y
         f = central[y]["fleet"]

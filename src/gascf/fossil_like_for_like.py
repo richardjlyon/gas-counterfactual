@@ -91,11 +91,13 @@ RAW = ROOT / "data/raw"
 NESO_MIX = RAW / "neso_s22/s22-df_fuel_ckan.csv"        # NESO Historic generation mix (CKAN)
 SHAO_PDF = RAW / "papers/s22-Shao_etal_2022_RO_wind_merit_order.pdf"
 DUKES_57 = ff.DUKES_57
+DUKES_58 = RAW / "dukes/DUKES_5.8.xlsx"
 DUKES_511 = ff.DUKES_511
 
 SRC_MIX = "neso-historic-generation-mix-df_fuel_ckan"
 SRC_SHAO = "shao-chen-li-liu-2022-ro-wind-merit-order"
 SRC_57 = "desnz-dukes-5.7"
+SRC_58 = "desnz-dukes-5.8"
 SRC_511 = "desnz-dukes-5.11"
 
 MOE_RULES = ("larger", "smaller", "model", "shao", "none")
@@ -1558,9 +1560,41 @@ def gb_gas_demand_twh() -> dict[int, float]:
     return {y: float(r[j]) / 1e3 for j, y in yrs.items() if isinstance(r[j], (int, float))}
 
 
+LNG_BOTTLENECK_YEARS = (2022, 2023)
+E_LNG_BOTTLENECK_2022_23 = 0.169   # v4-s49 M-16: Albrizio demand-only (e_s = 0) during 2022-23 NW Europe LNG bottleneck
+
+
 @lru_cache(maxsize=None)
-def actual_power_gas_burn_twh(year: int) -> float:
-    """Actual gas burnt by major power producers, TWh: DUKES 5.6.A 'Fuel used in generation'."""
+def _dukes58_gas_capacity() -> dict[str, dict[int, float]]:
+    """DUKES 2026 Table 5.8.A Major Power Producer 'Gas fired' capacity (MW) by country
+    (England and Wales, Scotland, Northern Ireland)."""
+    rows = list(openpyxl.load_workbook(DUKES_58, read_only=True, data_only=True)["5.8"].iter_rows(values_only=True))
+    t = next(i for i, r in enumerate(rows) if r[0] and str(r[0]).startswith("Table 5.8.A"))
+    hdr = rows[t + 1]
+    yrs = {int(str(h)[:4]): j for j, h in enumerate(hdr) if h is not None and str(h)[:4].isdigit()}
+    out: dict[str, dict[int, float]] = {}
+    for region in ("England and Wales", "Scotland", "Northern Ireland"):
+        r = next(r for r in rows[t + 2:t + 40]
+                 if r[0] and str(r[0]).strip().startswith(region)
+                 and r[1] and str(r[1]).strip() == "Gas fired")
+        out[region] = {y: float(r[j]) for y, j in yrs.items() if isinstance(r[j], (int, float))}
+    return out
+
+
+@lru_cache(maxsize=None)
+def dukes_58_gb_gas_share(year: int) -> float:
+    """Great Britain share of UK Major Power Producer gas-fired capacity from DUKES 2026 Table 5.8.A
+    ((England and Wales + Scotland) / UK), used to put UK DUKES 5.6.A MPP gas fuel burn onto the
+    Great Britain basis of the counterfactual dispatch (v4-s49 H1/C-3)."""
+    c = _dukes58_gas_capacity()
+    gb = c["England and Wales"][year] + c["Scotland"][year]
+    uk = gb + c["Northern Ireland"][year]
+    return gb / uk if uk > 0 else 1.0
+
+
+@lru_cache(maxsize=None)
+def actual_power_gas_burn_twh_uk(year: int) -> float:
+    """Actual gas burnt by UK major power producers, TWh: DUKES 5.6.A 'Fuel used in generation'."""
     rows56 = rn._sheet(rn.DUKES_56, "5.6")
     t = next(i for i, r in enumerate(rows56[:-1]) if str(r[0] or "").startswith("Table 5.6.A")
              and str(rows56[i + 1][0] or "").startswith("Generation type"))
@@ -1569,6 +1603,19 @@ def actual_power_gas_burn_twh(year: int) -> float:
     r = next(r for r in rows56[t + 2:] if str(r[0] or "").startswith("Major power producers")
              and str(r[1] or "").strip() == "Gas")
     return float(r[j]) / 1e3
+
+
+@lru_cache(maxsize=None)
+def actual_power_gas_burn_twh(year: int) -> float:
+    """Actual gas burnt by Great Britain major power producers, TWh: UK DUKES 5.6.A MPP gas fuel
+    scaled by the DUKES 5.8.A Great Britain share of UK MPP gas-fired capacity (v4-s49 H1/C-3).
+
+    Note on 2002 (negative dQ ~ -35.0 TWh): even on a GB-only basis, Reliable Britain's idealised
+    coal-first merit order dispatches 125.5 TWh of coal (63.4% LF) vs 115.4 TWh actual coal supplied
+    (DUKES 5.6.J) with only 1.3 TWh of replaced renewables, leaving ~10 TWh less gas generation than
+    real-world 2002 gas-contract dispatch. In 2003-2025, scaling removes the 3-5% Northern Ireland
+    MPP gas burn bias (~-£2.45bn over 2002-24)."""
+    return actual_power_gas_burn_twh_uk(year) * dukes_58_gb_gas_share(year)
 
 
 # Card t_a6fd25b7: M6 (0163 R7 (a)) both ways is the default; the v4-s37/v4-s38 floored dQ is an explicit setting,
@@ -1583,7 +1630,7 @@ def m6_reading() -> str:
     return v
 
 
-def gas_feedback(y: LfLYear, rule: str = DEFAULT_GAS_FEEDBACK) -> dict:
+def gas_feedback(y: LfLYear, rule: str = DEFAULT_GAS_FEEDBACK, *, lng_bottleneck: bool = False) -> dict:
     """Spec §15.5 item 2: fossil Britain burns more gas, so its gas price is higher.
 
     dP/P = dQ / ((e_s + e_d) x Q) (decision 0144 item 2A; Albrizio et al. 2022 equation 5): by rule
@@ -1592,24 +1639,28 @@ def gas_feedback(y: LfLYear, rule: str = DEFAULT_GAS_FEEDBACK) -> dict:
     krichene_lr = Krichene (2005) Table 2 world long-run pair 0.16 + 0.45 = 0.61 (the sensitivity row); high =
     0.06 supply only, kept for case B (0048, open); see the comment above GAS_FEEDBACK_RULES. Q = EU historic demand
     4,000 TWh (Neuhoff Table 2) + GB gas demand that year (ET 4.1), dQ = fossil Britain's gas
-    burn for power (existing plant at fossil Britain's load + new plant) less the actual gas
-    burnt by major power producers (DUKES 5.6.A), signed: negative where fossil Britain burns less gas, so its
-    gas price is lower (RB v1.1 M6, decision 0163 R7 (a); was floored at 0 to v4-s38) (s27c fix: was measured against
-    the engine's coal-first dispatch of the actual load, which double-counted). Applied to (a) the at-cost gas fuel (existing
-    plant's extra running and the new plant), and (b) every market-priced MWh (actual fossil
-    output and the kept nuclear, imports and pumped storage) x the share of half-hours gas
-    plant is marginal x gas price / CCGT efficiency. The dispatch is not re-run with the
+    burn for power (existing plant at fossil Britain's load + new plant) less the actual GB gas
+    burnt by major power producers (DUKES 5.6.A scaled to GB via DUKES 5.8.A; v4-s49 H1/C-3), signed: negative
+    where fossil Britain burns less gas, so its gas price is lower (RB v1.1 M6, decision 0163 R7 (a); was floored
+    at 0 to v4-s38) (s27c fix: was measured against the engine's coal-first dispatch of the actual load, which
+    double-counted). When `lng_bottleneck=True` (v4-s49 M-16), applies Albrizio demand-only elasticity
+    (e_s = 0, e_d = 0.169) in 2022-23 under rule='central' consistently across power-station and non-power gas.
+    Applied to (a) the at-cost gas fuel (existing plant's extra running and the new plant), and (b) every
+    market-priced MWh (actual fossil output and the kept nuclear, imports and pumped storage) x the share of
+    half-hours gas plant is marginal x gas price / CCGT efficiency. The dispatch is not re-run with the
     dearer gas (second order; stated). Returns £m and the inputs."""
     if rule not in GAS_FEEDBACK_RULES:
         raise ValueError(f"unknown gas-feedback rule {rule!r}; one of {GAS_FEEDBACK_RULES}")
-    # s27c fix: dQ against the ACTUAL gas burn (DUKES 5.6.A, major power producers, fuel TWh), as
+    # s27c fix: dQ against the ACTUAL GB gas burn (DUKES 5.6.A MPP gas fuel x DUKES 5.8.A GB share), as
     # the s26a design and the s25a review sized it. The engine's own dispatch of the actual fossil
     # load (g0) runs fossil Britain's kept coal first and burns far less gas than the real system
     # did (2025: 52.9 TWh vs DUKES 168.7), so `extra_gas_burn_twh` (g1 - g0) also counts coal
     # displacing gas inside the actual load; it is right for the extra-running COST (the actual
     # output is market-priced) but not for the change in gas DEMAND the market sees.
     fossil_burn = y.gas_burn_existing_twh + (y.new or {}).get("gas_burn_twh", 0.0)
-    actual_burn = actual_power_gas_burn_twh(y.year)
+    actual_burn_uk = actual_power_gas_burn_twh_uk(y.year)
+    gb_sh = dukes_58_gb_gas_share(y.year)
+    actual_burn = actual_burn_uk * gb_sh
     # RB v1.1 M6 (decision 0163, R7 (a), Richard Lyon 21 Oct 2026): the feedback works both ways. dQ is the signed
     # difference; where fossil Britain burns less gas than the actual system, its gas price is lower (was floored at 0).
     m6 = m6_reading()
@@ -1621,17 +1672,25 @@ def gas_feedback(y: LfLYear, rule: str = DEFAULT_GAS_FEEDBACK) -> dict:
     if yy != y.year:
         fb.record("gb_gas_demand_nearest_year", y.year, d[yy], "TWh", f"ET 4.1 total demand {yy}")
     q = EU_GAS_DEMAND_TWH + d[yy]
-    e_s, e_d = GAS_ELASTICITY_PAIRS.get(rule, (None, None))
-    out = {"rule": rule, "elasticity": GAS_ELASTICITY.get(rule), "elasticity_supply": e_s, "elasticity_demand": e_d,
+    bottleneck_active = bool(lng_bottleneck and rule == "central" and y.year in LNG_BOTTLENECK_YEARS)
+    if bottleneck_active:
+        e_s, e_d = 0.0, E_LNG_BOTTLENECK_2022_23
+        e_tot = E_LNG_BOTTLENECK_2022_23
+    else:
+        e_s, e_d = GAS_ELASTICITY_PAIRS.get(rule, (None, None))
+        e_tot = GAS_ELASTICITY.get(rule)
+    out = {"rule": rule, "elasticity": e_tot, "elasticity_supply": e_s, "elasticity_demand": e_d,
+           "lng_bottleneck": bottleneck_active,
            "dq_twh": dq, "q_twh": q,
-           "actual_power_gas_twh": actual_burn, "fossil_power_gas_twh": fossil_burn,
+           "actual_power_gas_twh": actual_burn, "actual_power_gas_uk_twh": actual_burn_uk,
+           "gb_gas_share": gb_sh, "fossil_power_gas_twh": fossil_burn,
            "dq_vs_engine_actual_dispatch_twh": y.extra_gas_burn_twh + (y.new or {}).get("gas_burn_twh", 0.0),
            "gas_marginal_share": y.gas_marginal_share,
            "gas_marginal_share_actual_load": y.gas_marginal_share_actual_load,
-           "source_ids": [SRC_NEUHOFF, SRC_ET41, SRC_56]}
+           "source_ids": [SRC_NEUHOFF, SRC_ET41, SRC_56, SRC_58]}
     if rule == "none":
         return {**out, "price_rise_frac": 0.0, "at_cost_gbp_m": 0.0, "market_gbp_m": 0.0, "kept_gbp_m": 0.0}
-    frac = dq / (GAS_ELASTICITY[rule] * q)
+    frac = dq / (e_tot * q)
     at_cost = frac * (y.extra_gas_fuel_gbp_m + (y.new or {}).get("gas_fuel_gbp_m", 0.0))
     eta = _eta_dukes("ccgt", y.year)
     per_mwh = {m: frac * y.gas_marginal_share * gas_price(y.year, m) / eta for m in range(1, 13)}

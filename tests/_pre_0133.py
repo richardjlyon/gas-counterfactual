@@ -140,9 +140,11 @@ def pre_s39():
             f.cache_clear()
     clear()
     with pytest.MonkeyPatch.context() as mp:
+        from gascf import fossil_like_for_like as LFL
         mp.setattr(B, "CENTRAL", replace(B.CENTRAL, **V4_S38))
         for k, v in V4_S38_ENV.items():
             mp.setenv(k, v)
+        mp.setattr(LFL, "dukes_58_gb_gas_share", lambda year: 1.0)
         mp.setattr(S, "read_fit_levelisation", lev_pre_c008)
         # card t_68fa7aba: since the register-read (0168, part A 1509fd6) the run reads FiT through S.fit_fy from the
         # shared cost register, which holds the C-008 reading; the pre-C-008 reading goes in at that seam too

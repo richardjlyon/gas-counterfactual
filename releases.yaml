@@ -536,6 +536,50 @@
     "out/tests/v4-s48-post-release.log": "05b549d986ff7a6115685f5410e01e763779b523c4d41f1bfbe7d8e9e169146d",
     "out/tests/v4-s48-post-release-junit.xml": "d92d94de37a6f7ff2ab25f839f9c6912bc1bcea731a78fea42a1f72717a94918"
    }
+  },
+  {
+   "version": "v4-s49",
+   "date": "2026-12-19",
+   "commit": "9dc87627ab5e576e43b0c0139eaed38e46a84dc5",
+   "run_commit": "9dc87627ab5e576e43b0c0139eaed38e46a84dc5",
+   "run_file": "out/v4/2026-12-19-s49.json",
+   "run_sha256": "1a97654c08fb523084f5c9cde619308646e8be38a4e9f9bd872dc8dd66668d9f",
+   "clock_export_file": "out/clock/v4-s49.json",
+   "clock_export_sha256": "c4acb6e81cc96840403e70e21389c396a39b8171de6248f9bd6330113eb96cc7",
+   "note": "v4-s49: Consolidated Hardening Pass (H1/C-3 GB-scaled actual power gas burn via DUKES 5.8.A inside gas_feedback; M-1 combined low includes kept_price=actual + UK-unilateral combined low; H2/M-3 measure_m9.py shipped in src/gascf/ + M9 95% CI, Shao-every-month & m9_ratio_mayon sensitivity keys; M-6 gas-only marginal plant & 80% carbon pass-through sensitivity keys; M-16 2022-23 NW Europe LNG bottleneck e=0.169 applied consistently to power-station gas and non-power gas; N-5 Jan-Apr 2021 statutory carbon-market gap tagged). Electricity gap 2002-24 moves GBP 112.544bn -> GBP 110.045bn (whole GB energy bill GBP 89.283bn). All v4-s44..v4-s48 forward-model, grid, and EESoP keys preserved unchanged.",
+   "tests": {
+    "commit": "9dc87627ab5e576e43b0c0139eaed38e46a84dc5",
+    "passed": 2568,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 136,
+    "duration_s": 2544.13,
+    "started_utc": "2026-12-19T13:12:47+00:00",
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX"
+   },
+   "figures_file": "out/figures/v4-s49.json",
+   "figures_sha256": "8f8acc3d1603f14db29d7c1eae2dd2488c5453db4bdc03515a88f6be1a4a4393",
+   "post_release_check": {
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 6,
+    "duration_s": 1.31,
+    "command": "python -m pytest -p no:xdist -p no:cacheprovider -q -rfEsxX tests/test_releases.py"
+   },
+   "figures_null_fields": {
+    "count": 44,
+    "expected_file": "reference/figures_null_fields.json",
+    "equal": true
+   },
+   "suite_output": {
+    "out/tests/v4-s49-suite.log": "8b688efd7887f14da623f9bbc2e9c69d8a845b2a970bb6bbfee406d977af3a02",
+    "out/tests/v4-s49-suite-junit.xml": "002390db990ef778884d6403ad79febedce7c320c7563fd3be7ac04f228863af",
+    "out/tests/v4-s49-post-release.log": "64a779c1a847097b10dc83f20745f19794d633f29dea668a14ce1b76f7ccd0c8",
+    "out/tests/v4-s49-post-release-junit.xml": "a56b633d1513094d8759884dfc8640e8a424c01696d3c334ae2af7f568b1395d"
+   }
   }
  ]
 }

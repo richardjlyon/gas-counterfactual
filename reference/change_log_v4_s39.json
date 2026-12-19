@@ -353,6 +353,17 @@
    "headline_change_gbp_bn": -27.766574839151104,
    "measured_on": "v4-s48 cut export out/v4/2026-12-18-s48.json less v4-s47 released figures: 140.310 -> 112.544",
    "status": "measured"
+  },
+  {
+   "item": "Pre-Crisis Hardening Pass (v4-s49): H1/C-3 GB actual power gas burn and M-1/M-3/M-6/M-16/N-5",
+   "what": "Scales UK DUKES 5.6.A actual MPP gas burn to Great Britain using DUKES 5.8.A GB share of UK MPP gas-fired capacity inside gas_feedback (H1/C-3; moves 2002-24 headline by -£2.498bn); adds kept_price='actual' to combined low and exports UK-unilateral combined low (M-1); ships measure_m9.py in src/gascf/ and exports M9 regression coefficients, 95% CI headline bounds, Shao-every-month and m9_ratio_mayon headlines (H2/M-3); exports gas-only marginal plant and 80% carbon pass-through sensitivity keys (M-6); applies 2022-23 LNG bottleneck (e=0.169) consistently to power-station gas as well as non-power gas (M-16); tags Jan-Apr 2021 statutory carbon-market gap in carbon.py (N-5).",
+   "decision": "Pre-Crisis Consolidated Hardening Pass (v4-s49)",
+   "release": "v4-s49",
+   "card": "pre-crisis-v4-s49",
+   "commits": [],
+   "headline_change_gbp_bn": -2.498252101978707,
+   "measured_on": "v4-s49 export out/v4/2026-12-19-s49.json less v4-s48 released figures: 112.544 -> 110.045",
+   "status": "measured"
   }
  ]
 }

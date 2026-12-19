@@ -187,6 +187,10 @@ SRC_CPS = "hmrc-envtax-historical-rates-cps"
 EEX_FROM: Month = (2013, 1)    # first full year of EEX T3PA auctions (2012 has Nov–Dec only)
 CARBON_MARKET_FROM: Month = (2005, 1)
 NO_MARKET_2021 = [(2021, m) for m in range(1, 5)]  # Jan–Apr 2021: out of EU ETS, no UKA yet (§15 dec. 3)
+NO_MARKET_2021_NOTE = (
+    "statutory-gap: GB exited the EU ETS on 31 December 2020 and UK ETS auctions launched on "
+    "19 May 2021; £0 allowance price in Jan-Apr 2021 while UK Carbon Price Support (£18/tCO2) remained in force."
+)
 
 
 def read_boe_eur_per_gbp_v4(path: Path = BOE_V4) -> dict[date, float]:
@@ -268,7 +272,8 @@ def allowance_monthly_v4(years: range = range(2002, 2026)) -> dict[Month, tuple[
     - 2005–2012: EEA annual EUA (€) at that month's mean BoE €/£, *estimated* (EEA's 2005–11
       figure has no stated primary origin, s18a C1; 2012 has only two EEX months);
     - 2013–2020: EEX T3PA primary-auction monthly mean at each auction day's BoE rate, measured;
-    - Jan–Apr 2021: 0 (decision 3: GB out of the EU ETS, no UKA market until May), measured;
+    - Jan–Apr 2021: 0 (decision 3 / v4-s49 N-5 statutory-gap: GB left the EU ETS on 31 Dec 2020
+      and UK ETS launched on 19 May 2021; CPS £18/tCO2 remained in force), measured;
     - May 2021 on: UK ETS Authority monthly UKA average, measured.
     """
     fx = read_boe_eur_per_gbp_v4()
@@ -305,13 +310,26 @@ def c_marg_coal_gbp_per_mwh_elec(allowance_gbp_t: float, d: date, eta_gcv: float
 
 
 def c_marg_monthly(eta_ccgt: dict[int, float], years: range = range(2002, 2026)) -> dict[Month, dict]:
-    """C_marg(m), £/MWh elec, by month with basis and source_id. `eta_ccgt` in per cent (DUKES 5.10.C)."""
+    """C_marg(m), £/MWh elec, by month with basis, regime, optional statutory-gap note, and source_id.
+    `eta_ccgt` in per cent (DUKES 5.10.C)."""
     out = {}
     for k, (a, basis, src) in allowance_monthly_v4(years).items():
         d = date(k[0], k[1], 1)
-        out[k] = {"gbp_per_mwh": c_marg_gbp_per_mwh_elec(a, d, eta_ccgt[k[0]] / 100),
-                  "allowance_gbp_t": a, "basis": "modelled" if basis == "measured" else "estimated",
-                  "source_id": f"{src}+{SRC_CPS}+dukes-5.10.C"}
+        if k < CARBON_MARKET_FROM:
+            regime = "pre-ets"
+        elif k in NO_MARKET_2021:
+            regime = "statutory-gap"
+        elif k < (2021, 1):
+            regime = "eu-ets"
+        else:
+            regime = "uk-ets"
+        row = {"gbp_per_mwh": c_marg_gbp_per_mwh_elec(a, d, eta_ccgt[k[0]] / 100),
+               "allowance_gbp_t": a, "basis": "modelled" if basis == "measured" else "estimated",
+               "regime": regime,
+               "source_id": f"{src}+{SRC_CPS}+dukes-5.10.C"}
+        if k in NO_MARKET_2021:
+            row["note"] = NO_MARKET_2021_NOTE
+        out[k] = row
     return out
 
 

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 LOG = json.loads((ROOT / "reference/change_log_v4_s39.json").read_text())
 S47 = [s for s in LOG["steps"] if s.get("release") == "v4-s47"]
 S48 = [s for s in LOG["steps"] if s.get("release") == "v4-s48"]
+S49 = [s for s in LOG["steps"] if s.get("release") == "v4-s49"]
 V43 = 140.31191674096607     # out/figures/v4-s43.json headline_2002_24_gbp_bn, kept by v4-s44, v4-s45 and v4-s46
 V47 = 140.31026502849548     # out/figures/v4-s47.json headline_2002_24_gbp_bn
 
@@ -30,8 +31,8 @@ def _cut_run() -> dict:
 
 
 def test_one_measured_v4_s47_step_last_in_the_log():
-    assert len(S47) == 1 and len(S48) == 1
-    assert LOG["steps"][-2] is S47[0] and LOG["steps"][-1] is S48[0]
+    assert len(S47) == 1 and len(S48) == 1 and len(S49) == 1
+    assert LOG["steps"][-3] is S47[0] and LOG["steps"][-2] is S48[0] and LOG["steps"][-1] is S49[0]
     s = S47[0]
     assert s["status"] == "measured" and s["measured_on"].strip()
     # the step as measured, 140.31191674096604 -> 140.31026502849548 (two builds; the earlier value 3e-14 off v4-s43's)
@@ -45,7 +46,7 @@ def test_v4_s47_step_adds_up_to_the_cut_headline_less_v4_s43():
     r = _cut_run()
     headline = sum(to_2024(r["gap"][str(y)]["national_gbp_bn_real"], r) for y in range(2002, 2025))
     assert abs(V47 - V43 - sum(s["headline_change_gbp_bn"] for s in S47)) < 1e-6
-    assert abs(headline - V43 - sum(s["headline_change_gbp_bn"] for s in S47 + S48)) < 1e-6
+    assert abs(headline - V43 - sum(s["headline_change_gbp_bn"] for s in S47 + S48 + S49)) < 1e-6
 
 
 def test_the_whole_log_leaves_nothing_unexplained_on_the_cut_run():
@@ -58,8 +59,9 @@ def test_the_whole_log_leaves_nothing_unexplained_on_the_cut_run():
     s46 = json.loads((ROOT / "out/figures/v4-s46.json").read_text())["keys"]["annex_e_change_log"]["value"]
     assert abs(cl["unexplained_gbp_bn"] - s46["unexplained_gbp_bn"]) < 1e-6
     assert abs(cl["sum_of_measured_steps_gbp_bn"] - s46["sum_of_measured_steps_gbp_bn"]
-               - S47[0]["headline_change_gbp_bn"] - S48[0]["headline_change_gbp_bn"]) < 1e-12
-    assert cl["steps"][-1]["release"] == "v4-s48" and cl["steps"][-1]["order"] == len(LOG["steps"])
+               - S47[0]["headline_change_gbp_bn"] - S48[0]["headline_change_gbp_bn"]
+               - S49[0]["headline_change_gbp_bn"]) < 1e-12
+    assert cl["steps"][-1]["release"] == "v4-s49" and cl["steps"][-1]["order"] == len(LOG["steps"])
 
 
 def test_its_words_are_fit_to_print():

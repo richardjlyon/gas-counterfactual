@@ -105,6 +105,8 @@ CHANGE_LOG = "annex_e_change_log"
                   if st.get("release") == "v4-s47"]
 (STEP_V4_S48,) = [st for st in json.loads((ROOT / "reference/change_log_v4_s39.json").read_text())["steps"]
                   if st.get("release") == "v4-s48"]
+(STEP_V4_S49,) = [st for st in json.loads((ROOT / "reference/change_log_v4_s39.json").read_text())["steps"]
+                  if st.get("release") == "v4-s49"]
 STEP_V4_S47_GBP_BN = -0.001651712471
 
 V4_S48_NEW_KEYS = frozenset({
@@ -130,29 +132,57 @@ V4_S48_NEW_KEYS = frozenset({
     "dup_c_own_bills_per_household_gbp",
 })
 
+V4_S49_NEW_KEYS = frozenset({
+    "headline_uk_unilateral_combined_low_gbp_bn",
+    "m9_wind_coef_gbp_mwh_per_gw",
+    "m9_wind_coef_ci_low",
+    "m9_wind_coef_ci_high",
+    "m9_solar_coef_gbp_mwh_per_gw",
+    "m9_solar_coef_ci_low",
+    "m9_solar_coef_ci_high",
+    "m9_ratio_r",
+    "m9_ratio_r_ci_low",
+    "m9_ratio_r_ci_high",
+    "headline_shao_every_month_2002_24_gbp_bn",
+    "headline_m9_ratio_mayon_2002_24_gbp_bn",
+    "headline_m9_ci_low_2002_24_gbp_bn",
+    "headline_m9_ci_high_2002_24_gbp_bn",
+    "headline_carbon_gas_only_margin_2002_24_gbp_bn",
+    "headline_carbon_gas_only_margin_change_gbp_bn",
+    "headline_carbon_passthrough_80pct_2002_24_gbp_bn",
+    "headline_carbon_passthrough_80pct_change_gbp_bn",
+    "headline_lng_bottleneck_2022_23_gbp_bn",
+    "headline_lng_bottleneck_2022_23_change_gbp_bn",
+    "headline_lng_bottleneck_2022_gbp_bn",
+    "whole_energy_bill_lng_bottleneck_consistent_2002_24_gbp_bn",
+    "whole_energy_bill_lng_bottleneck_consistent_2022_gbp_bn",
+})
+
 
 def with_v48_change_log_step(doc: dict) -> dict:
-    """Today's writer prints reference/change_log_v4_s39.json with both v4-s47 and v4-s48 appended."""
+    """Today's writer prints reference/change_log_v4_s39.json with v4-s47, v4-s48 and v4-s49 appended."""
     out = with_the_change_log_step(doc)
     v = out["keys"][CHANGE_LOG]["value"]
-    assert not any(st.get("release") == "v4-s48" for st in v["steps"])
-    d = STEP_V4_S48["headline_change_gbp_bn"]
-    v["steps"] = v["steps"] + [{"order": len(v["steps"]) + 1, **STEP_V4_S48}]
-    v["sum_of_measured_steps_gbp_bn"] += d
-    if v["unexplained_gbp_bn"] is not None:
-        v["unexplained_gbp_bn"] -= d
+    for st in (STEP_V4_S48, STEP_V4_S49):
+        assert not any(x.get("release") == st["release"] for x in v["steps"])
+        d = st["headline_change_gbp_bn"]
+        v["steps"] = v["steps"] + [{"order": len(v["steps"]) + 1, **st}]
+        v["sum_of_measured_steps_gbp_bn"] += d
+        if v["unexplained_gbp_bn"] is not None:
+            v["unexplained_gbp_bn"] -= d
     return out
 
 
 def forward_preserved_against_v4_s47(new: dict) -> list[str]:
-    """v4-s48 (Pre-Crisis Phase 1A): every v4-s47 key stays present, only V4_S48_NEW_KEYS are added, and every
+    """v4-s48/v4-s49: every v4-s47 key stays present, only V4_S48_NEW_KEYS | V4_S49_NEW_KEYS are added, and every
     forward-model key (fwd.*, grid.stations_share.*, grid.words.*, road.eesop_level*) except the two Report No. 1
     2025 comparison checks (`fwd.check.no1_power_2025.*`) is identical in value (rel 1e-9) and meta to v4-s47."""
     v47 = json.loads((ROOT / "out/figures/v4-s47.json").read_text())
     nk, bk = set(new["keys"]), set(v47["keys"])
+    want_new = V4_S48_NEW_KEYS | V4_S49_NEW_KEYS
     out = [f"v4-s47 key missing: {k}" for k in sorted(bk - nk)]
-    out += [f"unexpected new key: {k}" for k in sorted(nk - bk - V4_S48_NEW_KEYS)]
-    out += [f"v4-s48 new key missing: {k}" for k in sorted(V4_S48_NEW_KEYS - nk)]
+    out += [f"unexpected new key: {k}" for k in sorted(nk - bk - want_new)]
+    out += [f"v4-s48/s49 new key missing: {k}" for k in sorted(want_new - nk)]
     exempt = {"fwd.check.no1_power_2025.corrected_gbp_m", "fwd.check.no1_power_2025.step_gbp_m"}
     for k in sorted(bk & nk):
         if k in exempt:

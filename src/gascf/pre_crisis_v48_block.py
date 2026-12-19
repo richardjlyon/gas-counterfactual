@@ -92,15 +92,22 @@ def _uk_unilateral_block(built: dict) -> dict:
 
 def _combined_range_block(built: dict) -> dict:
     lo_s, hi_s = B.combined_scenario_settings()
-    lo_b, hi_b = B.build(lo_s), B.build(hi_s)
+    uk_lo_s = B.uk_unilateral_combined_low_settings()
+    lo_b, hi_b, uk_lo_b = B.build(lo_s), B.build(hi_s), B.build(uk_lo_s)
     y02_24 = range(2002, 2025)
     lo_y = {str(y): lo_b[y]["totals"]["gap_real_bn"] for y in B.YEARS}
     hi_y = {str(y): hi_b[y]["totals"]["gap_real_bn"] for y in B.YEARS}
+    uk_lo_y = {str(y): uk_lo_b[y]["totals"]["gap_real_bn"] for y in B.YEARS}
     return {
         "low": {
             "settings": _settings_diff(lo_s),
             "gap_real_bn": lo_y,
             "headline_2002_24_real_bn": sum(lo_y[str(y)] for y in y02_24),
+        },
+        "uk_unilateral_low": {
+            "settings": _settings_diff(uk_lo_s),
+            "gap_real_bn": uk_lo_y,
+            "headline_2002_24_real_bn": sum(uk_lo_y[str(y)] for y in y02_24),
         },
         "high": {
             "settings": _settings_diff(hi_s),

@@ -386,12 +386,16 @@ def eta_ccgt() -> dict[int, float]:
 
 
 @lru_cache(maxsize=None)
-def c_marg(carbon_policy: str = "all_climate") -> dict[tuple[int, int], dict]:
-    # RB v1.1 M7 (0163 R8 (a)): marginal-plant carbon from Jan 2009; v4-s48 D3: uk_unilateral retains EU ETS 2005-2020
+def c_marg(carbon_policy: str = "all_climate", carbon_marginal: str | None = None,
+           carbon_passthrough: float = 1.0) -> dict[tuple[int, int], dict]:
+    # RB v1.1 M7 (0163 R8 (a)): marginal-plant carbon from Jan 2009; v4-s48 D3: uk_unilateral retains EU ETS 2005-2020;
+    # v4-s49 M-6: optional carbon_marginal ('gas') and carbon_passthrough (0.8) sensitivity overrides.
     if carbon_policy not in ("all_climate", "uk_unilateral"):
         raise ValueError(f"unknown carbon_policy {carbon_policy!r}")
     from gascf import marginal_carbon as M7
-    return M7.c_marg_monthly(eta_ccgt(), YEARS, exclude_eu_ets=(carbon_policy == "uk_unilateral"))
+    return M7.c_marg_monthly(eta_ccgt(), YEARS, meth=carbon_marginal,
+                             exclude_eu_ets=(carbon_policy == "uk_unilateral"),
+                             passthrough=carbon_passthrough)
 
 
 def nz1_by_year(route: str) -> dict[int, dict]:
@@ -412,10 +416,13 @@ def nz1_by_year(route: str) -> dict[int, dict]:
     return out
 
 
-def nz1c_by_year(carbon_policy: str = "all_climate") -> dict[int, dict]:
+def nz1c_by_year(carbon_policy: str = "all_climate", carbon_marginal: str | None = None,
+                 carbon_passthrough: float = 1.0) -> dict[int, dict]:
     """NZ1c, the carbon inside Reliable Britain's price, at the same monthly carbon the road's price is taken
-    less of (`c_marg`, so the M7 switch and D3 carbon_policy move both together)."""
-    return carbon.nz1c(dict(v_monthly()), eta_ccgt(), c_marg(carbon_policy))
+    less of (`c_marg`, so the M7 switch, D3 carbon_policy, and M-6 sensitivities move both together)."""
+    cm = (c_marg(carbon_policy) if (carbon_marginal is None and carbon_passthrough == 1.0)
+          else c_marg(carbon_policy, carbon_marginal, carbon_passthrough))
+    return carbon.nz1c(dict(v_monthly()), eta_ccgt(), cm)
 
 
 @lru_cache(maxsize=None)
@@ -519,7 +526,9 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
               kept_life_ext: str = "none", closures_real_date_class: str = "none",
               cost_case: str = "medium", ccgt_seasonal_maint: str = "flat", ccgt_tranches: str = "single",
               moe_biomass: bool = False, moe_shao_cpih_index: bool = False,
-              carbon_policy: str = "all_climate") -> dict:
+              carbon_policy: str = "all_climate",
+              carbon_marginal: str | None = None, carbon_passthrough: float = 1.0,
+              lng_bottleneck: bool = False) -> dict:
     """GO1 for one year, like for like (s22): the actual fossil output at the actual price less
     carbon, new CCGT/OCGT where existing plant runs out (priced new), extra firm capacity, and the
     merit-order uplift on the market-priced volume. Same keys as `fleet` plus the like-for-like parts.
@@ -537,7 +546,9 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
                      closure_test=closure_test, real_date_class=closures_real_date_class, cost_case=cost_case,
                      ccgt_seasonal_maint=ccgt_seasonal_maint, ccgt_tranches=ccgt_tranches,
                      moe_biomass=moe_biomass, moe_shao_cpih_index=moe_shao_cpih_index)
-    P, C = p_elec(route), c_marg(carbon_policy)
+    C = c_marg(carbon_policy) if (carbon_marginal is None and carbon_passthrough == 1.0) else c_marg(
+        carbon_policy, carbon_marginal, carbon_passthrough)
+    P = p_elec(route)
     months = [(year, m) for m in range(1, 13)]
     at_market = extra_running == "market"
     vol_m = {m: r.market_twh_m[m] + (r.extra_twh_m.get(m, 0.0) if at_market else 0.0) for m in range(1, 13)}
@@ -561,7 +572,7 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
     # t_99299395: M9 re-estimate, monthly scale (1 outside the M9 rules); v4-s48 D1 passes biomass_gw when moe_biomass
     km = MC.k_months(moe_crisis, year, max(0.0, r.moe_shao_mean), r.wind_gw_mean, r.solar_gw_mean,
                      biomass_gw=r.biomass_gw_mean if moe_biomass else 0.0)
-    if moe_crisis in MC.M9_RULES and year in MC.CRISIS_YEARS and flat != 0.0:
+    if moe_crisis in (MC.M9_RULES + MC.M9_CI_RULES) and year in MC.CRISIS_YEARS and flat != 0.0:
         raise ValueError(f"{moe_crisis}: flat uplift in {year}; the monthly M9 scale is not defined for it")
 
     def _v(vm: dict) -> float:
@@ -569,7 +580,7 @@ def fleet_lfl(year: int, margin: str = "central", residual: str = "neso", transp
     moe_x = (mult * _v(r.moe_vol_x_m) / 1e6 + flat * r.extra_twh) if at_market else 0.0
     moe_f = mult * _v(r.moe_vol_f_m) / 1e6 + flat * r.actual_fossil_twh + moe_x
     moe_k = mult * _v(r.moe_vol_k_m) / 1e6 + flat * sum(kept_monthly_neso()[k] for k in months)
-    gfb = LFL.gas_feedback(r, gas_feedback)
+    gfb = LFL.gas_feedback(r, gas_feedback, lng_bottleneck=lng_bottleneck)
     frac = gfb.get("price_rise_frac", 0.0)
     eta = LFL._eta_dukes("ccgt", year)
     gfb_x = (sum(frac * r.gas_marginal_share * LFL.gas_price(year, k[1]) / eta * r.extra_twh_m.get(k[1], 0.0)
@@ -1078,7 +1089,8 @@ def _lfl_args(s: Settings, y: int) -> tuple:
             s.moe_biomass, s.moe_shao_cpih_index, s.carbon_policy)
 
 
-def go4_line(s: Settings) -> dict[int, dict]:
+def go4_line(s: Settings, *, carbon_marginal: str | None = None, carbon_passthrough: float = 1.0,
+             lng_bottleneck: bool = False) -> dict[int, dict]:
     """GO4 for settings `s`. s36 F1 (ticket 10): in the like-for-like fleet the energy part is
     carried at Reliable Britain's own feedback-raised gas price, u(y) = the build's
     `gas_feedback.price_rise_frac` (`_lfl_args`); the all-new fleet has no feedback (u = None)."""
@@ -1089,7 +1101,10 @@ def go4_line(s: Settings) -> dict[int, dict]:
     else:
         opt = s.bal_option or go4_central_choice(s.bsuos_gen).split("|")[0]
         share = s.bal_share if s.bal_share is not None else balancing.energy_share_2018()
-    u = ({y: fleet_lfl(y, *_lfl_args(s, y))["gas_feedback"].get("price_rise_frac", 0.0) for y in YEARS}
+    _extra_kw = ({} if (carbon_marginal is None and carbon_passthrough == 1.0 and not lng_bottleneck)
+                 else {"carbon_marginal": carbon_marginal, "carbon_passthrough": carbon_passthrough,
+                       "lng_bottleneck": lng_bottleneck})
+    u = ({y: fleet_lfl(y, *_lfl_args(s, y), **_extra_kw)["gas_feedback"].get("price_rise_frac", 0.0) for y in YEARS}
          if s.fleet == "like_for_like" else None)
     return balancing.go4(PRICE_BASE, share, opt, YEARS, gen_share=s.bsuos_gen, gas_uplift=u)
 
@@ -1170,7 +1185,9 @@ def s1_lines(y: int) -> list[dict]:
     return out
 
 
-def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dict, V: dict) -> dict | None:
+def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dict, V: dict,
+                          *, carbon_marginal: str | None = None, carbon_passthrough: float = 1.0,
+                          lng_bottleneck: bool = False) -> dict | None:
     """0167 way 2 (`gascf.gen_nz_charge`) refined in v4-s48 (M1-05): per year the net-zero part of the generators'
     BSUoS (and TNUoS under 'fossil_price' only), £m, and that part per MWh of real Britain's billed power.
     'bsuos_only' (v4-s48 central) excludes locational generator TNUoS paid primarily by Scottish/offshore wind.
@@ -1180,8 +1197,12 @@ def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dic
     if opt == "none":
         return None
     zero = {y: 0.0 for y in YEARS}
+    _extra_kw = ({} if (carbon_marginal is None and carbon_passthrough == 1.0 and not lng_bottleneck)
+                 else {"carbon_marginal": carbon_marginal, "carbon_passthrough": carbon_passthrough,
+                       "lng_bottleneck": lng_bottleneck})
     if s.bsuos_gen == "removed":
-        nz6w, go4w = balancing.nz6(YEARS, "included"), go4_line(replace(s, bsuos_gen="included"))
+        nz6w, go4w = (balancing.nz6(YEARS, "included"),
+                      go4_line(replace(s, bsuos_gen="included"), **_extra_kw))
         b = GNC.net_zero_part({y: nz6w[y]["gbp_m"] for y in YEARS}, {y: nz6[y]["gbp_m"] for y in YEARS},
                               {y: go4w[y]["gbp_m"] for y in YEARS}, {y: go4[y]["gbp_m"] for y in YEARS}, YEARS)
     else:
@@ -1197,12 +1218,15 @@ def _gen_nz_charge_series(s: Settings, nz6: dict, nz7: dict, go4: dict, go5: dic
     return GNC.series(b, t, v, YEARS)
 
 
-def sl_unbilled_gbp_m(y: int, f: dict, s: Settings, gen_nz_per_mwh: float = 0.0) -> float:
+def sl_unbilled_gbp_m(y: int, f: dict, s: Settings, gen_nz_per_mwh: float = 0.0,
+                      *, carbon_marginal: str | None = None, carbon_passthrough: float = 1.0) -> float:
     """0059 D1/D4 + v4-s48 M1-04: the station load RB's fleet generates but does not bill, £m nominal, at the price
     it is billed at today: Σ months (P_hh(m) − C(m) − gen_nz) × SL(m), shaped half-hourly by Elexon MID symmetrically
     with NZ1 and GO1 when `s.hh_shape_kept` and M8 scope is 'both'."""
     from gascf import hh_pricing as H8
-    P, C, SL = p_elec(s.route), c_marg(s.carbon_policy), station_load_monthly()
+    C = c_marg(s.carbon_policy) if (carbon_marginal is None and carbon_passthrough == 1.0) else c_marg(
+        s.carbon_policy, carbon_marginal, carbon_passthrough)
+    P, SL = p_elec(s.route), station_load_monthly()
     months = [(y, m) for m in range(1, 13)]
     if s.sl_all_new_price not in ("fleet_avg", "less_carbon") or s.sl_kept_price not in ("less_carbon", "follow_kept"):
         raise ValueError((s.sl_all_new_price, s.sl_kept_price))
@@ -1223,7 +1247,8 @@ def sl_unbilled_gbp_m(y: int, f: dict, s: Settings, gen_nz_per_mwh: float = 0.0)
     return less_carbon
 
 
-def build(s: Settings = CENTRAL) -> dict[int, dict]:
+def build(s: Settings = CENTRAL, *, carbon_marginal: str | None = None, carbon_passthrough: float = 1.0,
+          lng_bottleneck: bool = False) -> dict[int, dict]:
     """Both bills for every year 2002-2025 under settings `s` (see `_build`). The input guards run on every
     call, outside the Settings cache: s36 B-merge cause 4, a guard inside the cached body was skipped for any
     Settings already built in the process."""
@@ -1239,14 +1264,15 @@ def build(s: Settings = CENTRAL) -> dict[int, dict]:
     from gascf import fallbacks as _FB
     from gascf.system_costs import domestic_share_cy as _dsh
     _FB.require_recorded_carry_forward("domestic-share-2025-carried", _dsh())   # 0060: no silent 2025 carry
-    return _build(s)
+    return _build(s, carbon_marginal, carbon_passthrough, lng_bottleneck)
 
 
 build.cache_clear = lambda: _build.cache_clear()     # the cache lives on _build
 
 
 @lru_cache(maxsize=None)
-def _build(s: Settings = CENTRAL) -> dict[int, dict]:
+def _build(s: Settings = CENTRAL, carbon_marginal: str | None = None, carbon_passthrough: float = 1.0,
+           lng_bottleneck: bool = False) -> dict[int, dict]:
     """Both bills for every year 2002-2025 under settings `s`.
 
     Returns {year: {"netzero": [lines], "fossil": [lines], "nz1c": line, "totals": {...},
@@ -1254,9 +1280,12 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
     """
     V, K, SL = v_monthly(), kept_monthly_neso(), station_load_monthly()
     NI = net_imports_monthly_neso()
-    P, C = p_elec(s.route), c_marg(s.carbon_policy)
+    C = c_marg(s.carbon_policy) if (carbon_marginal is None and carbon_passthrough == 1.0) else c_marg(
+        s.carbon_policy, carbon_marginal, carbon_passthrough)
+    P = p_elec(s.route)
     nz1 = nz1_by_year(s.route)
-    nz1c = nz1c_by_year(s.carbon_policy)
+    nz1c = nz1c_by_year(s.carbon_policy) if (carbon_marginal is None and carbon_passthrough == 1.0) else nz1c_by_year(
+        s.carbon_policy, carbon_marginal, carbon_passthrough)
     ro, cm = subsidies.ro(YEARS), subsidies.CM_paid(YEARS)
     if s.ro_gb_share not in ("ofgem_rocs", "consumption"):
         raise ValueError(s.ro_gb_share)
@@ -1279,10 +1308,15 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
     dsh = domestic_share_cy()
     vat_rate = same_in_both.domestic_vat_rate()["rate"]
     sch = schemes.schemes()
-    go4 = go4_line(s)
+    _extra_kw = ({} if (carbon_marginal is None and carbon_passthrough == 1.0 and not lng_bottleneck)
+                 else {"carbon_marginal": carbon_marginal, "carbon_passthrough": carbon_passthrough,
+                       "lng_bottleneck": lng_bottleneck})
+    _sl_kw = ({} if (carbon_marginal is None and carbon_passthrough == 1.0)
+              else {"carbon_marginal": carbon_marginal, "carbon_passthrough": carbon_passthrough})
+    go4 = go4_line(s, **_extra_kw)
     go5 = grid.go5(PRICE_BASE, YEARS, s.go5_index, s.tnuos_gen, s.go5_stations_share)
     nz1c_sp = carbon.nz1c_split(nz1c) if s.carbon_split else None
-    gnc = _gen_nz_charge_series(s, nz6, nz7, go4, go5, V)     # 0167 way 2; None when OFF
+    gnc = _gen_nz_charge_series(s, nz6, nz7, go4, go5, V, **_extra_kw)     # 0167 way 2; None when OFF
     record_netzero_fallbacks(s)
     q_cm = cm_obligation_mw_year()
     out = {}
@@ -1290,7 +1324,7 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
         if s.fleet == "all_new":
             f = fleet(y, s.margin, s.residual, s.coal_rule, s.transport, s.ic_basis)
         elif s.fleet == "like_for_like":
-            f = fleet_lfl(y, *_lfl_args(s, y))
+            f = fleet_lfl(y, *_lfl_args(s, y), **_extra_kw)
         else:
             raise ValueError(s.fleet)
         if f["ic_called_twh"] > 0:
@@ -1317,9 +1351,10 @@ def _build(s: Settings = CENTRAL) -> dict[int, dict]:
                     f = {**f, "kept_coal_pay": k1, "total_gbp_m": tot_f, "fixed_gbp_m": f["fixed_gbp_m"] + dk,
                          "gbp_per_mwh": tot_f / f["energy_twh"] if f["energy_twh"] else 0.0}
         # ---- 0059: station load stays in the fleet's generation (sizing, dispatch unchanged), not in the bill
-        sl_unbilled = (sl_unbilled_gbp_m(y, f, s, gen_nz_per_mwh=dlt) if gnc is not None
-                       else sl_unbilled_gbp_m(y, f, s))     # OFF: the v4-s38 call, unchanged
-        sl_cut = (sl_unbilled_gbp_m(y, f, s) - sl_unbilled) if gnc is not None else 0.0   # 0167: delta x SL at market
+        sl_unbilled = (sl_unbilled_gbp_m(y, f, s, gen_nz_per_mwh=dlt, **_sl_kw) if gnc is not None
+                       else sl_unbilled_gbp_m(y, f, s, **_sl_kw))     # OFF: the v4-s38 call, unchanged
+        sl_cut = ((sl_unbilled_gbp_m(y, f, s, **_sl_kw) - sl_unbilled)
+                  if gnc is not None else 0.0)   # 0167: delta x SL at market
         f = {**f, "sl_unbilled_gbp_m": sl_unbilled, "total_gbp_m": f["total_gbp_m"] - sl_unbilled,
              **({"market_gbp_m": f["market_gbp_m"] - sl_unbilled} if "market_gbp_m" in f else {})}
         v_y = sum(V[k] for k in months)
@@ -1761,8 +1796,9 @@ def ranges() -> dict:
 
 
 def combined_scenario_settings() -> tuple[Settings, Settings]:
-    """v4-s48 Ruling D4 (M1-08): coherent joint low and joint high Settings combining the major downside and
-    upside SWITCHES simultaneously (actual engine builds capturing full parameter interactions)."""
+    """v4-s48 Ruling D4 (M1-08) & v4-s49 M-1: coherent joint low and joint high Settings combining the major downside
+    and upside SWITCHES simultaneously (actual engine builds capturing full parameter interactions).
+    v4-s49 M-1 adds kept_price='actual' to low_s."""
     shares = balancing_workbook_shares()
     lo_opt, lo_w = go4_stacked_choice().split("|")
     hi_opt, hi_w = go4_high_choice().split("|")
@@ -1771,6 +1807,7 @@ def combined_scenario_settings() -> tuple[Settings, Settings]:
         CENTRAL,
         closures="actual",
         gen_nz_charge="none",
+        kept_price="actual",
         go5_index="rpi_x",
         bal_option=lo_opt, bal_share=pick[lo_w],
         margin="high",
@@ -1786,6 +1823,11 @@ def combined_scenario_settings() -> tuple[Settings, Settings]:
         margin="low",
     )
     return low_s, high_s
+
+
+def uk_unilateral_combined_low_settings() -> Settings:
+    """v4-s49 M-1: coherent UK-unilateral combined low scenario (combined low_s with EU ETS 2005-2020 retained in both worlds)."""
+    return replace(combined_scenario_settings()[0], carbon_policy="uk_unilateral")
 
 
 # ----------------------------------------------------------------------------- §9.3

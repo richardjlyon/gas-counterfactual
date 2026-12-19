@@ -22,7 +22,7 @@ from gascf import waterfall as W
 ROOT = Path(__file__).parents[2]
 OUT = ROOT / "out/v4"
 RAW = ROOT / "data/raw"
-ENGINE_VERSION = "v4-s48"    # v4-s48 (Pre-Crisis Remediation, Rulings D1-D4 & M1-01..M1-13): signed HH MID shaping for GO1k/station_load (M1-04); LEC GB double-scaling fixed (M1-13); NZ5 kept-coal CM alignment when GO1 pays £0 (M1-06); balancing.py Jan-Mar 2026 date fix (M1-09); _firm total de-rated CCGT & NZ CM-only disclosure (M1-07); gen_nz_charge='bsuos_only' excluding locational wind TNUoS (M1-05); D1 biomass MOE + CPIH-indexed Shao + 3-tranche CCGT; D2 non_power_gas fixes, LNG bottleneck sensitivity & whole GB energy bill headline; D3 GO1k EU import carbon kept + UK-unilateral scenario + EU/UK ETS/CPS split + HMRC EGL in welfare reconciliation; D4 symmetric IED 1,500h on Drax 1-4/Lynemouth, seasonal CCGT maintenance 80%/88%, Krichene 1974-2004 + closures='actual' + gen_nz_charge='none' in SWITCHES, combined scenario range, dup_c own-bill per-household key, Ofgem GB RO share. Preserves all v4-s44..v4-s47 forward-model keys.
+ENGINE_VERSION = "v4-s49"    # v4-s49 (Consolidated Hardening Pass on v4-s48): H1/C-3 GB-scaled actual power gas burn in gas_feedback (DUKES 5.6.A x DUKES 5.8.A GB gas capacity share); M-1 combined low includes kept_price='actual' + UK-unilateral combined low; H2/M-3 measure_m9.py shipped in src/gascf/ + M9 95% CI, Shao-every-month & m9_ratio_mayon sensitivity keys; M-6 carbon pass-through sensitivity keys (gas-only marginal plant & 80% pass-through); M-16 LNG-bottleneck elasticity (e=0.169 in 2022-23) applied consistently to power-station gas and non-power gas; N-5 Jan-Apr 2021 statutory carbon-market gap tagged. Preserves 100% of v4-s44..v4-s48 forward/grid/EESoP keys.
 # s33: central GO4 = ibc + FY2018/19 share (spec §15.1 item 8); clock-export/2 per-year grid/balancing
 # s32: NZ5 rule (spec §5.4 rewritten: notional CM only on firm capacity GO1 does not pay)
 SCHEMA_VERSION = "4.0"
@@ -95,17 +95,18 @@ def _counterfactual_text() -> str:
     """One plain description of the central counterfactual, for the run file's meta (v4-s39 rulings named)."""
     if B.CENTRAL.fleet != "like_for_like":
         return "fossil Britain (coal and gas, built new); coal forced to actual GB capacity"
-    return ("fossil Britain, like for like (s22, updated v4-s48): the actual system with net zero taken out; "
+    return ("fossil Britain, like for like (s22, updated v4-s48/v4-s49): the actual system with net zero taken out; "
             "renewables' output (wind, solar, biomass) replaced by extra running of existing fossil plant (with "
             "seasonal CCGT maintenance 80% Apr-Sep / 88% Oct-Mar and 3 vintage CCGT heat-rate tranches), then new "
             "CCGT/OCGT; merit-order uplift includes removed baseload biomass GW, uses CPIH-indexed Shao et al. 2022 "
             "slopes outside 2009-20, and M9 direct outturn coefficients May 2021-Dec 2023; extra running at market "
-            "price; gas-price feedback e = 0.06 + 0.169 (Albrizio et al. 2022); symmetric EU IED 1,500-hr NOx caps "
-            "including Drax 1-4 and Lynemouth; kept coal included in notional CM when GO1 pays £0 fixed cost; "
-            "carbon at marginal plant from 2009 with EU carbon kept inside net EU interconnector imports; symmetric "
-            "half-hourly MID shaping on NZ1, GO1, GO1k and station load from 12 Sep 2016; volumetric pre-April-2023 "
-            "generator BSUoS only deducted from fossil market price; Ofgem GB share of UK ROC obligations and RO "
-            "mutualisation included; co-equal UK-unilateral and whole GB energy bill baselines exported alongside")
+            "price; gas-price feedback e = 0.06 + 0.169 (Albrizio et al. 2022) measured against GB-scaled actual MPP "
+            "gas burn (DUKES 5.6.A x DUKES 5.8.A GB gas share); symmetric EU IED 1,500-hr NOx caps including Drax 1-4 "
+            "and Lynemouth; kept coal included in notional CM when GO1 pays £0 fixed cost; carbon at marginal plant "
+            "from 2009 with EU carbon kept inside net EU interconnector imports; symmetric half-hourly MID shaping on "
+            "NZ1, GO1, GO1k and station load from 12 Sep 2016; volumetric pre-April-2023 generator BSUoS only deducted "
+            "from fossil market price; Ofgem GB share of UK ROC obligations and RO mutualisation included; co-equal "
+            "UK-unilateral, whole GB energy bill, M9 CI, carbon pass-through, and consistent LNG-bottleneck runs exported")
 
 
 def _meta(run_date: str) -> dict:
@@ -449,7 +450,8 @@ _BLOCKS: dict = {}
 BLOCK_MODULES: list[str] = ["gascf.one_at_a_time", "gascf.grid_blocks", "gascf.carbon_blocks", "gascf.moe_crisis_block",
                              "gascf.otr_blocks", "gascf.pricing_block", "gascf.balancing_factors_block",
                              "gascf.pos_cm_block", "gascf.case_b", "gascf.non_power_gas", "gascf.release_step_effects",
-                             "gascf.forward.block", "gascf.onshore_share_block", "gascf.pre_crisis_v48_block"]   # dotted module names, imported by build_payload so their blocks register
+                             "gascf.forward.block", "gascf.onshore_share_block", "gascf.pre_crisis_v48_block",
+                             "gascf.pre_crisis_v49_block"]   # dotted module names, imported by build_payload so their blocks register
 
 
 def register_block(name: str, fn) -> None:

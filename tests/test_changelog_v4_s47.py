@@ -45,12 +45,13 @@ def test_the_v4_s47_entry_heads_the_changelog_and_the_notes_go_below_its_marker(
     from tools import forward_notes as N
     t = (ROOT / "CHANGELOG.md").read_text()
     heads = [ln for ln in t.splitlines() if ln.startswith("## ")]
-    assert heads[0].startswith("## v4-s48 (18 Dec 2026;")
-    assert heads[1].startswith("## v4-s47 (29 Nov 2026; a correction to the past years") and "figures move" in heads[1]
-    assert heads[2].startswith("## v4-s46")
+    assert heads[0].startswith("## v4-s49 (19 Dec 2026;")
+    assert heads[1].startswith("## v4-s48 (18 Dec 2026;")
+    assert heads[2].startswith("## v4-s47 (29 Nov 2026; a correction to the past years") and "figures move" in heads[2]
+    assert heads[3].startswith("## v4-s46")
     assert N.START == "<!-- v4-s47 notes: made by tools/forward_notes.py, do not edit by hand -->"
     assert N.END == "<!-- v4-s47 notes end -->"
-    assert t.index("## v4-s48") < t.index("## v4-s47") < t.index(N.START) < t.index(N.END) < t.index("## v4-s46")
+    assert t.index("## v4-s49") < t.index("## v4-s48") < t.index("## v4-s47") < t.index(N.START) < t.index(N.END) < t.index("## v4-s46")
 
 
 def test_every_figure_line_is_its_keys_before_and_after(after):

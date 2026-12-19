@@ -80,8 +80,9 @@ def test_calibration_early_block_discloses_the_0111_failure(central):
     # passes at a7e5ee4); still a pass.
     # v4-s48 (Pre-Crisis Phase 1A: M1-05 BSUoS-only gen_nz_charge, M1-13 LEC GB-only, D4 Ofgem GB RO share & seasonal
     # CCGT): 2002-04 pooled check improves dramatically to 0.71% (+£0.14/hh); still a pass.
-    assert blk["pooled"]["pct"] == pytest.approx(0.71, abs=0.05)       # 16.85 at v4-s43-s47; 17.94 at v4-s42
-    assert blk["pooled"]["diff_hh"] == pytest.approx(0.14, abs=0.01)   # -3.29 at v4-s43-s47; -3.51 at v4-s42
+    # v4-s49 (H1/C-3 GB-scaled actual power gas burn via DUKES 5.8.A): 2002-04 pooled check is 6.83% (-£1.38/hh); passes.
+    assert blk["pooled"]["pct"] == pytest.approx(6.83, abs=0.05)       # 0.71 at v4-s48; 16.85 at v4-s43-s47
+    assert blk["pooled"]["diff_hh"] == pytest.approx(-1.38, abs=0.01)  # +0.14 at v4-s48; -3.29 at v4-s43-s47
     assert blk["decision"] == "0111" and blk["disclosed_failure"] is False
     assert "0097" in blk["note"] and "headline" in blk["note"]
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

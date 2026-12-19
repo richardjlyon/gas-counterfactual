@@ -1,5 +1,18 @@
 # Changelog: gas-counterfactual engine releases
 
+## v4-s49 (19 Dec 2026; Consolidated Hardening Pass — H1/C-3 GB actual gas burn, M-1/M-3/M-6/M-16/N-5; all v4-s44..v4-s48 forward-model keys preserved)
+
+**What changed.** Implements the consolidated `v4-s49` hardening pass on top of `v4-s48`:
+
+- **H1 / C-3 (GB-scaled actual power gas burn in `gas_feedback`):** Scales UK DUKES 5.6.A Major Power Producers gas burn to Great Britain using the archived primary DUKES 2026 Table 5.8.A Great Britain share of UK MPP gas-fired capacity (`(England & Wales + Scotland) / UK`, 99.5% in 2002, 96.2–97.5% in 2003–2023, 95.0% in 2024–2025). Moves the 2002–24 electricity gap by **−£2.498bn** (£112.544bn → **£110.045bn**) and the Whole GB Energy Bill gap by **−£4.952bn** (£94.235bn → **£89.283bn**).
+- **M-1 (Combined low includes `kept_price="actual"` + UK-unilateral combined low):** Adds `kept_price="actual"` to `combined_scenario_settings()` `low_s` (£96.915bn → **£79.541bn**; combined high **£131.710bn**) and exports the coherent UK-unilateral combined low bound (`headline_uk_unilateral_combined_low_gbp_bn`: **£54.009bn**).
+- **H2 / M-3 (`src/gascf/measure_m9.py` shipped openly + crisis regression sensitivities):** Promotes `work/t_99299395/measure_m9.py` into `src/gascf/measure_m9.py` so it ships inside public releases; exposes M9 wind (−4.0853, 95% CI [−4.6549, −3.5156]) and solar (−5.6857, 95% CI [−9.2369, −2.1346]) coefficients, uplift ratio R (2.8159, 95% CI [2.2445, 3.3874]), exact joint 95% CI headline range (**£100.939bn** to **£119.151bn**), peer-reviewed Shao-every-month headline (**£135.550bn**), and `m9_ratio_mayon` headline (**£100.383bn**).
+- **M-6 (Carbon pass-through sensitivities):** Exports gas-only marginal plant headline (**£101.399bn**, −£8.646bn vs central) and 80% carbon pass-through headline (**£94.045bn**, −£16.000bn vs central).
+- **M-16 (Consistent 2022–23 LNG bottleneck on power-station + non-power gas):** Applies the Albrizio demand-only elasticity (`e = 0.169`) in 2022–23 consistently inside `gas_feedback` for power-station gas as well as non-power gas (electricity gap: **£106.386bn**, 2022: **−£2.921bn**; consistent Whole GB Energy Bill: **£81.966bn**, 2022: **−£13.022bn**).
+- **N-5 (Jan–Apr 2021 statutory carbon-market gap tag):** Explicitly tags Jan–Apr 2021 in `carbon.c_marg_monthly()` with `regime="statutory-gap"` and an explanatory `note` while preserving £0 allowance price and CPS (£18/tCO₂).
+
+**Headlines (2024 CPIH prices):** Electricity gap 2002–24: **£110.045bn**; 2022: **−£0.385bn**; 2024: **£8.249bn**; 2025p: **£9.599bn**. Whole GB energy bill 2002–24: **£89.283bn**. UK-unilateral policy 2002–24: **£78.166bn** (whole energy bill **£57.403bn**). Renewables net cost `dup_c`: **£17.354bn** (`dup_c_own_bills_per_household_gbp`: **£265.38/hh**). OAT range: **£94.921bn** to **£117.277bn**. Every `v4-s44`..`v4-s48` forward-model projection key (`fwd.*`, `grid.stations_share.*`, `road.eesop_level.*`) is preserved unchanged.
+
 ## v4-s48 (18 Dec 2026; Pre-Crisis Remediation Phase 1A — Rulings D1–D4 and bugfixes M1-04/05/06/07/09/13; all v4-s44..v4-s47 forward-model keys preserved)
 
 **What changed.** Implements the approved Pre-Crisis Phase 1A remediation on top of `v4-s47`:

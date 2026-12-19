@@ -90,6 +90,8 @@ def _v4_s38_price_settings(monkeypatch):
     monkeypatch.setenv("GASCF_M7_CARBON_MARGINAL", "gas")
     monkeypatch.setenv("GASCF_M8_HH_PRICE", "monthly")
     monkeypatch.setenv("GASCF_M8_SCOPE", "fossil")
+    from gascf import fossil_like_for_like as LFL
+    monkeypatch.setattr(LFL, "dukes_58_gb_gas_share", lambda year: 1.0)
     from gascf import closure_test as CT
     for f in (B.c_marg, CT._year_inputs, CT.station_margin):
         f.cache_clear()

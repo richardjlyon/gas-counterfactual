@@ -63,9 +63,10 @@ def test_v4_s35_settings_reproduce_the_b6_arithmetic_steps_4_and_5():
     the fixes by the single-fix candidate trees (t_9d806708). Step 4 0.7119 unchanged."""
     # Re-pin v4-s48 (M1-06 kept coal included in RB notional CM when GO1 pays £0 fixed cost; D4 coal/CCGT):
     # step 4 (NZ5) 2006-25 moves 0.7119 -> 0.3706, step 5 (NZ6 - GO4) 3.8263 -> 3.8081.
+    # Re-pin v4-s49 (H1/C-3 GB-scaled actual gas burn raises GO4 gas uplift): step 5 moves 3.8081 -> 3.7841.
     d = _real_register_by_step()["s35"]
     assert d["windows"]["2006-2025"]["4"] == pytest.approx(0.3706, abs=0.005)
-    assert d["windows"]["2006-2025"]["5"] == pytest.approx(3.8081, abs=0.005)
+    assert d["windows"]["2006-2025"]["5"] == pytest.approx(3.7841, abs=0.005)
     assert d["max_err"] < 1e-9
 
 
@@ -98,9 +99,10 @@ def test_s36_central_steps_4_and_5_re_pinned_from_the_build():
     window (0.4421, 0.2915, 0.3656)."""
     # Re-pin v4-s48 (M1-06 kept coal included in RB notional CM when GO1 pays £0 fixed cost; D4 coal/CCGT):
     # step 4 (NZ5) 2006-25 moves 0.4421 -> 0.1294 (2006-23: 0.1107; 2006-24: 0.1282); step 5 3.8263 -> 3.8081.
+    # Re-pin v4-s49 (H1/C-3 GB-scaled actual gas burn raises GO4 gas uplift): step 5 moves 3.8081 -> 3.7841.
     d = _real_register_by_step()["s36"]
     assert d["windows"]["2006-2025"]["4"] == pytest.approx(0.1294, abs=0.0005)
-    assert d["windows"]["2006-2025"]["5"] == pytest.approx(3.8081, abs=0.0005)          # 3.8263 in v4-s42-s47
+    assert d["windows"]["2006-2025"]["5"] == pytest.approx(3.7841, abs=0.0005)          # 3.8081 in v4-s48; 3.8263 in v4-s42-s47
     assert d["windows"]["2006-2023"]["4"] == pytest.approx(0.1107, abs=0.0005)
     assert d["windows"]["2006-2024"]["4"] == pytest.approx(0.1282, abs=0.0005)
     assert d["max_err"] < 1e-9

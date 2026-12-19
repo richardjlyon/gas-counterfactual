@@ -287,10 +287,10 @@ def test_the_released_v4_s45_run_file_through_todays_writer_moves_nothing(base, 
 
 
 def test_the_engine_is_v4_s47_and_its_line_keeps_the_earlier_releases():
-    """v4-s48 (Pre-Crisis Remediation, Rulings D1-D4 & M1-01..M1-13): preserves all v4-s44..v4-s47 forward keys."""
+    """v4-s49 (Consolidated Hardening Pass on v4-s48): preserves all v4-s44..v4-s48 forward/grid/EESoP keys."""
     from gascf import export_v4 as X
-    assert X.ENGINE_VERSION == "v4-s48"
+    assert X.ENGINE_VERSION == "v4-s49"
     line = next(ln for ln in (ROOT / "src/gascf/export_v4.py").read_text().splitlines()
                 if ln.startswith("ENGINE_VERSION = "))
-    assert line.startswith('ENGINE_VERSION = "v4-s48"')
-    assert "v4-s44..v4-s47 forward-model keys" in line
+    assert line.startswith('ENGINE_VERSION = "v4-s49"')
+    assert "v4-s44..v4-s48 forward/grid/EESoP keys" in line

@@ -160,9 +160,9 @@ def test_generators_share_before_vat_equals_the_item_1_attribution(keys):
     estimate not yet measured; Richard ruled on these measured sizes (ADR 0296), and is told the figure at the close."""
     got = keys["dup_cost_gen_share_bsuos_gbp_bn"] + keys["dup_cost_gen_share_tnuos_gbp_bn"]
     # v4-s48 M1-05: gen_nz_charge="bsuos_only" removes locational TNUoS from wholesale pass-through (0.000),
-    # leaving volumetric pre-April-2023 generator BSUoS only (~£4.463bn 2002-24, 2024 prices).
-    assert got == pytest.approx(4.463, abs=0.002)
-    assert keys["dup_cost_gen_share_bsuos_gbp_bn"] == pytest.approx(4.463, abs=0.002)
+    # leaving volumetric pre-April-2023 generator BSUoS only (~£4.463bn in v4-s48; ~£4.414bn in v4-s49 after H1/C-3).
+    assert got == pytest.approx(4.414, abs=0.002)
+    assert keys["dup_cost_gen_share_bsuos_gbp_bn"] == pytest.approx(4.414, abs=0.002)
     assert keys["dup_cost_gen_share_tnuos_gbp_bn"] == pytest.approx(0.0, abs=1e-9)
 
 

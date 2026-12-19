@@ -118,7 +118,7 @@ def test_every_v4_s40_key_is_unchanged(built, rel):
     ae = b["keys"]["annex_e_change_log"]["value"]
     # v4-s43 (card t_b7f775eb): v4-s43 appends its step (decision 0197) the same way; taken out the same way.
     # v4-s47 (aios-harness#311, the closing fixes' ruling D2): v4-s47 appends its step; taken out the same way.
-    ae["steps"] = [s for s in ae["steps"] if s.get("release") not in ("v4-s42", "v4-s43", "v4-s47", "v4-s48")]
+    ae["steps"] = [s for s in ae["steps"] if s.get("release") not in ("v4-s42", "v4-s43", "v4-s47", "v4-s48", "v4-s49")]
     measured = [s["headline_change_gbp_bn"] for s in ae["steps"] if s["headline_change_gbp_bn"] is not None]
     ae["sum_of_measured_steps_gbp_bn"] = sum(measured)
     total = b["keys"]["headline_2002_24_gbp_bn"]["value"]

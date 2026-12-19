@@ -451,8 +451,8 @@ def test_the_v4_s46_entry_is_as_released_and_the_notes_went_below_its_marker():
     import hashlib
     t = _changelog()
     heads = [ln for ln in t.splitlines() if ln.startswith("## ")]
-    assert heads[2].startswith("## v4-s46 (29 Nov 2026; new keys only") and heads[3].startswith("## v4-s45")
-    assert "no figure of v4-s45 moves" in heads[2]
+    assert heads[3].startswith("## v4-s46 (29 Nov 2026; new keys only") and heads[4].startswith("## v4-s45")
+    assert "no figure of v4-s45 moves" in heads[3]
     whole = t[t.index("## v4-s46"):t.index("## v4-s45")]
     assert hashlib.sha256(whole.encode()).hexdigest() == "caaf6a0709cdd9054dd35aad1468aac4713e22cf529874313e42288eac798beb"
     start, end = "<!-- v4-s46 notes: made by tools/forward_notes.py, do not edit by hand -->", "<!-- v4-s46 notes end -->"

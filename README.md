@@ -1,4 +1,4 @@
-# gas-counterfactual, release v4-s48
+# gas-counterfactual, release v4-s49
 
 The engine behind Report No. 1 of *Reliable Britain* and its technical paper, *Reliable Britain: What Britain's
 electricity would have cost on gas* (Richard Lyon, technical note to Report No. 1, version 1.0, first edition,
@@ -6,7 +6,7 @@ electricity would have cost on gas* (Richard Lyon, technical note to Report No. 
 by year from 2002, twice: as it was, and for the same electricity on the road Britain was on in 2002. The
 difference, in 2024 prices (CPIH), is the paper's headline.
 
-This repository is the frozen release the report and the paper cite, tag `v4-s48`. Every figure in the paper that
+This repository is the frozen release the report and the paper cite, tag `v4-s49`. Every figure in the paper that
 comes from the model comes from `figures.json` here. This release supersedes `v4-s37`, published here earlier, which
 stays in this repository's history under its own tag.
 
@@ -14,7 +14,7 @@ stays in this repository's history under its own tag.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23652961.svg)](https://doi.org/10.5281/zenodo.23652961)
 
-- Model: Lyon, R. (2026). *gas-counterfactual v4-s48* [software]. https://doi.org/10.5281/zenodo.23652961
+- Model: Lyon, R. (2026). *gas-counterfactual v4-s49* [software]. https://doi.org/10.5281/zenodo.23652961
 - Technical paper: Lyon, R. (2026). *Reliable Britain: what Britain's electricity would have cost on gas.* Technical note to Report No. 1, version 1.0. richardlyon.net. https://doi.org/10.5281/zenodo.23652965
 - Report: Lyon, R. (2026). *Reliable Britain: Report No. 1. What Britain's electricity would have cost on gas.* Version 1.0. richardlyon.net. https://doi.org/10.5281/zenodo.23652967
 
@@ -23,10 +23,10 @@ stays in this repository's history under its own tag.
 | | |
 |---|---|
 | Paper | Lyon, R. (2026). *Reliable Britain: What Britain's electricity would have cost on gas.* Technical note to Report No. 1, version 1.0, first edition, 24 October 2026 |
-| Release | `v4-s48`, cut 24 October 2026 |
+| Release | `v4-s49`, cut 24 October 2026 |
 | Cut commit (named in `figures.json` `meta.commit`, in `releases.yaml` and in the paper) | `8a5b0e1a070b561a4a964e55c5d29fbc6d03274b` |
 | Tag commit in the author's working repository | `d74ca421d2d0c98454a71c00ffdf846d3e6262b2` |
-| Run file `2026-12-18-s48.json`, SHA-256 (printed in the paper) | `dccd97d56efa9b4b26bc68604b8ae7f0204e40a9c1126a653886e268d28b49e4` |
+| Run file `2026-12-19-s49.json`, SHA-256 (printed in the paper) | `dccd97d56efa9b4b26bc68604b8ae7f0204e40a9c1126a653886e268d28b49e4` |
 | `figures.json`, SHA-256 (printed in the paper) | `babdadb500f71fa6dfbda60a310cf8370c2044dcd2693211073ce1e5a41e3cf4` |
 
 This public repository holds a clean copy of the code at that release, as one commit on top of the v4-s37 copy. The
@@ -51,12 +51,12 @@ two steps, about 1.2 GiB of memory and about 20 minutes.
 sha256sum -c SHA256SUMS                    # the files in this repository are as released
 python3 fetch_data.py                      # fetch what can still be fetched of the 99 inputs not in this repository
 uv sync --frozen                           # the exact package versions in uv.lock
-uv run --frozen python -m gascf.rerun v4-s48 --bundle . --scratch rerun-out
+uv run --frozen python -m gascf.rerun v4-s49 --bundle . --scratch rerun-out
 ```
 
 The last command rebuilds the run file from the code and data, compares its SHA-256 with `releases.yaml`, writes
 `figures.json` from it, compares every figure with the released `figures.json` and its SHA-256, and ends with
-`RERUN PASS v4-s48` or `RERUN FAIL v4-s48 <n> mismatches`. The rebuilt files are in `rerun-out/`.
+`RERUN PASS v4-s49` or `RERUN FAIL v4-s49 <n> mismatches`. The rebuilt files are in `rerun-out/`.
 
 `fetch_data.py` (Python standard library only, plus `pdftotext` from poppler-utils for the text copies) reads
 `data/FETCH.tsv`, the list of the 99 inputs not in this repository, and checks each file it gets against the
@@ -66,7 +66,7 @@ remakes the text with `pdftotext -layout`. A file the publisher has changed sinc
 its place as `<name>.fetched` and reported. The others are reported as missing. From an empty folder it gets 62 of the
 99 in the bytes the release used (tested 9 Nov 2026; see "Files not in this repository" below). The rerun passes only
 when every input is the release's own copy, so from public sources alone it ends in `RERUN FAIL`; with the full input
-set, which reviewers can have on request, it ends in `RERUN PASS v4-s48`.
+set, which reviewers can have on request, it ends in `RERUN PASS v4-s49`.
 
 The release's test suite (`tests/`, `uv run --frozen python -m pytest`) is shipped as code but is not part of the
 rerun. Many tests read the author's working files, which are not in this copy, so it is not expected to pass here.
